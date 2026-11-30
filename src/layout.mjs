@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { a11yTabellen } from './a11y-tabellen.mjs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
-import { GA_ID_RE } from './lib/consent.js';
+import { GA_ID_RE, consentBootSource, consentUnlockSource } from './lib/consent.js';
 import { networkFor } from './network.mjs';
 
 export const GA_ID = (process.env.GA_ID ?? GA_CONFIG).trim();
@@ -9,7 +10,11 @@ if (GA_ID && !GA_ID_RE.test(GA_ID)) throw new Error(`Ongeldige GA_ID "${GA_ID}"`
 // Preview op GitHub Pages (davidwester89-dot.github.io/shopmatch-site/): BASE=/shopmatch-site, altijd noindex.
 export const BASE = (process.env.BASE || '').replace(/\/$/, '');
 export const PREVIEW = BASE !== '' || process.env.PREVIEW === '1';
-const G = GA_ID ? { script: ' https://www.googletagmanager.com', connect: ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com', img: ' https://*.google-analytics.com https://www.googletagmanager.com' } : { script: '', connect: '', img: '' };
+const CONSENT_BOOT = GA_ID ? consentBootSource() : '';
+const CONSENT_UNLOCK = GA_ID ? consentUnlockSource() : '';
+const cspHash = (src) => (src ? `'sha256-${createHash('sha256').update(src).digest('base64')}'` : '');
+const CONSENT_HASHES = [CONSENT_BOOT, CONSENT_UNLOCK].map(cspHash).filter(Boolean).join(' ');
+const G = GA_ID ? { script: ` https://www.googletagmanager.com${CONSENT_HASHES ? ` ${CONSENT_HASHES}` : ''}`, connect: ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com', img: ' https://*.google-analytics.com https://www.googletagmanager.com' } : { script: '', connect: '', img: '' };
 
 export const SITE = {
   name: 'ShopMatch', domain: 'https://shopmatch.nl', email: 'info@shopmatch.nl',
@@ -71,6 +76,7 @@ export function layout(p) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'">
+${CONSENT_BOOT ? `<script>${CONSENT_BOOT}</script>` : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />
 <title>${esc(p.title)}</title>
@@ -112,6 +118,7 @@ ${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of de match.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/shop-match/" data-cta="sticky_match">${ICONS.match}<span>Bekijk jouw match in 1 minuut</span></a>` : ''}
+${GA_ID ? `<div class="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><p class="consent-title" id="consent-title">Cookies</p><p id="consent-text">We gebruiken cookies om bezoeken te meten en de site te verbeteren. <a href="/privacy/#cookies">Meer over privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accepteren</button><button type="button" class="consent-btn consent-essential" data-c="no">Alleen essentieel</button></div></div></div><p class="consent-status sr" role="status"></p><script>${CONSENT_UNLOCK}</script>` : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;
