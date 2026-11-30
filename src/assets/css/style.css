@@ -164,8 +164,10 @@ html.consent-set:not(.consent-open) .consent{display:none}
 html:not(.consent-set):has(.consent),html.consent-open{overflow:hidden}
 html:not(.consent-set) body:has(.consent)>:not(.consent):not(.consent-status),html.consent-open body>:not(.consent):not(.consent-status){pointer-events:none;user-select:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:not(.consent-set) body:has(.consent)>:not(.consent):not(.consent-status),html.consent-open body>:not(.consent):not(.consent-status){filter:blur(6px)}}
-.consent-in{width:min(32rem,100%);background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 24px 64px rgba(22,27,46,.28);padding:28px 24px 22px;display:grid;gap:16px}
-.consent .consent-title{margin:0;font:800 1.45rem/1.2 var(--head);letter-spacing:-.02em;color:var(--ink)}
+.consent-in{width:min(32rem,100%);background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 24px 64px rgba(22,27,46,.28);padding:28px 24px 22px;display:grid;gap:14px}
+.consent .consent-brand{display:flex;align-items:center;gap:10px;max-width:100%;min-width:0;min-height:0}
+.consent .consent-brand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.consent .consent-title{margin:0;font:700 .95rem/1.2 var(--head);letter-spacing:0;color:var(--muted)}
 .consent p{margin:0;font-size:1rem;line-height:1.5;color:var(--ink)}
 .consent a{color:var(--brand-d);font-weight:600}
 .consent-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}

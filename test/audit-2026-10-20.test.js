@@ -33,6 +33,10 @@ test('build: privacyblok, tabellen, menu-Escape, cookieknoppen', () => {
     if (!s.includes('/js/consent.js')) continue;
     assert.match(s, /role="dialog"/, f);
     assert.match(s, /aria-modal="true"/, f);
+    const wall = s.slice(s.indexOf('<div class="consent"'), s.indexOf('class="consent-status"'));
+    assert.match(wall, /aria-labelledby="consent-name consent-title"/, f + ': dialoognaam zonder sitenaam');
+    assert.match(wall, /id="consent-name"[^>]*>[\s\S]*Shop<b>Match<\/b>/, f + ': sitenaam in de dialoog');
+    assert.match(wall, /<svg[\s\S]*fill="#4b3fc4"[\s\S]*M10 15h20l-1\.6 16\.5/, f + ': headerlogo in de dialoog');
     assert.match(s, />Accepteren<\/button>/, f);
     assert.match(s, />Alleen essentieel<\/button>/, f);
     assert.ok(!/>Weigeren<\/button>/.test(s), f + ': knop Weigeren');
