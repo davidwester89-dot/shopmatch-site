@@ -1,7 +1,7 @@
 // Aanvullende AVG-blokken voor /privacy/ (audit beveiliging & juridisch 20-10-2026, punt A.6 / F1).
 // Alleen vaststaande feiten: cookielooptijd uit consent.js (cookie_expires), GA4-bewaartermijn uit de property-instelling.
 // "Wie is verantwoordelijk?" staat hier bewust NIET in: dat volgt na het KvK-besluit.
-export const PRIVACY_UPDATED = '2026-10-21';
+export const PRIVACY_UPDATED = '2026-11-30';
 
 const NETWERKEN = [
   { re: /(^|\.)pxf\.io$|impact\.com$/, naam: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
@@ -23,12 +23,13 @@ export function netwerkenVan(partnerlinks) {
   return uit;
 }
 
-/** Cookietabel. storageKey = localStorage-sleutel van de cookiekeuze (consent.js). */
+/** Cookietabel. storageKey = sleutel van de cookiekeuze, in localStorage én als first-party cookie (consent.js). */
 export function cookieTabel(gaId, storageKey) {
   return `<div class="tbl table-wrap" tabindex="0" role="region" aria-label="Tabel: cookies en lokale opslag"><table><thead><tr><th scope="col">Naam</th><th scope="col">Van</th><th scope="col">Waarvoor</th><th scope="col">Looptijd</th></tr></thead><tbody>
 <tr><td><code>_ga</code></td><td>Google Analytics, alleen na toestemming</td><td>Herkent je browser met een willekeurig nummer, zodat we bezoekers kunnen tellen</td><td>365 dagen, verlengd bij elk bezoek</td></tr>
 <tr><td><code>_ga_${gaId.replace(/^G-/, '')}</code></td><td>Google Analytics, alleen na toestemming</td><td>Houdt je bezoek (sessie) bij</td><td>365 dagen, verlengd bij elk bezoek</td></tr>
-<tr><td><code>${storageKey}</code> (lokale opslag, geen cookie)</td><td>Deze site</td><td>Onthoudt of je statistieken hebt geaccepteerd of geweigerd</td><td>12 maanden</td></tr>
+<tr><td><code>${storageKey}</code> (lokale opslag)</td><td>Deze site</td><td>Onthoudt of je op Accepteren of Alleen essentieel hebt geklikt</td><td>12 maanden</td></tr>
+<tr><td><code>${storageKey}</code> (cookie)</td><td>Deze site</td><td>Dezelfde keuze als in de lokale opslag, voor als één van beide ontbreekt</td><td>12 maanden</td></tr>
 </tbody></table></div>`;
 }
 

@@ -100,7 +100,11 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
       if (noindex(html) || redirect(html)) continue;
       if (bodyFingerprint(old, CFG) !== bodyFingerprint(html, CFG)) bodyGewijzigd.add(path);
     }
-    for (const path of bodyGewijzigd) assert.equal(tSm.get(path), revisieDatum(path, HB_UPD), `${path} bodywijziging zonder 18-11`);
+    for (const path of bodyGewijzigd) {
+      // Cookiewall 30-11: eigen bodywijziging op /privacy/, lastmod is de pushdatum, niet de 24-11-stijldatum.
+      if (path === '/privacy/') { assert.equal(tSm.get(path), '2026-11-30', path); continue; }
+      assert.equal(tSm.get(path), revisieDatum(path, HB_UPD), `${path} bodywijziging zonder 18-11`);
+    }
     for (const [path, lm] of tSm) {
       const oud = bSm.get(path);
       if (oud) assert.ok(lm >= oud, `${path}: lastmod ${lm} < parent ${oud}`);

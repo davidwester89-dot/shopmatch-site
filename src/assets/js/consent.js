@@ -1,8 +1,10 @@
-// Cookiemelding en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
-// gtag.js wordt pas geladen na "Accepteren". Logica: ./lib/consent.js (getest).
-import { createConsent } from './lib/consent.js';
+// Cookiewall en Google Analytics 4. Doet niets als er geen Metings-ID is (data-ga op <body> ontbreekt).
+// gtag.js wordt pas geladen na "Accepteren". De wall staat in de HTML; dit script koppelt de knoppen.
+// Logica: ./lib/consent.js (getest). Consent Mode v2 (default denied) staat in de head-stub.
+import { createConsent, CONSENT_LOCK } from './lib/consent.js';
 
 const body = document.body;
+const root = document.documentElement;
 const gaId = body.dataset.ga || '';
 let store;
 try { store = window.localStorage; } catch { store = { getItem: () => null, setItem() {} }; }
@@ -21,58 +23,101 @@ const TOOLS = { [BASE + '/shop-match/']: 'shop_match' };
 let banner = null;
 let returnFocus = null;
 
-function close() {
+function setInert(on) {
+  document.querySelectorAll(CONSENT_LOCK).forEach((el) => {
+    if (on) el.setAttribute('inert', '');
+    else el.removeAttribute('inert');
+  });
+}
+
+function hide() {
   if (!banner) return;
   banner.hidden = true;
-  body.classList.remove('has-consent');
-  const wasInside = banner.contains(document.activeElement) || document.activeElement === body;
+  root.classList.add('consent-set');
+  root.classList.remove('consent-open');
+  setInert(false);
+  const wasInside = banner.contains(document.activeElement);
   if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
-  else if (wasInside) { const m = document.getElementById('inhoud'); if (m) { if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } }
+  else if (wasInside) {
+    const m = document.getElementById('inhoud');
+    if (m) {
+      if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1');
+      m.focus({ preventScroll: true });
+    }
+  }
   returnFocus = null;
 }
 
 function choose(ok) {
   if (ok) consent.accept(); else consent.reject();
-  const msg = banner.querySelector('.consent-status');
-  if (msg) msg.textContent = ok ? 'Bedankt, statistieken staan aan.' : 'Statistieken staan uit.';
-  close();
+  const msg = document.querySelector('.consent-status');
+  if (msg) msg.textContent = ok ? 'Statistieken staan aan.' : 'Alleen essentiële cookies. Statistieken staan uit.';
+  hide();
 }
 
-function build() {
-  const el = document.createElement('section');
-  el.className = 'consent';
-  el.setAttribute('role', 'region');
-  el.setAttribute('aria-label', 'Cookie-instellingen');
-  el.hidden = true;
-  el.innerHTML = '<div class="consent-in"><p id="consent-text">Cookies voor statistieken? <a href="' + BASE + '/privacy/#cookies">Meer info</a></p>'
-    + '<div class="consent-btns"><button type="button" class="consent-btn" data-c="yes" aria-describedby="consent-text">Accepteren</button>'
-    + '<button type="button" class="consent-btn" data-c="no" aria-describedby="consent-text">Weigeren</button></div></div>';
-  el.addEventListener('click', (e) => {
+function focusables() {
+  return [...banner.querySelectorAll('a[href], button:not([disabled])')];
+}
+
+function onKey(e) {
+  if (!banner || banner.hidden) return;
+  if (e.key === 'Escape') {
+    // Eerste bezoek: geen keuze, Escape sluit de wall niet. Na een keuze (opnieuw geopend) wel.
+    if (consent.choice() == null) { e.preventDefault(); e.stopPropagation(); return; }
+    e.preventDefault();
+    e.stopPropagation();
+    hide();
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  const nodes = focusables();
+  if (!nodes.length) return;
+  const first = nodes[0];
+  const last = nodes[nodes.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey && (active === first || !banner.contains(active))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (active === last || !banner.contains(active))) { e.preventDefault(); first.focus(); }
+}
+
+function wire() {
+  banner = document.querySelector('.consent');
+  if (!banner || banner.dataset.wired) return;
+  banner.dataset.wired = '1';
+  banner.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-c]');
     if (b) choose(b.dataset.c === 'yes');
   });
-  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  // Vroeg in de tabvolgorde (direct na "Naar de inhoud"), zichtbaar onderaan het scherm.
-  const skip = body.querySelector('.skip');
-  if (skip) skip.after(el); else body.prepend(el);
-  const status = document.createElement('p');
-  status.className = 'consent-status sr';
-  status.setAttribute('role', 'status');
-  body.append(status);
-  return el;
+  document.addEventListener('keydown', onKey, true);
 }
 
 function open(focus) {
-  banner = banner || build();
+  wire();
+  if (!banner) return;
   banner.hidden = false;
-  body.classList.add('has-consent');
+  root.classList.add('consent-open');
+  setInert(true);
   const c = consent.choice();
-  banner.querySelectorAll('button[data-c]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.c === 'yes' && c === 'granted') || (b.dataset.c === 'no' && c === 'denied'))));
-  if (focus) { returnFocus = document.activeElement; banner.querySelector('button').focus(); }
+  banner.querySelectorAll('button[data-c]').forEach((b) => {
+    const pressed = (b.dataset.c === 'yes' && c === 'granted') || (b.dataset.c === 'no' && c === 'denied');
+    if (c) b.setAttribute('aria-pressed', String(pressed));
+    else b.removeAttribute('aria-pressed');
+  });
+  // Eerste bezoek steelt geen focus. Opnieuw openen via de footer wel: eerste knop.
+  if (focus) {
+    returnFocus = document.activeElement;
+    const btn = banner.querySelector('button');
+    if (btn) btn.focus();
+  }
 }
 
 if (consent.enabled) {
   if (consent.init()) open(false);
+  else {
+    root.classList.add('consent-set');
+    wire();
+    if (banner) banner.hidden = true;
+    setInert(false);
+  }
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-consent-open], a[data-vendor], a[data-tool]');
     if (!t) return;
