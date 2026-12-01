@@ -6,11 +6,11 @@ import { revisieDatum, buildDag } from './nuchter-datums-helper.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
-import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { materialize, bodyFingerprint, readSitemap, walk, fileToPath, dateFields } from '../scripts/l7check.mjs';
+import { materialize, bodyFingerprint, jsFingerprint, scriptDeps, readSitemap, walk, fileToPath, dateFields, DEFAULT_JS_IGNORE } from '../scripts/l7check.mjs';
 import { CFG } from '../scripts/l7.config.mjs';
 import { HL_UPD, HL_PADEN } from '../src/l7-hublink-1311.mjs';
 import { HB_UPD } from '../src/l7-hostinger-blog-1611.mjs';
@@ -87,6 +87,14 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
     const htmlOf = (out) => new Map(walk(out).filter((f) => f.endsWith('.html') && !ign.test(f)).map((f) => [f, readFileSync(join(out, f), 'utf8')]));
     const bPages = htmlOf(bOut);
     const tPages = htmlOf(tOut);
+    const jsIgnore = CFG.jsIgnore || DEFAULT_JS_IGNORE;
+    const jsCache = new Map();
+    const jsChanged = (f) => {
+      if (jsCache.has(f)) return jsCache.get(f);
+      const a = existsSync(join(bOut, f)) ? jsFingerprint(readFileSync(join(bOut, f), 'utf8')) : null;
+      const b = existsSync(join(tOut, f)) ? jsFingerprint(readFileSync(join(tOut, f), 'utf8')) : null;
+      jsCache.set(f, a !== b); return a !== b;
+    };
     const bodyGewijzigd = new Set();
     for (const [f, html] of tPages) {
       const old = bPages.get(f);
@@ -99,6 +107,10 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
       }
       if (noindex(html) || redirect(html)) continue;
       if (bodyFingerprint(old, CFG) !== bodyFingerprint(html, CFG)) bodyGewijzigd.add(path);
+      else {
+        const deps = scriptDeps(tOut, html, f).filter((d) => /\.(m?js|cjs|json)$/.test(d) && !jsIgnore.test(d));
+        if (deps.some((d) => jsChanged(d))) bodyGewijzigd.add(path);
+      }
     }
     for (const path of bodyGewijzigd) {
       // Cookiewall 30-11: eigen bodywijziging op /privacy/, lastmod is de pushdatum, niet de 24-11-stijldatum.
