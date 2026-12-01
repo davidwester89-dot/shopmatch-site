@@ -1,8 +1,8 @@
 import { zonderB } from './e-cta-b-helper.mjs'; // E-CTA-1 B: merknamen in de kostennoot mogen een tekstlink zijn
 import { revisieDatum } from './nuchter-datums-helper.mjs'; // Latere stijlrevisie, exacte datumtests blijven gelden.
 // Contentcommit 2-11-2026 (MM 01-11 11:25, alleen SC-OK):
-// 1) JouwWeb-actie terug met einddatum 30-11-2026 (L4), letterlijk van jouwweb.nl/prijzen (→ /tarieven, gerenderd 1-11-2026 NL-IP:
-//    "* ACTIE t/m 30 nov 2026 — Eerste 12 maanden 50%, daarna het standaardtarief."), altijd ná de standaardprijs (L1), op de pagina's waar f0275ad haar weghaalde.
+// 1) JouwWeb-actie met einddatum 31-12-2026 (L4), letterlijk van jouwweb.nl/prijzen (→ /tarieven, gerenderd 1-12-2026:
+//    "* ACTIE t/m 31 dec 2026 — Eerste 12 maanden 50%, daarna het standaardtarief."), altijd ná de standaardprijs (L1), op de drie pagina's met die actie.
 // 2) Lightspeed: maandprijs bij maandbetaling eerst (78/138/298), jaarbetaling (68/120/259) als zodanig benoemd; rekensom 12 × 78 = 936, 12 × 68 = 816.
 // 3) Shopify (commit D, shopify.com/nl/prijzen gerenderd 1-11-2026: "Maandelijks betalen € 28 / € 78 / € 384 EUR/mnd", "Jaarlijks betalen € 21 / € 59 / € 289 EUR/mnd"):
 //    maandbetaling eerst, jaarbetaling benoemd, ook in title/meta; rekensom 12 × 28 = 336, 12 × 21 = 252.
@@ -27,18 +27,18 @@ const DATUM = '2026-11-02';
 const LATER_0411 = new Set([...SP_PADEN, '/blog/', '/blog/shopify-wix-jouwweb-kleine-webshop/']);
 const JW = /Eerste 12 maanden 50%, daarna het standaardtarief\./;
 
-test('JouwWeb-actie t/m 30-11-2026 op de drie pagina\'s, met einddatum en ná de standaardprijs', () => {
+test('JouwWeb-actie t/m 31-12-2026 op de drie pagina\'s, met einddatum en ná de standaardprijs', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   const jw = tekst('/platformen/jouwweb/');
-  assert.match(jw, /Actie tot en met 30 november 2026, volgens JouwWeb: "Eerste 12 maanden 50%, daarna het standaardtarief\."/);
-  assert.ok(jw.indexOf('€ 10') < jw.indexOf('Actie tot en met 30 november 2026'));
+  assert.match(jw, /Actie tot en met 31 december 2026, volgens JouwWeb: "Eerste 12 maanden 50%, daarna het standaardtarief\."/);
+  assert.ok(jw.indexOf('€ 10') < jw.indexOf('Actie tot en met 31 december 2026'));
   const k = tekst('/webshop-beginnen-kosten/');
-  assert.match(k, /JouwWeb-actie tot en met 30 november 2026/); assert.match(k, JW);
+  assert.match(k, /JouwWeb-actie tot en met 31 december 2026/); assert.match(k, JW);
   const b = tekst('/blog/shopify-wix-jouwweb-kleine-webshop/');
-  assert.match(b, /Tot en met 30 november 2026 heeft JouwWeb een actie/); assert.match(b, JW);
-  assert.match(b, /Prijs per maand Producten Actie tot en met 30 november 2026 \(eerste 12 maanden 50%, onze rekensom\)/);
-  // Nergens een actie zonder einddatum: elke vermelding van de JouwWeb-actie staat naast '30 november 2026'.
-  for (const f of files('dist')) { const t = read(f); if (/12 maanden 50%/.test(t)) assert.match(t, /30 november 2026/, f); }
+  assert.match(b, /Tot en met 31 december 2026 heeft JouwWeb een actie/); assert.match(b, JW);
+  assert.match(b, /Prijs per maand Producten Actie tot en met 31 december 2026 \(eerste 12 maanden 50%, onze rekensom\)/);
+  // Nergens een actie zonder einddatum: elke vermelding van de JouwWeb-actie staat naast '31 december 2026'.
+  for (const f of files('dist')) { const t = read(f); if (/12 maanden 50%/.test(t)) assert.match(t, /31 december 2026/, f); }
 });
 
 // Alle zichtbare tekst + title/meta/og/alt + JSON-LD, per pagina, als één string (SC 01-11: ook title, meta, JSON-LD, tabellen en teasers).

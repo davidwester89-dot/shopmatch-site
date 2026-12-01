@@ -70,13 +70,13 @@ Heb je meer dan 10 producten, dan valt JouwWeb Pro af en kom je bij Business uit
 
 Bij {{tekstlink:shopify}} komt daar 2% per verkoop bij als je een andere betaalprovider gebruikt dan Shopify Payments. Bij JouwWeb betaal je na het eerste jaar € 20 per jaar voor je domeinnaam. Bij {{tekstlink:wix}} zit een domeinnaam het eerste jaar in de meeste jaarpakketten.
 
-Verkoop je 10 producten of minder? Dan kost JouwWeb Pro € 120 per jaar (excl. btw). Tot en met 30 november 2026 heeft JouwWeb een actie: "Eerste 12 maanden 50%, daarna het standaardtarief." (prijspagina van JouwWeb, gecontroleerd op 1-11-2026). Die actie hebben we niet meegerekend.
+Verkoop je 10 producten of minder? Dan kost JouwWeb Pro € 120 per jaar (excl. btw). Tot en met 31 december 2026 heeft JouwWeb een actie: "Eerste 12 maanden 50%, daarna het standaardtarief." (prijspagina van JouwWeb, gecontroleerd op 1-11-2026). Die actie hebben we niet meegerekend.
 
 ## Wat kost JouwWeb voor een webshop?
 
 JouwWeb heeft vier pakketten, maar je kunt alleen met Pro en Business verkopen. Lite (€ 5,50 per maand) en het gratis pakket hebben geen webshop. De prijzen zijn exclusief btw en gelden bij jaarlijkse betaling, zo staat het op de prijspagina van JouwWeb (gecontroleerd op 26-10-2026).
 
-| JouwWeb-pakket | Prijs per maand | Producten | Actie tot en met 30 november 2026 (eerste 12 maanden 50%, onze rekensom) |
+| JouwWeb-pakket | Prijs per maand | Producten | Actie tot en met 31 december 2026 (eerste 12 maanden 50%, onze rekensom) |
 |---|---|---|---|
 | Pro | € 10 | 10 | € 5 |
 | Business | € 20 | Onbeperkt | € 10 |

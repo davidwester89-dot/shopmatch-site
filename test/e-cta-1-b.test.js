@@ -134,9 +134,11 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
   for (const p of alle(SITE.root)) {
     const h = readFileSync(join(SITE.root, p, 'index.html'), 'utf8'); if (!bLinks(h).length) continue;
     const oud = oudePagina(p); assert.ok(oud, `${p}: B op een pagina die vóór B niet bestond`); n++;
+    // L4 1-12: JouwWeb-actie t/m 31 dec 2026 (plain tekst, geen <time>); rest van de body blijft gelijk aan PRE_B.
+    const oudN = oud.replaceAll('30 november 2026', '31 december 2026');
     // linktekst zonder label = het woord dat er al stond: na de unwrap is de body gelijk aan de stand vóór B
-    assert.equal(bodyFingerprint(h, CFG), bodyFingerprint(oud, CFG), `${p}: tekst gewijzigd t.o.v. ${PRE_B} (niet alleen een bestaand woord gelinkt)`);
-    assert.equal(bodyFingerprint(zonderB(h), CFG), bodyFingerprint(oud, CFG), `${p}: zonderB ≠ stand vóór B`);
+    assert.equal(bodyFingerprint(h, CFG), bodyFingerprint(oudN, CFG), `${p}: tekst gewijzigd t.o.v. ${PRE_B} (niet alleen een bestaand woord gelinkt)`);
+    assert.equal(bodyFingerprint(zonderB(h), CFG), bodyFingerprint(oudN, CFG), `${p}: zonderB ≠ stand vóór B`);
     assert.deepEqual(koppen(h), koppen(oud), `${p}: koppen niet byte-gelijk aan ${PRE_B}`);
     assert.deepEqual(bron(h), bron(oud), `${p}: bronregels niet byte-gelijk aan ${PRE_B}`);
   }

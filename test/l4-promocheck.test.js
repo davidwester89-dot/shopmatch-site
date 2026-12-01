@@ -55,15 +55,16 @@ test('geen false positive op transactie, actief of een actie zonder prijs', () =
   assert.equal(beoordeelPassage('Actie tot en met 30 november 2026 (eerste 12 maanden 50%, onze rekensom).', DAG), null);
 });
 
-test('live copy: JouwWeb-actie heeft einddatum 30 november 2026 en is vandaag groen', () => {
+test('live copy: JouwWeb-actie heeft einddatum 31 december 2026 en is vandaag groen', () => {
   const veld = PLATFORMS.jouwweb.actie;
-  assert.deepEqual(endDates(veld), ['2026-11-30']);
+  assert.deepEqual(endDates(veld), ['2026-12-31']);
   assert.equal(beoordeelActie(veld, DAG), null);
   assert.equal(beoordeelActie(veld, vandaag()), null);
-  const alinea = 'Bij maandbetaling: Shopify 12 × € 28 = € 336. Tijdelijke acties zijn niet meegerekend, zoals de JouwWeb-actie tot en met 30 november 2026 ("Eerste 12 maanden 50%").';
+  const alinea = 'Bij maandbetaling: Shopify 12 × € 28 = € 336. Tijdelijke acties zijn niet meegerekend, zoals de JouwWeb-actie tot en met 31 december 2026 ("Eerste 12 maanden 50%").';
   assert.equal(beoordeelPassage(alinea, DAG), null);
-  assert.equal(beoordeelPassage(alinea, '2026-12-01').regel, 'B');
-  const blog = 'Dan kost JouwWeb Pro € 120 per jaar (excl. btw). Tot en met 30 november 2026 heeft JouwWeb een actie: "Eerste 12 maanden 50%, daarna het standaardtarief."';
+  assert.equal(beoordeelPassage(alinea, '2026-12-01'), null);
+  assert.equal(beoordeelPassage(alinea, '2027-01-01').regel, 'B');
+  const blog = 'Dan kost JouwWeb Pro € 120 per jaar (excl. btw). Tot en met 31 december 2026 heeft JouwWeb een actie: "Eerste 12 maanden 50%, daarna het standaardtarief."';
   assert.equal(beoordeelPassage(blog, DAG), null);
 });
 
@@ -141,8 +142,9 @@ test('L4: gebouwde site en actie-velden groen (of alleen een actieve BEKEND_L4)'
 
 test('regel C op de bronmodules van deze site', async () => {
   assert.deepEqual(await scanActieModules(ROOT, CFG.actieModules, vandaag()), []);
-  const na = await scanActieModules(ROOT, CFG.actieModules, '2026-12-01');
+  assert.deepEqual(await scanActieModules(ROOT, CFG.actieModules, '2026-12-01'), []);
+  const na = await scanActieModules(ROOT, CFG.actieModules, '2027-01-01');
   assert.equal(na.length, 1);
   assert.match(na[0], /src\/lib\/platforms\.js \(B\): PLATFORMS\.jouwweb\.actie:/);
-  assert.match(na[0], /einddatum 2026-11-30 < 2026-12-01/);
+  assert.match(na[0], /einddatum 2026-12-31 < 2027-01-01/);
 });

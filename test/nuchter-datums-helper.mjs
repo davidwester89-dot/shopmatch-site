@@ -15,4 +15,6 @@ export const buildDag = () => process.env.BUILD_DATE || process.env.PUSH_DATE ||
 // 25-11 (wk47 JouwWeb-tarieven): eigen bodywijziging op /platformen/jouwweb/ (src/l7-jouwweb-tarieven-2311.mjs).
 // Onvoorwaardelijk, net als jwDatum in de build: de body van die pagina wijzigt ongeacht de bouwdatum.
 export const JW_PADEN_TEST = new Set(['/platformen/jouwweb/']);
-export const revisieDatum = (pad, vorige) => JW_PADEN_TEST.has(pad) ? '2026-11-25' : (DS_PADEN.has(pad) && buildDag() >= '2026-11-24') ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
+// 1-12 (JouwWeb-actie t/m 31-12-2026): eigen bodywijziging op drie pagina's (src/l7-jouwweb-actie-0112.mjs). Hubs niet tillen.
+export const JA_PADEN_TEST = new Set(['/platformen/jouwweb/', '/webshop-beginnen-kosten/', '/blog/shopify-wix-jouwweb-kleine-webshop/', '/shop-match/']);
+export const revisieDatum = (pad, vorige) => JA_PADEN_TEST.has(pad) ? '2026-12-01' : JW_PADEN_TEST.has(pad) ? '2026-11-25' : (DS_PADEN.has(pad) && buildDag() >= '2026-11-24') ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;
