@@ -5,6 +5,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { IDS, FEATURES, VERKOOP_VANAF, BEST_FOR } from '../src/lib/platforms.js';
+import { PARTNERLINKS } from '../src/lib/partnerlinks.js';
 import { IDS_PUNTEN, MAX, score, ranglijst, situaties, punt } from '../src/lib/checklist.js';
 import { verkoopPrijs } from '../src/lib/match.js';
 
@@ -81,9 +82,11 @@ test('build: huisstijl, componenten en regels op elke pagina', () => {
   const rows = [...v.matchAll(/<tr data-id="(\w+)" data-prijs="([\d.]+)" data-max="(\w+)" data-score="([\d.]+)"/g)];
   assert.equal(rows.length, IDS.length);
   for (const [, id, prijs, , sc] of rows) { assert.equal(Number(sc), score(id).totaal); assert.equal(Number(prijs), VERKOOP_VANAF[id]); }
-  assert.deepEqual(rows.map((r) => r[1]), ranglijst());
+  // 2-12-2026 (Dave): partners eerst, daarna de checklistvolgorde.
+  const PL = Object.keys(PARTNERLINKS);
+  assert.deepEqual(rows.map((r) => r[1]), [...ranglijst().filter((id) => PL.includes(id)), ...ranglijst().filter((id) => !PL.includes(id))]);
   const h = read('dist/index.html');
-  for (const k of ['class="hero-q"', 'class="trustbar"', 'class="sitlist"', 'method-band']) assert.ok(h.includes(k), k);
+  for (const k of ['class="hero-q"', 'class="trustbar"', 'class="picks out"', 'method-band']) assert.ok(h.includes(k), k);
   const m = read('dist/shop-match/index.html');
   assert.match(m, /id="result"/); assert.match(m, /id="q-prog"/); assert.match(m, /Zo werkt de match/);
   for (const id of IDS) assert.match(read(`dist/platformen/${id === 'lightspeed' ? 'lightspeed' : id}/index.html`), /Checklist: wat zit erin\?/);

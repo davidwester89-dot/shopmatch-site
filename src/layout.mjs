@@ -114,7 +114,7 @@ ${foutGezien(url)}
 <div><p class="fh">Over ons</p><ul><li><a href="/over/">Over ShopMatch</a></li><li><a href="/over/#methode">Zo vergelijken we</a></li><li><a href="/privacy/">Privacy en cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie-instellingen</a></li>' : ''}<li><a href="mailto:${SITE.email}">Contact</a></li></ul></div>
 </div>
 ${networkFooter()}
-<p class="fine">© 2026 ${SITE.name}. Partnerlinks hebben nooit invloed op de volgorde of de match.</p>
+<p class="fine">© 2026 ${SITE.name}. Partners staan bovenaan in overzichten; in de match tellen partnerlinks nooit mee.</p>
 </div></footer>
 ${hasCta ? `<a class="stickycta" href="/shop-match/" data-cta="sticky_match">${ICONS.match}<span>Bekijk jouw match in 1 minuut</span></a>` : ''}
 ${GA_ID ? `<section class="consent" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><p id="consent-text"><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Meer over privacy en cookies</a></p><div class="consent-btns"><button type="button" class="consent-btn" data-c="no">Alleen essentieel</button><button type="button" class="consent-btn" data-c="yes">Accepteren</button></div></div></section><p class="consent-status sr" role="status"></p>` : ''}

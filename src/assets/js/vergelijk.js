@@ -23,9 +23,10 @@ function apply() {
   count.textContent = `${n} van ${rows.length} platforms`;
   empty.hidden = n > 0;
 }
+const start = [...rows];
 function order() {
   const k = sort.value;
-  const by = { score: (a, b) => b.dataset.score - a.dataset.score || a.dataset.prijs - b.dataset.prijs, prijs: (a, b) => a.dataset.prijs - b.dataset.prijs || b.dataset.score - a.dataset.score, naam: (a, b) => a.cells[0].textContent.localeCompare(b.cells[0].textContent, 'nl') }[k];
+  const by = { standaard: (a, b) => start.indexOf(a) - start.indexOf(b), score: (a, b) => b.dataset.score - a.dataset.score || a.dataset.prijs - b.dataset.prijs, prijs: (a, b) => a.dataset.prijs - b.dataset.prijs || b.dataset.score - a.dataset.score, naam: (a, b) => a.cells[0].textContent.localeCompare(b.cells[0].textContent, 'nl') }[k];
   [...rows].sort(by).forEach((r) => tbody.appendChild(r));
 }
 if (ids.length) {

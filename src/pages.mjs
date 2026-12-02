@@ -2,17 +2,19 @@ import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { PARTNERLINKS } from './lib/partnerlinks.js';
 import { IDS, CHECKED, GECONTROLEERD, prijsNootVan, FEATURES, BEST_FOR, VERKOOP_VANAF, VERKOOP_PAKKET } from './lib/platforms.js';
-import { knop, wixTrafcat } from './lib/partnerlinks.js';
+import { knop, wixTrafcat, uitgaand } from './lib/partnerlinks.js';
 import { bTekstlink, vervangTekstlinks } from './b-tekstlink.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { parseFrontmatter, markdown } from './markdown.mjs';
 import { VRAGEN, score } from './lib/match.js';
 import { HERO_ART } from './hero-art.mjs';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst, situaties } from './lib/checklist.js';
-import { P, perAanbieder, by, bron, featureBronnen, matchCta, article, faqHtml, plansTable, pcard, matrix, methodBox, fv, checklistTable, verkoopTekst, maxProdTekst, logoImg } from './parts.mjs';
+import { ptag, isPartner, P, perAanbieder, by, bron, featureBronnen, matchCta, article, faqHtml, plansTable, pcard, matrix, methodBox, fv, checklistTable, verkoopTekst, maxProdTekst, logoImg } from './parts.mjs';
 
 const KORT = { shopify: 'Shopify', wix: 'Wix', jouwweb: 'JouwWeb', lightspeed: 'Lightspeed', hostinger: 'Hostinger', mijndomein: 'Mijndomein', woocommerce: 'WooCommerce' };
 const RANG = ranglijst();
+// Standaardvolgorde in overzichten (Dave 2-12-2026): partners eerst (met tag), daarna de checklistvolgorde. Match leest dit nooit.
+const PRANG = [...RANG.filter((id) => isPartner(id)), ...RANG.filter((id) => !isPartner(id))];
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van de pagina's die een score toonden.
 // (Daarvoor: 2026-10-26, Squarespace uit de vergelijking, tellingen en selectietekst.)
 const SCORE_WEG = '2026-10-29';
@@ -78,11 +80,25 @@ const PARTNER_NAMEN = ((n) => (n.length > 1 ? `${n.slice(0, -1).join(', ')} en $
 const homeFaq = [
   ['Wat is het beste webshopplatform voor een starter?', 'Dat hangt af van je aantal producten en budget. Met een paar producten start je goedkoop met JouwWeb Pro (€ 10 per maand, tot 10 producten). Wil je groeien of over de grens verkopen, dan is Shopify sterker. Zie <a href="/beste-webshop-platform/">beste webshopplatform 2026</a>.'],
   ['Hoe komt de volgorde tot stand?', 'We kijken naar 10 vaste punten, zoals iDEAL, kassa, B2B en contractvorm. Platforms die meer van die punten zelf noemen, staan hoger. Alles komt van de site van de aanbieder. Prijs staat er apart naast. Zie <a href="/over/#methode">zo vergelijken we</a>.'],
-  ['Verdient ShopMatch aan de aanbevelingen?', `Soms. De knoppen naar ${PARTNER_NAMEN} zijn partnerlinks: neem je via zo'n knop een pakket, dan kan ShopMatch een vergoeding krijgen. Bij die knoppen staat een korte vermelding. Partnerlinks tellen nooit mee in de match of de volgorde.`],
+  ['Verdient ShopMatch aan de aanbevelingen?', `Soms. De knoppen naar ${PARTNER_NAMEN} zijn partnerlinks: neem je via zo'n knop een pakket, dan kan ShopMatch een vergoeding krijgen. Bij die knoppen staat een korte vermelding. In overzichten staan partners bovenaan, met de tag Partner. In de match tellen partnerlinks nooit mee.`],
 ];
 const VS = [['/vergelijken/shopify-vs-lightspeed/', 'Shopify of Lightspeed', 'Voor winkels die ook online verkopen.'], ['/vergelijken/wix-vs-jouwweb/', 'Wix of JouwWeb', 'Websitebouwers voor zzp\'ers en kleine shops.'], ['/vergelijken/shopify-vs-woocommerce/', 'Shopify of WooCommerce', 'Alles geregeld of alles zelf in de hand.']];
 const vsCards = () => `<div class="grid cards">${VS.map(([h, t, d]) => `<a class="card" href="${h}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Bekijk de vergelijking →</span></a>`).join('')}</div>`;
-const miniRows = RANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/platformen/${P[id].slug}/">${esc(P[id].naam)}</a></th><td class="n" data-l="Verkopen vanaf">${verkoopTekst(id)}</td>${[['ideal', 'iDEAL'], ['pos', 'Kassa'], ['b2b', 'B2B'], ['talen', 'Meerdere talen']].map(([k, l]) => `<td data-l="${l}">${fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
+// Conversie-design (2-12-2026, zelfde patroon als BoekhoudMatch). Kaarten per situatie + knop per rij in de tabel.
+// Volgorde = vaste regel of checklist, nooit partnerstatus. Partnerlink alleen waar goedgekeurd; anders dezelfde knop naar onze platformpagina (F1).
+const PUNT_LABEL = [['ideal', 'iDEAL'], ['hosting', 'Hosting inbegrepen'], ['pos', 'Kassa (POS)'], ['b2b', 'B2B-functies'], ['talen', 'Meerdere talen'], ['onbeperkt', 'Onbeperkt producten'], ['nl', 'Nederlandse aanbieder'], ['geenfee', 'Geen omzetaandeel']];
+const punten = (id) => PUNT_LABEL.filter(([k]) => FEATURES[id][k] && FEATURES[id][k].v === 'ja').map(([, l]) => l).slice(0, 3);
+function knopVoor(id, pos) {
+  const p = P[id], o = uitgaand(id), rev = `/platformen/${p.slug}/`, naam = p.knopnaam || p.naam;
+  if (!o.partner) return `<a class="btn" href="${rev}" data-pos="${pos}">Bekijk ${esc(naam)}</a>`;
+  return `<a class="btn" href="${o.href}" target="_blank" rel="${o.rel}" data-vendor="${id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${id}">Bekijk ${esc(naam)}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opent in een nieuw tabblad)</span></a>`;
+}
+function pickCard(x) {
+  const id = x.top, p = P[id];
+  return `<article class="pick"><p class="pick-badge">${esc(x.titel)}</p>${ptag(id)}<div class="pick-logo">${logo(id)}</div><h3 class="pick-name">${esc(p.naam)}</h3><p class="pick-price"><b>${verkoopTekst(id)}</b></p><ul class="pick-pts">${punten(id).map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="pick-rule">${esc(x.regel)}</p><div class="pick-act">${knopVoor(id, 'home_pick')}<a class="pick-why" href="/platformen/${p.slug}/">Waarom deze?<span class="sr-only"> ${esc(p.naam)}</span></a></div></article>`;
+}
+
+const miniRows = PRANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/platformen/${P[id].slug}/">${esc(P[id].naam)}</a>${ptag(id)}<span class="ov-cta">${knopVoor(id, 'home_tabel')}</span></th><td class="n" data-l="Verkopen vanaf">${verkoopTekst(id)}</td>${[['ideal', 'iDEAL'], ['pos', 'Kassa'], ['b2b', 'B2B'], ['talen', 'Meerdere talen']].map(([k, l]) => `<td data-l="${l}">${fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
 
 export const home = {
   path: '/', title: 'Webshop maken? Kies het juiste platform | ShopMatch', ogTitle: 'ShopMatch: welk webshopplatform past bij jouw bedrijf?', h1: 'Webshop kiezen? Vergelijk eerst.', og: 'home', lastmod: MAAND_UPD,
@@ -105,23 +121,23 @@ ${HERO_ART}
 <ul class="trustbar">
 <li>${ICONS.kalender}<span>Prijzen gecontroleerd op <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time>${perTijd(PER_ALLE)}, bijgewerkt op <time datetime="${MAAND_UPD}">${fmtDate(MAAND_UPD)}</time></span></li>
 <li>${ICONS.bron}<span>Bron bij elke prijs en functie</span></li>
-<li>${ICONS.schild}<span>Volgorde nooit betaald</span></li>
+<li>${ICONS.schild}<span>Match altijd onafhankelijk</span></li>
 <li>${ICONS.gratis}<span>Gratis, zonder account</span></li>
 </ul>
 </section>
-<div class="sec"><section class="logobar" aria-labelledby="h-pl"><h2 id="h-pl">Deze 7 platforms vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => KORT[a].localeCompare(KORT[b], 'nl')).map((id) => `<a class="logo-tile" href="/platformen/${P[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></section></div>
-<section class="sec tint">
-<h2>Beste keuze per situatie</h2>
-<p class="sub">Een vaste regel op functies en prijs, uit de sites van de aanbieders. Partnerschappen tellen niet mee.</p>
-<ol class="sitlist">
-${situaties().filter((x) => x.top).map((x) => `<li><span class="sit-logo">${logo(x.top)}</span><span class="sit-txt"><strong>${esc(x.titel)}</strong><span>${esc(x.regel)}</span></span><span class="sit-pick">${esc(P[x.top].naam)}<b>${verkoopTekst(x.top)}</b></span><a class="sit-why" href="/platformen/${P[x.top].slug}/">Waarom?<span class="sr-only"> ${esc(P[x.top].naam)}</span></a></li>`).join('\n')}
-</ol>
-<p><a href="/shop-match/">Jouw situatie is anders? Start de match →</a></p>
+<section class="sec picks-sec" aria-labelledby="h-picks">
+<h2 id="h-picks">Beste keuze per situatie</h2>
+<p class="sub">Per situatie bepaalt een vaste regel op functies en prijs de keuze, uit de sites van de aanbieders.</p>
+<div class="picks out">
+${[...situaties().filter((x) => x.top && isPartner(x.top)), ...situaties().filter((x) => x.top && !isPartner(x.top))].map((x) => pickCard(x)).join('\n')}
+</div>
+<p class="picks-more"><a href="/shop-match/">Jouw situatie is anders? Doe de match in 1 minuut →</a></p>
 </section>
+<div class="sec"><section class="logobar" aria-labelledby="h-pl"><h2 id="h-pl">Deze 7 platforms vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => KORT[a].localeCompare(KORT[b], 'nl')).map((id) => `<a class="logo-tile" href="/platformen/${P[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></section></div>
 <section class="sec">
 <h2>De platforms op een rij</h2>
-<p class="sub">Gesorteerd op het aantal checklistpunten dat de aanbieder noemt, bij gelijke stand op prijs. Verkopen vanaf = goedkoopste pakket waarmee je online kunt verkopen, zoals de aanbieder het toont. Niet elke aanbieder vermeldt of btw inbegrepen is; dat staat per platform bij de prijzen.</p>
-<div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Platform</th><th scope="col">Verkopen vanaf</th><th scope="col">iDEAL</th><th scope="col">Kassa</th><th scope="col">B2B</th><th scope="col">Meerdere talen</th></tr></thead><tbody>${miniRows}</tbody></table></div>
+<p class="sub">Partners eerst, daarna gesorteerd op het aantal checklistpunten dat de aanbieder noemt, bij gelijke stand op prijs. Verkopen vanaf = goedkoopste pakket waarmee je online kunt verkopen, zoals de aanbieder het toont. Niet elke aanbieder vermeldt of btw inbegrepen is; dat staat per platform bij de prijzen.</p>
+<div class="table-wrap out ov-out"><table class="data stack ov"><thead><tr><th scope="col">Platform</th><th scope="col">Verkopen vanaf</th><th scope="col">iDEAL</th><th scope="col">Kassa</th><th scope="col">B2B</th><th scope="col">Meerdere talen</th></tr></thead><tbody>${miniRows}</tbody></table></div>
 <p><a href="/vergelijken/">Alle 10 checklistpunten, met filters →</a></p>
 </section>
 <section class="band method-band sec">
@@ -129,7 +145,7 @@ ${situaties().filter((x) => x.top).map((x) => `<li><span class="sit-logo">${logo
 <ol class="steps">
 <li><strong>Prijs van de aanbieder zelf.</strong> Elke prijs komt van de prijspagina van de aanbieder, met link naar de bron.</li>
 <li><strong>Een vaste checklist.</strong> Tien punten die ondernemers nodig hebben, van iDEAL tot kassa. We tellen alleen wat de aanbieder zelf noemt.</li>
-<li><strong>Partnerlinks veranderen niets.</strong> Eerst wat past, dan je budget, dan de prijs. Commissie telt nooit mee.</li>
+<li><strong>De match is eerlijk.</strong> Eerst wat past, dan je budget, dan de prijs. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
 <p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>
 </section>
@@ -244,11 +260,11 @@ export const platformHub = {
   // CollectionPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11 / SEO 23-11). ItemList blijft erna. Geen WebPage ernaast.
   schema: [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Webshopplatforms op een rij', url: SITE.domain + '/platformen/', description: 'Shopify, Wix, JouwWeb, Lightspeed, Hostinger, Mijndomein en WooCommerce: per platform de prijs, de checklist en voor wie het past.', inLanguage: 'nl-NL', dateModified: MAAND_UPD },
-    { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: RANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/platformen/${P[id].slug}/`, name: P[id].naam })) },
+    { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PRANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/platformen/${P[id].slug}/`, name: P[id].naam })) },
   ],
-  body: `<h1>Webshopplatforms op een rij</h1><p class="lead">Zeven manieren om online te verkopen, van gratis plug-in tot compleet platform met kassa. Gesorteerd op het aantal checklistpunten dat de aanbieder noemt, bij gelijke stand op prijs.</p>
+  body: `<h1>Webshopplatforms op een rij</h1><p class="lead">Zeven manieren om online te verkopen, van gratis plug-in tot compleet platform met kassa. Partners eerst, daarna gesorteerd op het aantal checklistpunten dat de aanbieder noemt, bij gelijke stand op prijs.</p>
 <div class="actions"><a class="btn" href="/shop-match/">Liever advies op maat? Start de match</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
-<ol class="plist">${RANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
+<ol class="plist">${PRANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
 ${methodBox('h2', PER_ALLE)}`,
 };
 
@@ -273,8 +289,8 @@ export const vsHub = {
 <p class="count" id="f-count" aria-live="polite">${IDS.length} van ${IDS.length} platforms</p>
 <p id="f-ids" class="alert" hidden></p>
 </form>
-<div class="sortbar"><h2 style="margin:0">Alle platforms naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['score', 'Meeste checklistpunten'], ['prijs', 'Laagste prijs'], ['naam', 'Naam']])}</div>
-${matrix(RANG)}
+<div class="sortbar"><h2 style="margin:0">Alle platforms naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['standaard', 'Partners eerst'], ['score', 'Meeste checklistpunten'], ['prijs', 'Laagste prijs'], ['naam', 'Naam']])}</div>
+${matrix(PRANG)}
 <p class="empty" id="f-empty" hidden>Geen platform voldoet aan alles. Zet een filter uit of <a href="/shop-match/">start de match</a>.</p>
 <p class="src">Verkopen vanaf = goedkoopste pakket waarmee je online kunt verkopen, per maand, zoals de aanbieder het toont. JouwWeb en Mijndomein noemen excl. btw, Hostinger exclusief btw (volgens de prijspagina van Hostinger), Wix exclusief toeslagen; Shopify, Lightspeed en WooCommerce vermelden het in de opgehaalde prijstekst niet. Bronnen staan op de pagina van elk platform.</p>
 ${methodBox('h2', PER_ALLE)}
@@ -425,7 +441,7 @@ export const over = {
   body: `<article class="prose"><h1>Over ons</h1><p class="lead">ShopMatch komt van het team achter BoekhoudMatch en VerduurzaamMatch. We zagen steeds dezelfde vraag bij startende ondernemers: waar bouw ik mijn webshop of website?</p>
 <p>Veel vergelijkingen zijn geschreven door webbouwers die je hun eigen favoriet willen verkopen, of door buitenlandse sites met dollarprijzen. Wij zetten de platforms die Nederlandse ondernemers echt gebruiken naast elkaar, met de prijzen van de aanbieders zelf.</p>
 <h2>Wat we elke week doen</h2><ul><li><strong>Prijzen checken</strong> op de prijspagina's van de aanbieders.</li><li><strong>Acties bijhouden</strong>, zoals tijdelijke kortingen en gratis maanden.</li><li><strong>De match testen</strong>, zodat de uitkomst klopt met de pakketten.</li><li><strong>Gidsen bijwerken</strong> zodra er iets verandert.</li></ul>
-<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk bedrag komt van de site van de aanbieder, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van de aanbieder, dan zeggen we dat.</li><li><strong>Onafhankelijk.</strong> We bouwen geen webshops en verkopen geen pakketten.</li><li><strong>Welke aanbieders erin staan.</strong> We vergelijken ook aanbieders waar we niet aan verdienen.</li><li><strong>Partnerlinks tellen nooit mee</strong> in de match of de volgorde. Ze worden bij de knoppen vermeld met één zin per blok.</li></ul>
+<h2>Hoe we werken</h2><ul><li><strong>Alleen de bron.</strong> Elk bedrag komt van de site van de aanbieder, met link.</li><li><strong>Niets verzonnen.</strong> Staat iets niet op de site van de aanbieder, dan zeggen we dat.</li><li><strong>Onafhankelijk.</strong> We bouwen geen webshops en verkopen geen pakketten.</li><li><strong>Welke aanbieders erin staan.</strong> We vergelijken ook aanbieders waar we niet aan verdienen.</li><li><strong>Partners herkenbaar.</strong> In overzichten staan partners bovenaan, met de tag Partner. In de match tellen partnerlinks nooit mee. Ze worden bij de knoppen vermeld met één zin per blok.</li></ul>
 </article>${methodBox()}<article class="prose"><h2>Wat telt de checklist?</h2><ul>${GROEPEN.map((g) => `<li><strong>${esc(g.naam)}:</strong> ${g.punten.map((k) => esc(/^Nederland/.test(PUNTEN[k].lang) || !/^[A-Z][a-z]/.test(PUNTEN[k].lang) ? PUNTEN[k].lang : PUNTEN[k].lang[0].toLowerCase() + PUNTEN[k].lang.slice(1))).join(', ')}.</li>`).join('')}</ul><p>Noemt een aanbieder een punt niet op de eigen site, dan staat er "niet vermeld". Dat levert geen punt op, net als nee. Zo kan een platform in de volgorde lager uitkomen omdat de aanbieder minder openbaar maakt. De keuzehulp gebruikt de checklist niet; noemt een aanbieder geen maximum aantal producten, dan rekent de keuzehulp zonder grens. Mist er iets? Mail ons, dan passen we het aan met bron.</p>
 <p>Fout gezien? Mail naar <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></article>`,
 };

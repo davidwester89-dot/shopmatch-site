@@ -37,7 +37,7 @@ test('partner-FAQ en Niet vermeld: actueel en overal gelijk', () => {
 test('L7 3-11: lastmod, zichtbare bijgewerkt-regel en dateModified', () => {
   const sm = read('dist/sitemap.xml');
   for (const p of [...EF_PADEN].filter((x) => !SP_PADEN.has(x) && !HL_PADEN.has(x) && !HB_PADEN.has(x) && !WN_PADEN.has(x) && !F1_PADEN.has(x))) { // SP_PADEN: later (4-11); HL/HB: home 17-11/18-11
-    assert.ok(sm.includes(`<loc>https://shopmatch.nl${p}</loc><lastmod>${EF_UPD}</lastmod>`), p);
+    assert.ok(sm.includes(`<loc>https://shopmatch.nl${p}</loc><lastmod>${revisieDatum(p, EF_UPD)}</lastmod>`), p);
     const h = read(`dist${p}index.html`);
     assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${revisieDatum(p, EF_UPD)}">`, 'i'), p);
     assert.doesNotMatch(h, new RegExp(`"dateModified": ?"(?!${revisieDatum(p, EF_UPD)})`), p);
