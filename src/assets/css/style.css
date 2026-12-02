@@ -625,3 +625,10 @@ a.card{border-top:4px solid transparent}a.card:hover{border-top-color:var(--bran
 .ecta-label{font-size:.875rem;color:var(--muted,#555)}
 .ecta-knoppen,.ecta-top{margin:0 0 8px}
 .ecta-alt{margin:8px 0 0}
+/* Tapdoelen op touchschermen minimaal 44x44 px (mobiel-optimalisatie 2-12-2026). Alleen layout. */
+@media (pointer:coarse){
+.report a,.ecta-alt a,.sub>a,.src>a,.wrap>p>a:only-child,.sec>p>a:only-child{display:inline-block;padding:12px 0;margin:-12px 0}
+.sources li,.article ul li{margin:0}.sources li>a,.article ul li>a:only-child{display:block;padding:10px 0}
+a.src,.sub>a{display:inline-block;min-width:44px;text-align:center}
+footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
+}
