@@ -1,6 +1,6 @@
 ---
 title: B2B-webshop maken: welk platform past bij zakelijke klanten?
-seo_title: B2B-webshop maken of starten: welk platform? (2026)
+seo_title: B2B-webshop platform kiezen: welke past? (2026)
 description: B2B-webshop maken? JouwWeb vanaf € 10, Shopify vanaf € 28, Lightspeed vanaf € 298 per maand (bij jaarbetaling € 21 en € 259). Zo kies je.
 date: 2026-10-17
 updated: 2026-11-24
@@ -19,15 +19,11 @@ sources:
 - Hostinger: Website Bouwer | https://www.hostinger.com/nl/website-maken
 - Mijndomein: MijnWebshop | https://www.mijndomein.nl/producten/webshop
 ---
-Verkoop je aan bedrijven, dan stellen je klanten andere eisen dan consumenten. Ze willen prijzen zonder btw zien, op rekening betalen en snel opnieuw bestellen. Niet elk webshopplatform kan dat. Van de zeven platforms die we volgen, noemen er maar vier B2B-functies op hun eigen site.
+Voor een B2B-webshop noemen vier van de zeven platforms die we volgen B2B-functies. Het goedkoopst begin je bij JouwWeb: Pro € 10 en Business € 20 per maand (excl. btw). Wil je per zakelijke klant eigen prijzen en producten, of B2B en consumenten in één winkel? Dan past Shopify, vanaf € 28 per maand (Basic, € 21 bij jaarbetaling).
 
-> **Kort gezegd:** klein beginnen met zakelijke klanten kan bij JouwWeb (Pro € 10, Business € 20 per maand, excl. btw).
->
-> Wil je per klant eigen prijzen, betaalmethoden en producten, of B2B en consumenten in één winkel? Kijk dan naar Shopify (Basic € 28 per maand bij maandbetaling, € 21 bij jaarbetaling).
->
-> Lightspeed eCom heeft B2B pas in Professional (€ 298 per maand, € 259 bij jaarbetaling) en WooCommerce via een betaalde extensie.
->
-> Alle platforms met filter op B2B: [webshopplatforms vergelijken](/vergelijken/).
+> **Direct kiezen:** zet alle platforms met een filter op B2B naast elkaar op [webshopplatforms vergelijken](/vergelijken/), of laat de [ShopMatch](/shop-match/) in vijf vragen kiezen.
+
+Verkoop je aan bedrijven, dan stellen je klanten andere eisen dan consumenten. Ze willen prijzen zonder btw zien, op rekening betalen en snel opnieuw bestellen. Niet elk webshopplatform kan dat. Lightspeed eCom heeft B2B pas in Professional (€ 298 per maand, € 259 bij jaarbetaling) en WooCommerce via een betaalde extensie.
 
 ## Welke platforms hebben B2B-functies?
 

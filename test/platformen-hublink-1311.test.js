@@ -101,7 +101,7 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
       if (!old) continue;
       const path = fileToPath(f);
       if (path !== '/platformen/hostinger/') {
-        if (veld(html, /<title>(.*?)<\/title>/)) assert.equal(veld(html, /<title>(.*?)<\/title>/), veld(old, /<title>(.*?)<\/title>/), `${path} title`);
+        if (veld(html, /<title>(.*?)<\/title>/) && path !== '/blog/b2b-webshop-beginnen/') assert.equal(veld(html, /<title>(.*?)<\/title>/), veld(old, /<title>(.*?)<\/title>/), `${path} title`);
         if (veld(html, /<meta name="description" content="([^"]*)"/)) assert.equal(veld(html, /<meta name="description" content="([^"]*)"/), veld(old, /<meta name="description" content="([^"]*)"/), `${path} meta`);
         if (veld(html, /<h1[^>]*>(.*?)<\/h1>/)) assert.equal(veld(html, /<h1[^>]*>(.*?)<\/h1>/), veld(old, /<h1[^>]*>(.*?)<\/h1>/), `${path} h1`);
       }
@@ -128,8 +128,8 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
     assert.match(hub, /Laatst bijgewerkt <time datetime="2026-11-24">24 november 2026<\/time>/);
     assert.doesNotMatch(hub, /"dateModified": ?"2026-11-17"/);
     const shop = readFileSync(join(tOut, 'platformen/shopify/index.html'), 'utf8');
-    assert.match(shop, /Laatst bijgewerkt <time datetime="2026-11-24">24 november 2026<\/time>/);
-    assert.match(shop, /"dateModified": ?"2026-11-24"/);
+    assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-02">2 december 2026<\/time>/); // Golf 2 (2-12)
+    assert.match(shop, /"dateModified": ?"2026-12-02"/);
     assert.match(shop, /"datePublished": ?"2026-10-17"/);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
