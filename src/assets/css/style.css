@@ -682,7 +682,7 @@ footer.site li a,.crumbs a,table a{display:inline-block;min-width:44px}
 .ov-cta{display:block;margin-top:8px}.ov-cta .btn{min-height:40px;padding:6px 14px;font-size:.88rem;white-space:nowrap}
 @media(max-width:699px){.picks{grid-template-columns:none}.ov-cta .btn{width:100%}}
 .ov td.n{white-space:normal;min-width:110px;max-width:240px}
-/* Partner-tag (Dave 2-12-2026): klein label met groen vinkje erachter */
+/* Partner-tag (2-12-2026): klein label met groen vinkje erachter */
 .ptag{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:6px;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 7px 2px 9px;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap;line-height:1.4}
 .ptag svg{width:13px;height:13px;color:var(--ok)}
 th .ptag{margin:4px 0 0 6px}
