@@ -31,25 +31,19 @@ test('build: privacyblok, tabellen, menu-Escape, cookieknoppen', () => {
     for (const m of s.matchAll(/<div class="(table-wrap|tbl)"[^>]*>\s*<table/g)) assert.match(m[0], /tabindex="0" role="region" aria-label="[^"]+"/, f + ': tabel niet focusbaar');
     assert.ok(!/<th( scope="col")?><\/th>/.test(s), f + ': lege kopcel');
     if (!s.includes('/js/consent.js')) continue;
-    assert.match(s, /role="dialog"/, f);
-    assert.match(s, /aria-modal="true"/, f);
-    const wall = s.slice(s.indexOf('<div class="consent"'), s.indexOf('class="consent-status"'));
-    assert.match(wall, /aria-labelledby="consent-name consent-title"/, f + ': dialoognaam zonder sitenaam');
-    assert.match(wall, /id="consent-name"[^>]*>[\s\S]*Shop<b>Match<\/b>/, f + ': sitenaam in de dialoog');
-    assert.match(wall, /<svg[\s\S]*fill="#4b3fc4"[\s\S]*M10 15h20l-1\.6 16\.5/, f + ': headerlogo in de dialoog');
-    assert.match(s, />Accepteren<\/button>/, f);
-    assert.match(s, />Alleen essentieel<\/button>/, f);
-    assert.ok(!/>Weigeren<\/button>/.test(s), f + ': knop Weigeren');
+    // Cookiebanner (2-12-2026), geen muur: geen dialoog/aria-modal/inert, Alleen essentieel en Accepteren gelijkwaardig.
+    assert.ok(!/role="dialog"|aria-modal|\binert\b/.test(s), f + ': muur-markup');
+    assert.match(s, /<section class="consent" aria-labelledby="consent-title"/, f);
+    assert.match(s, /<button type="button" class="consent-btn" data-c="no">Alleen essentieel<\/button><button type="button" class="consent-btn" data-c="yes">Accepteren<\/button>/, f);
     assert.match(s, /\.consent \.consent-btn\{[^}]*min-height:48px/, f + ': knoppen even hoog');
-    assert.match(s, /\.consent \.consent-essential\{[^}]*background:#fff/, f + ': essentieel is een knop');
-    assert.ok(!/\.consent \.consent-essential\{[^}]*(?:border:0|background:none)/.test(s), f + ': essentieel is geen tekstlink');
+    assert.ok(!/>Weigeren<\/button>/.test(s), f + ': knop Weigeren');
     assert.ok(!/body\.has-consent\{padding-bottom/.test(s), f + ': oude balkruimte');
     assert.ok(!s.includes('https://www.googletagmanager.com/gtag/js'), f + ': gtag.js al in HTML');
     assert.ok(!s.includes("analytics_storage:'granted'"), f + ': consent default al granted');
     assert.match(s, /analytics_storage:'denied'/);
     assert.ok(s.includes(`'sha256-${hash(boot)}'`), f + ': hash head-stub');
-    assert.ok(s.includes(`'sha256-${hash(unlock)}'`), f + ': hash unlock-stub');
-    assert.ok(s.includes(boot) && s.includes(unlock), f + ': stubs');
+    assert.ok(!s.includes(unlock), f + ': geen unlock-stub (banner zet niets op inert)');
+    assert.ok(s.includes(boot), f + ': stub');
   }
   assert.match(readFileSync('dist/js/menu.js', 'utf8'), /Escape/);
 });
