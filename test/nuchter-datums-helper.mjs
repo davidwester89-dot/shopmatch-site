@@ -20,5 +20,5 @@ export const JA_PADEN_TEST = new Set(['/platformen/jouwweb/', '/webshop-beginnen
 // 2-12 (AEO + CRO Golf 2): eigen bodywijziging op twee pagina's (src/l7-golf2-0212.mjs). Hubs niet tillen.
 export const G2_PADEN_TEST = new Set(['/platformen/shopify/', '/blog/b2b-webshop-beginnen/']);
 // 2-12 (conversie-design): eigen bodywijziging op de homepage (src/l7-design-0212.mjs).
-export const DR_PADEN_TEST = new Set(['/', '/vergelijken/', '/platformen/', '/over/']);
+export const DR_PADEN_TEST = new Set(['/', '/vergelijken/', '/platformen/', '/over/', '/beste-webshop-platform/', '/blog/dropshipping-webshop-maken/', '/blog/hostinger-website-webshop-kosten/', '/blog/shopify-wix-jouwweb-kleine-webshop/', '/gratis-website-maken/', '/platformen/hostinger/', '/platformen/wix/', '/shop-match/', '/vergelijken/shopify-vs-lightspeed/', '/vergelijken/shopify-vs-woocommerce/', '/vergelijken/wix-vs-jouwweb/', '/website-maken-zzp/']);
 export const revisieDatum = (pad, vorige) => DR_PADEN_TEST.has(pad) ? '2026-12-02' : G2_PADEN_TEST.has(pad) ? '2026-12-02' : JA_PADEN_TEST.has(pad) ? '2026-12-01' : JW_PADEN_TEST.has(pad) ? '2026-11-25' : (DS_PADEN.has(pad) && buildDag() >= '2026-11-24') ? '2026-11-24' : STIJL_PADEN.has(pad) ? '2026-11-24' : vorige;

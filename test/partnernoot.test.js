@@ -13,7 +13,7 @@ const B = A.replace('/a"', '/b"');
 const G = '<a class="btn" href="https://example.com/g" rel="noopener" data-vendor="g">Naar G</a>';
 
 test('partnerzin: één zin per blok met partnerlink(s), geen zin zonder partnerlink, geen label', () => {
-  assert.equal(PARTNER_NOOT, 'Sommige links zijn partnerlinks; dat verandert de volgorde nooit.');
+  assert.equal(PARTNER_NOOT, 'Sommige links zijn partnerlinks.');
   const blok = (x) => `<div class="out">${x}</div>`;
   const out = partnerNoten(`<main>${blok(A + B)}<p>tekst</p>${blok(G)}</main>`);
   assert.equal(out.split(NOOT_HTML).length - 1, 1);
@@ -46,7 +46,7 @@ test('build: geen label per knop, precies 1 zin per partnerblok, rel sponsored n
       assert.ok(s.startsWith(NOOT_HTML, b.end) || s.startsWith(NOOT_KORT, b.end), `${f}: blok met partnerlink zonder zin`);
       assert.ok(!s.slice(b.start, b.end).includes(NOOT_HTML) && !s.slice(b.start, b.end).includes(NOOT_KORT), `${f}: zin binnen een blok`);
     }
-    assert.equal(s.split(NOOT_HTML).length - 1 + s.split(NOOT_KORT).length - 1, bl.length, `${f}: aantal zinnen ≠ aantal partnerblokken`);
+    assert.equal(NOOT_HTML === NOOT_KORT ? s.split(NOOT_HTML).length - 1 : s.split(NOOT_HTML).length - 1 + s.split(NOOT_KORT).length - 1, bl.length, `${f}: aantal zinnen ≠ aantal partnerblokken`);
     links += ls.length; blokken += bl.length;
   }
   assert.ok(links > 0 && blokken > 0, 'live partnerlinks verwacht');

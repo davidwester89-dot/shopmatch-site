@@ -2,7 +2,9 @@
 // (bodywijziging /). Alleen '/' tilt; logo's in kleur en mobiele hero zijn alleen CSS.
 export const DR_UPD = '2026-12-02';
 // Plus: partners eerst met tag (Dave 2-12-2026) en de partnerzin zonder 'dat verandert de volgorde nooit' op elke pagina met een partnerblok.
-export const DR_PADEN = new Set(['/', '/vergelijken/', '/platformen/', '/over/']);
+// Sitecheck 2-12 avond: partnerzin overal kort ('Sommige links zijn partnerlinks.'), want partners staan bovenaan. Bodywijziging op deze pagina's.
+export const NOOT_PADEN = new Set(['/beste-webshop-platform/', '/blog/dropshipping-webshop-maken/', '/blog/hostinger-website-webshop-kosten/', '/blog/shopify-wix-jouwweb-kleine-webshop/', '/gratis-website-maken/', '/platformen/hostinger/', '/platformen/wix/', '/shop-match/', '/vergelijken/shopify-vs-lightspeed/', '/vergelijken/shopify-vs-woocommerce/', '/vergelijken/wix-vs-jouwweb/', '/website-maken-zzp/']);
+export const DR_PADEN = new Set(['/', '/vergelijken/', '/platformen/', '/over/', ...NOOT_PADEN]);
 const NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const fmt = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${NL[m - 1]} ${y}`; };
 const updatedTime = /((?:[Ll]aatst\s+)?(?:[Bb]ijgewerkt|[Uu]pdated)(?:\s+(?:op|on))?\s*:?\s*)(<time\b[^>]*datetime=")[^"]+("[^>]*>)[^<]*(<\/time>)/g;
