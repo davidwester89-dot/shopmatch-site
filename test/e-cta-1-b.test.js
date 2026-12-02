@@ -18,6 +18,7 @@ import { secties, plekFouten } from './e-cta-b-plek.mjs';
 // zin (geen nieuwe tekst: bewaakt door L7 met de B-unwrap), interne links wijken nooit (o.a. SEO-01 /platformen/shopify/ → /platformen/wix/).
 // Aanvulling 17-11 (seo-review-5380612.md, besluit punten 8-10): geen B in koppen, B op de eerste vermelding in p/li per H2-sectie,
 // alleen bestaande woorden linken, bronregels byte-gelijk.
+import { G2_PADEN } from '../src/l7-golf2-0212.mjs';
 const PRE_B = '19e0f98f4cc3736d878e9e14b16eaca60944f88f'; // golf-1-tip vóór B (vendor-fix, herbouw op db882b4 / 25-11-v3): referentie voor interne links, koppen, bronregels en tekst
 let basisDir = null;
 /** dist van PRE_B (eenmalig gebouwd in een tijdelijke map), of null als de commit niet in deze clone zit. */
@@ -133,6 +134,7 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
   let n = 0;
   for (const p of alle(SITE.root)) {
     const h = readFileSync(join(SITE.root, p, 'index.html'), 'utf8'); if (!bLinks(h).length) continue;
+    if (G2_PADEN.has(p)) continue; // Golf 2 (2-12): eigen body- en kopwijziging (direct antwoord + FAQ), getest in golf2-0212
     const oud = oudePagina(p); assert.ok(oud, `${p}: B op een pagina die vóór B niet bestond`); n++;
     // L4 1-12: JouwWeb-actie t/m 31 dec 2026 (plain tekst, geen <time>); rest van de body blijft gelijk aan PRE_B.
     const oudN = oud.replaceAll('30 november 2026', '31 december 2026');
