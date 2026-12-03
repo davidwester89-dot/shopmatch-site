@@ -137,7 +137,7 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
     if (G2_PADEN.has(p)) continue; // Golf 2 (2-12): eigen body- en kopwijziging (direct antwoord + FAQ), getest in golf2-0212
     const oud = oudePagina(p); assert.ok(oud, `${p}: B op een pagina die vóór B niet bestond`); n++;
     // L4 1-12: JouwWeb-actie t/m 31 dec 2026 (plain tekst, geen <time>); rest van de body blijft gelijk aan PRE_B.
-    const oudN = oud.replaceAll('30 november 2026', '31 december 2026');
+    const oudN = oud.replaceAll('30 november 2026', '31 december 2026').replaceAll('Sommige links zijn partnerlinks; dat verandert de volgorde nooit.', 'Sommige links zijn partnerlinks.'); // 3-12: partnerzin kort
     // linktekst zonder label = het woord dat er al stond: na de unwrap is de body gelijk aan de stand vóór B
     assert.equal(bodyFingerprint(h, CFG), bodyFingerprint(oudN, CFG), `${p}: tekst gewijzigd t.o.v. ${PRE_B} (niet alleen een bestaand woord gelinkt)`);
     assert.equal(bodyFingerprint(zonderB(h), CFG), bodyFingerprint(oudN, CFG), `${p}: zonderB ≠ stand vóór B`);
