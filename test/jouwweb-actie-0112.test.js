@@ -22,7 +22,7 @@ test('L7 1-12: JouwWeb-actiepagina\'s en /shop-match/ op 2026-12-01; hubs ongewi
   for (const p of TEKST_PADEN) {
     assert.match(read(`dist${p}index.html`), /31 december 2026/, p);
   }
-  for (const [p, d] of [['/blog/', '2026-11-24'], ['/platformen/', '2026-12-02'], ['/gidsen/', '2026-11-05'], ['/privacy/', '2026-11-30']]) {
+  for (const [p, d] of [['/blog/', '2026-11-24'], ['/platformen/', '2026-12-02'], ['/gidsen/', '2026-11-05'], ['/privacy/', '2026-12-03']]) {
     assert.match(sm, new RegExp(`<loc>https://shopmatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${d}</lastmod>`), p);
   }
 });
