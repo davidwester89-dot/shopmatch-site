@@ -1,6 +1,7 @@
 // AEO + CRO Golf 2 (2-12-2026): direct antwoord 40–60 woorden onder de H1, FAQ zichtbaar = FAQPage-schema, datums = pushdatum, hubs niet getild.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { revisieDatum } from './nuchter-datums-helper.mjs';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { G2_UPD, G2_PADEN, SHOPIFY_FAQ } from '../src/l7-golf2-0212.mjs';
@@ -13,8 +14,9 @@ test('Golf 2: direct antwoord, FAQ-schema = zichtbare FAQ, datums 2026-12-02, hu
   const sm = read('dist/sitemap.xml');
   for (const p of G2_PADEN) {
     const h = read(`dist${p}index.html`);
-    assert.ok(sm.includes(`<loc>https://shopmatch.nl${p}</loc><lastmod>${G2_UPD}</lastmod>`), p);
-    assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${G2_UPD}">`, 'i'), p);
+    const d = revisieDatum(p, G2_UPD); // 3-12: partnerzin kort
+    assert.ok(sm.includes(`<loc>https://shopmatch.nl${p}</loc><lastmod>${d}</lastmod>`), p);
+    assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${d}">`, 'i'), p);
     assert.match(h, /"datePublished": ?"2026-10-17"/, p);
     // Eerste alinea na de bijgewerkt-regel = direct antwoord van 40–60 woorden.
     const na = h.slice(h.indexOf('</h1>'));

@@ -128,8 +128,8 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
     assert.match(hub, /Laatst bijgewerkt <time datetime="2026-12-02">2 december 2026<\/time>/); // 2-12: partners eerst
     assert.doesNotMatch(hub, /"dateModified": ?"2026-11-17"/);
     const shop = readFileSync(join(tOut, 'platformen/shopify/index.html'), 'utf8');
-    assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-02">2 december 2026<\/time>/); // Golf 2 (2-12)
-    assert.match(shop, /"dateModified": ?"2026-12-02"/);
+    assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-03">3 december 2026<\/time>/); // Golf 2 (2-12)
+    assert.match(shop, /"dateModified": ?"2026-12-03"/);
     assert.match(shop, /"datePublished": ?"2026-10-17"/);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
