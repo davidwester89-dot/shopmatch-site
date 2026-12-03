@@ -15,7 +15,7 @@ export const bron = (...lists) => {
   const all = lists.flat();
   const seen = new Set();
   const uniq = all.filter(([, u]) => (seen.has(u) ? false : seen.add(u)));
-  return `<p class="src">Bronnen: ${uniq.map(([t, u]) => `<a href="${u}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`;
+  return `<p class="src bronregel">Bronnen: ${uniq.map(([t, u]) => `<a href="${u}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`;
 };
 /** Bronnen van de checklist van één of meer platforms (unieke URL's, met naam van het platform). */
 export const featureBronnen = (...ids) => ids.flatMap((id) => [...new Set(Object.values(FEATURES[id]).map((f) => f.s).filter(Boolean))].map((u) => [`${P[id].naam.split(' ')[0]}: ${bronTekst(u)}`, u]));

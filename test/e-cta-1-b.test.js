@@ -130,7 +130,7 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
   pagina('/');
   if (!basis()) { t.skip(`${PRE_B} niet in deze clone`); return; }
   const koppen = (h) => [...h.matchAll(/<h[1-6]\b[\s\S]*?<\/h[1-6]>/g)].map((m) => m[0]);
-  const bron = (h) => [...h.matchAll(/<(p|div|ul)\b[^>]*\sclass="[^"]*\b(?:src|sources|bron)\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g)].map((m) => m[0]);
+  const bron = (h) => [...h.matchAll(/<(p|div|ul)\b[^>]*\sclass="[^"]*\b(?:src|sources|bron)\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g)].map((m) => m[0].replace(" bronregel", "")); // 3-12: klasse bronregel (verborgen, Dave) telt niet
   let n = 0;
   for (const p of alle(SITE.root)) {
     const h = readFileSync(join(SITE.root, p, 'index.html'), 'utf8'); if (!bLinks(h).length) continue;
