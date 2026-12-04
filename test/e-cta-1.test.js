@@ -16,7 +16,7 @@ import { loadPosts } from '../src/blog.mjs';
 // Site-adapter ShopMatch: 22 pagina's van de PM-kaart + 2 nieuwe posts (18-11, 20-11) = 24.
 const SITE = {
   root: 'dist',
-  aantal: 24,
+  aantal: 25, // 4-12: + Trengo-blog
   build: () => execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } }),
   file: (p) => join('dist', p, 'index.html'),
   gidsBlog: () => [...P.guides.map((g) => g.path), ...loadPosts().map((x) => x.path), '/gidsen/', '/blog/'],
