@@ -58,7 +58,8 @@ export function loadPosts(dir = 'content/blog', today = process.env.BUILD_DATE |
 const faqBlock = (post) => (post.faq.length ? faqHtml(post.faq.map(([q, a]) => [q, tokens(inline(a), post.slug)])) : '');
 
 export function postPage(post, all) {
-  const others = all.filter((x) => x.slug !== post.slug).slice(0, 2);
+  // 4-12: de Trengo-post staat niet in 'Meer op de blog' van andere posts (E-CTA-1 B: koppen en interne links blijven gelijk aan PRE_B).
+  const others = all.filter((x) => x.slug !== post.slug && (post.slug === 'klantenservice-webshop-trengo' || x.slug !== 'klantenservice-webshop-trengo')).slice(0, 2);
   const og = `blog-${post.slug}`;
   const body = `
 <article class="article">
