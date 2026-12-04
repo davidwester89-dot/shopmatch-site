@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { SITE, esc, fmtDate, ORG, AUTHOR } from './layout.mjs';
 import { parsePost, markdown, inline } from './markdown.mjs';
 import { knop } from './lib/partnerlinks.js';
+import { partnerKnop } from './paginapartners.mjs';
+import { PTAG } from './parts.mjs';
 import { vervangTekstlinks } from './b-tekstlink.mjs';
 import { PLATFORMS } from './lib/platforms.js';
 import { faqHtml, matchCta } from './parts.mjs';
@@ -16,6 +18,7 @@ export const TOOLNAMES = {
   '/platformen/': 'Alle platforms op een rij',
   '/webshop-beginnen-kosten/': 'Wat kost een webshop beginnen?',
 };
+const PNAAM = { trengo: 'Trengo' };
 const readMin = (w) => Math.max(1, Math.round(w / 200));
 // Bestaande leesduurschatting behouden: deze stijlronde verandert geen andere getallen.
 const postReadMin = (p) => p.slug === 'webshop-maken-met-ideal' ? 6 : readMin(p.words);
@@ -25,6 +28,8 @@ function tokens(html, slug) {
   const path = `/blog/${slug}/`;
   return vervangTekstlinks(html
     .replace(/<p>\{\{knop:([a-z]+)\}\}<\/p>/g, (_, id) => { if (!PLATFORMS[id]) throw new Error(`${slug}: onbekend platform ${id}`); return `<div class="out">${knop(id, `blog_${++n}`)}</div>`; })
+    // {{partner:<id>:<knoptekst>}}: productkaart met Official Partner-tag en knop naar een paginapartner (Trengo, 4-12-2026).
+    .replace(/<p>\{\{partner:([a-z]+):([^}]+)\}\}<\/p>/g, (_, id, tekst) => `<div class="out"><p><strong>${PNAAM[id] || id}</strong>${PTAG}</p>${partnerKnop(id, `blog_${++n}`, tekst)}</div>`)
     .replace(/\{\{score:([a-z]+)\}\}/g, () => { throw new Error(`${slug}: {{score}}-token wordt niet meer getoond`); }), path);
 }
 
