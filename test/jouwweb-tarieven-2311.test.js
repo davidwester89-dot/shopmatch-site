@@ -21,6 +21,6 @@ test('JouwWeb: H2 tarieven + bijkomende kosten, tabel, interne links, L7-datum 1
   for (const l of ['/vergelijken/wix-vs-jouwweb/', '/gratis-website-maken/', '/website-maken-zzp/', '/blog/shopify-wix-jouwweb-kleine-webshop/', '/shop-match/']) assert.ok(h.includes(`href="${l}"`), l);
   assert.ok(h.includes('href="https://www.jouwweb.nl/tarieven"'));
   assert.doesNotMatch(h, /data-vendor="jouwweb"|rel="[^"]*sponsored[^"]*"[^>]*jouwweb/);
-  assert.match(h, /"dateModified": ?"2026-12-01"/);
-  assert.match(h, /bijgewerkt (op )?<time datetime="2026-12-01">/i);
+  assert.match(h, /"dateModified": ?"2026-12-06"/); // 6-12 SEO/AEO-ronde (was 1-12)
+  assert.match(h, /bijgewerkt (op )?<time datetime="2026-12-06">/i);
 });
