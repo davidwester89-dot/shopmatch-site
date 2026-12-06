@@ -73,11 +73,12 @@ function intern(cfg, soort, blok, cls = '', tekst = cfg[soort].tekst) {
 // Geen prijzen of datums; ontbreekt het veld, dan geen regel. Zit binnen <aside data-ecta="A"> en telt dus niet als bodywijziging (L7 stripCta).
 const pastAls = (p) => (p.pastAls ? `<span class="ecta-pastals">${esc(p.pastAls)}</span>` : '');
 
+// Dave 6-12: één knop per partner, geen losse naamkop ernaast (de knop noemt het merk al, met logo).
 export function blokA(cfg, r) {
   if (r.fallback) {
     return `<aside class="ecta ecta-a ecta-fallback" data-ecta="A"${pmAttr(cfg)} aria-label="Direct vergelijken"><p class="ecta-kop"><strong>Direct vergelijken</strong></p><p class="ecta-knoppen">${intern(cfg, 'keuzehulp', 'A', 'btn')}</p><p class="ecta-alt">${intern(cfg, 'vergelijker', 'A')}</p></aside>`;
   }
-  const kaarten = r.partners.slice(0, MAX_A).map((p, i) => `<li class="ecta-kaart"><span class="ecta-naam">${esc(p.naam)}</span> ${knop(cfg, p, r.path, 'A', i + 1, 'btn ecta-knop')}${pastAls(p)}</li>`).join('');
+  const kaarten = r.partners.slice(0, MAX_A).map((p, i) => `<li class="ecta-kaart">${knop(cfg, p, r.path, 'A', i + 1, 'btn ecta-knop')}${pastAls(p)}</li>`).join('');
   return `<aside class="ecta ecta-a" data-ecta="A"${pmAttr(cfg)} aria-label="Direct vergelijken"><p class="ecta-kop"><strong>Direct vergelijken</strong></p><ul class="ecta-lijst">${kaarten}</ul><p class="ecta-alt">${intern(cfg, 'keuzehulp', 'A', '', 'Of doe de keuzehulp')}</p>${noot(cfg)}</aside>`;
 }
 
