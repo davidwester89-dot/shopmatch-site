@@ -66,12 +66,8 @@ test('build (productie): pagina’s, sitemap, robots, IndexNow, regels', () => {
     const items = [...net.matchAll(/<li><a href="([^"]+)">([^<]*)<b>Match<\/b>([^<]*)<\/a> · ([^<]+)<\/li>/g)].map((m) => [m[1], `${m[2]}Match${m[3]}`, m[4]]);
     assert.deepEqual(items, [
       ['https://boekhoudmatch.nl/', 'BoekhoudMatch.nl', 'Boekhoudprogramma kiezen'],
-      ['https://verduurzaammatch.nl/', 'VerduurzaamMatch.nl', 'Huis verduurzamen'],
-      ['https://warmtepompenmatch.nl/', 'WarmtepompenMatch.nl', 'Warmtepomp kiezen'],
-      ['https://thuisaccumatch.nl/', 'ThuisaccuMatch.nl', 'Thuisaccu kiezen'],
       ['https://kassamatch.nl/', 'KassaMatch.nl', 'Kassasysteem kiezen'],
       ['https://toolmatch.nl/', 'ToolMatch.nl', 'AI-tools kiezen'],
-      ['https://simracingmatch.com/', 'SimracingMatch.com', 'Simrace-setup kiezen'],
     ], f);
     assert.doesNotMatch(net, /<a [^>]*\brel=/, `${f}: netwerkfooter krijgt geen rel`);
     assert.doesNotMatch(net, /shopmatch\.nl|goodfellas|vanlangenart/i, f);
