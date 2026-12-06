@@ -1,6 +1,6 @@
 ---
 title: B2B-webshop maken: welk platform past bij zakelijke klanten?
-seo_title: B2B-webshop platform kiezen: welke past? (2026)
+seo_title: B2B webshop platform vergelijken: 4 opties (2026)
 description: B2B-webshop maken? JouwWeb vanaf € 10, Shopify vanaf € 28, Lightspeed vanaf € 298 per maand (bij jaarbetaling € 21 en € 259). Zo kies je.
 date: 2026-10-17
 updated: 2026-11-24

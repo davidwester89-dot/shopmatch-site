@@ -30,7 +30,7 @@ test('Golf 2: direct antwoord, FAQ-schema = zichtbare FAQ, datums 2026-12-02, hu
     for (const q of faq.mainEntity) assert.ok(zichtbaar.some(([v, a]) => k(v) === k(q.name) && k(a) === k(q.acceptedAnswer.text)), `${p}: ${q.name}`);
   }
   assert.equal(ld(read('dist/platformen/shopify/index.html')).find((x) => x['@type'] === 'FAQPage').mainEntity.length, SHOPIFY_FAQ.length);
-  assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /<title>B2B-webshop platform kiezen: welke past\? \(2026\)<\/title>/);
+  assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /<title>B2B webshop platform vergelijken: 4 opties \(2026\)<\/title>/);
   for (const [p, d0] of [['/', '2026-12-02'], ['/blog/', '2026-11-24'], ['/platformen/', '2026-12-02'], ['/gidsen/', '2026-11-05']]) { // /platformen/ 2-12: partners eerst
     assert.ok(sm.includes(`<loc>https://shopmatch.nl${p}</loc><lastmod>${revisieDatum(p, d0)}</lastmod>`), p);
   }
