@@ -35,7 +35,7 @@ export const MERKEN = {
 const ALLEEN_NA = { make: /(?:Bekijk|Naar|van|bij|met|Probeer|Visit|View|on) $/ };
 
 // Eenkleurige (zwarte) logo's: getekend in de tekstkleur van de knop, zodat ze op donkere en lichte knoppen leesbaar blijven.
-export const MONO = new Set(['groenpand', 'fanatec', 'moza', 'simucube', 'tellow', 'thrustmaster', 'untill', 'wix', 'panasonic', 'ccv', 'nefitbosch', 'mypos']);
+export const MONO = new Set(['groenpand', 'fanatec', 'moza', 'simucube', 'tellow', 'thrustmaster', 'untill', 'wix', 'panasonic', 'ccv', 'nefitbosch', 'mypos', 'hostinger']);
 
 const CSS = '<style id="mlogo-css">a .mlogo{display:inline-block;width:20px;height:20px;object-fit:contain;background:none;border-radius:0;padding:0;box-shadow:none;margin:0 .5em 0 0;vertical-align:middle;flex:none}a .mlogo-mono{background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}</style>';
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
