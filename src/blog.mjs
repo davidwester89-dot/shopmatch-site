@@ -2,6 +2,7 @@
 // Extra tokens in de markdown: {{knop:<platform-id>}} op een eigen regel = knop naar de aanbieder (partnerlink zodra goedgekeurd,
 // via partnerlinks.js; heeft nooit invloed op de volgorde). Scores tonen we niet meer (29-10-2026); een {{score:...}}-token geeft een buildfout.
 import { readdirSync, readFileSync } from 'node:fs';
+import { AUTEUR } from './auteurs.mjs';
 import { join } from 'node:path';
 import { SITE, esc, fmtDate, ORG, AUTHOR } from './layout.mjs';
 import { parsePost, markdown, inline } from './markdown.mjs';
@@ -63,7 +64,7 @@ export function postPage(post, all) {
   const og = `blog-${post.slug}`;
   const body = `
 <article class="article">
-<h1>${esc(post.title)}</h1><p class="src">Door ${SITE.owner} · <time datetime="${post.date}">${fmtDate(post.date)}</time> · ${postReadMin(post)} min lezen</p>
+<h1>${esc(post.title)}</h1><p class="src">Door ${AUTEUR} · <time datetime="${post.date}">${fmtDate(post.date)}</time> · ${postReadMin(post)} min lezen</p>
 ${post.html}
 ${faqBlock(post)}
 ${post.tools.length ? `<aside class="cta"><h2>Vergelijk het zelf</h2><ul>${post.tools.map((t) => `<li><a href="${t}">${esc(TOOLNAMES[t] || t)} →</a></li>`).join('')}</ul></aside>` : ''}

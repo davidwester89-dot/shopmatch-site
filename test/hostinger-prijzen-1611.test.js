@@ -66,9 +66,9 @@ test('F2: geen Hostinger-introprijzen sitebreed, wel verlengprijzen en SC-zin', 
   assert.ok(shop.includes('Wil je klein en goedkoper starten? Kijk dan ook naar'));
   assert.ok(shop.includes('href="/platformen/hostinger/">Hostinger</a>, of naar <a href="/platformen/wix/">Wix</a> als je veel ontwerpvrijheid wilt.'));
   assert.doesNotMatch(shop, /het platform met de laagste instapprijs/);
-  assert.match(shop, /"dateModified": ?"2026-12-03"/); // Golf 2 (2-12)
+  assert.match(shop, /"dateModified": ?"2026-12-06"/); // Golf 2 (2-12) // auteursnamen 6-12
   assert.match(shop, /"datePublished": ?"2026-10-17"/);
-  assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-03">3 december 2026<\/time>/);
+  assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-06">6 december 2026<\/time>/); // auteursnamen 6-12
   const platH = tekst(read('dist/platformen/hostinger/index.html'));
   assert.ok(platH.includes('Eenvoudige site of kleine shop'));
   assert.doesNotMatch(platH, /Laagste instapprijs/);

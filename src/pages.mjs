@@ -1,4 +1,5 @@
 import { SITE, esc, ORG, GA_ID, ICONS, fmtDate } from './layout.mjs';
+import { AUTEUR } from './auteurs.mjs';
 import { PRIVACY_UPDATED, cookieTabel, partnerNetwerk, grondslag, doorgifte, bewaartermijnen, rechten } from './privacy-avg.mjs';
 import { PARTNERLINKS } from './lib/partnerlinks.js';
 import { IDS, CHECKED, GECONTROLEERD, prijsNootVan, FEATURES, BEST_FOR, VERKOOP_VANAF, VERKOOP_PAKKET } from './lib/platforms.js';
@@ -157,7 +158,7 @@ ${uniekeSituaties().map((x) => pickCard(x)).join('\n')}
 <li><strong>Een vaste checklist.</strong> Tien punten die ondernemers nodig hebben, van iDEAL tot kassa. We tellen alleen wat de aanbieder zelf noemt.</li>
 <li><strong>De match is eerlijk.</strong> Eerst wat past, dan je budget, dan de prijs. In overzichten staan partners bovenaan, met de tag Partner.</li>
 </ol>
-<p class="author">Door <a href="/over/">${SITE.owner}</a> · <a href="/over/#methode">Hoe we vergelijken</a></p>
+<p class="author">Door ${AUTEUR} · <a href="/over/#methode">Hoe we vergelijken</a></p>
 </section>
 <section class="sec">
 <h2>Populaire vergelijkingen</h2>${vsCards()}
