@@ -1,4 +1,5 @@
 import { PARTNERLINKS as PARTNERLINKS_MAP } from './lib/partnerlinks.js';
+import { AUTEUR } from './auteurs.mjs';
 import { SITE, esc, ORG, AUTHOR, fmtDate } from './layout.mjs';
 import { PLATFORMS, CHECKED, GECONTROLEERD, FEATURES, BEST_FOR, VERKOOP_VANAF, VERKOOP_PAKKET, MAX_PRODUCTEN } from './lib/platforms.js';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, score, waardeTekst } from './lib/checklist.js';
@@ -10,7 +11,7 @@ export const P = PLATFORMS;
 export const perAanbieder = (ids) => Object.keys(GECONTROLEERD).filter((id) => ids.includes(id)).map((id) => [P[id].naam.split(' ')[0], GECONTROLEERD[id]]);
 const perTekst = (per) => per.map(([n, d]) => `, ${esc(n)} op ${fmtDate(d)}`).join('');
 export const DATE = '2026-10-17';
-export const by = (d = DATE) => `<p class="src">Door ${SITE.owner} · ${fmtDate(d)}</p>`;
+export const by = (d = DATE) => `<p class="src">Door ${AUTEUR} · ${fmtDate(d)}</p>`;
 export const bron = (...lists) => {
   const all = lists.flat();
   const seen = new Set();
@@ -97,4 +98,4 @@ export function matrix(ids) {
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 export const isPartner = (id) => !!PARTNERLINKS_MAP[id];
 export const ptag = (id) => (isPartner(id) ? PTAG : '');
-export const methodBox = (h = 'h2', per = []) => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Prijs van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, zoals die het toont, met link naar de bron. Of btw inbegrepen is, staat per platform voor zover de aanbieder het vermeldt.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of de aanbieder het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel of review. Prijs staat er apart naast.</li><li><strong>Partners eerst in overzichten.</strong> Platforms met een partnerlink staan bovenaan, met de tag Partner. Daarna: meeste checklistpunten die de aanbieder noemt, dan prijs. De match kijkt naar wat past, dan je budget, dan de prijs; daar telt commissie nooit mee.</li></ol><p class="src">Door ${SITE.owner} · Prijzen gecontroleerd op ${fmtDate(CHECKED)}${perTekst(per)}</p></section>`;
+export const methodBox = (h = 'h2', per = []) => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Prijs van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, zoals die het toont, met link naar de bron. Of btw inbegrepen is, staat per platform voor zover de aanbieder het vermeldt.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of de aanbieder het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel of review. Prijs staat er apart naast.</li><li><strong>Partners eerst in overzichten.</strong> Platforms met een partnerlink staan bovenaan, met de tag Partner. Daarna: meeste checklistpunten die de aanbieder noemt, dan prijs. De match kijkt naar wat past, dan je budget, dan de prijs; daar telt commissie nooit mee.</li></ol><p class="src">Door ${AUTEUR} · Prijzen gecontroleerd op ${fmtDate(CHECKED)}${perTekst(per)}</p></section>`;

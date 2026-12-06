@@ -52,6 +52,6 @@ test('L7 4-11: lastmod, zichtbare bijgewerkt-regel en dateModified', () => {
 test('Regel D: /platformen/lightspeed/ zat niet in SP_PADEN (alleen titel, destijds 3-11); F1 tilt naar 18-11 door eigen bodywijziging', () => {
   assert.ok(!SP_PADEN.has('/platformen/lightspeed/'));
   assert.ok(F1_PADEN.has('/platformen/lightspeed/'));
-  assert.ok(read('dist/sitemap.xml').includes(`<loc>https://shopmatch.nl/platformen/lightspeed/</loc><lastmod>${F1_UPD}</lastmod>`));
-  assert.match(read('dist/platformen/lightspeed/index.html'), new RegExp(`"dateModified": ?"${F1_UPD}"`));
+  assert.ok(read('dist/sitemap.xml').includes(`<loc>https://shopmatch.nl/platformen/lightspeed/</loc><lastmod>2026-12-06</lastmod>`));
+  assert.match(read('dist/platformen/lightspeed/index.html'), /"dateModified": ?"2026-12-06"/); // auteursnamen 6-12
 });

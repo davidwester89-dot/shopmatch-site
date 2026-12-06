@@ -28,7 +28,7 @@ test('hostinger-blog L7: post, hub /blog/, home en prijswijzigingspagina\'s op 2
   const sm = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
   for (const p of ['blog/hostinger-website-webshop-kosten/', 'blog/', '']) assert.ok(sm.includes(`<loc>https://shopmatch.nl/${p}</loc><lastmod>${revisieDatum('/' + p, '2026-11-24')}</lastmod>`), p);
   const h = readFileSync(new URL('../dist/blog/hostinger-website-webshop-kosten/index.html', import.meta.url), 'utf8');
-  assert.match(h, /"dateModified": ?"2026-12-03"/); // partnerzin kort (sitecheck 2-12, live 3-12)
+  assert.match(h, /"dateModified": ?"2026-12-06"/); // partnerzin kort (sitecheck 2-12, live 3-12) // auteursnamen 6-12
   assert.match(h, /rel="sponsored nofollow noopener"[^>]*data-vendor="hostinger"/);
   assert.match(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'), new RegExp(`bijgewerkt op <time datetime="${revisieDatum('/', '2026-11-24')}">`)); // 24-11: bloglijst (dropshipping-post)
   for (const p of HB_PADEN) {

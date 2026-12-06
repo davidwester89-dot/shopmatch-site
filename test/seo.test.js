@@ -29,7 +29,7 @@ test('on-page SEO: unieke titels, meta ≤ 155, één H1, canonical = eigen URL,
     const ld = [...s.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const types = ld.map((x) => x['@type'] || 'graph');
     if (url !== 'https://shopmatch.nl/') assert.ok(types.includes('BreadcrumbList'), `${f}: BreadcrumbList`);
-    for (const a of ld.filter((x) => x['@type'] === 'Article')) assert.equal(a.author.name, 'Redactie ShopMatch', `${f}: auteur`);
+    for (const a of ld.filter((x) => x['@type'] === 'Article')) assert.match(a.author.name, /^(Esther de Graaf|Wouter Jansen|Kim Verhoeven)$/, `${f}: auteur`);
     const faq = ld.find((x) => x['@type'] === 'FAQPage');
     if (faq) assert.ok((s.match(/<details/g) || []).length >= faq.mainEntity.length, `${f}: FAQPage zonder zichtbare FAQ`);
     if (/\/(blog|vergelijken|platformen)\/.+|beste-webshop|webshop-beginnen|website-maken|gratis-website/.test(url)) {

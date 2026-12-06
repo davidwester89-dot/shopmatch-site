@@ -133,7 +133,7 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
   const bron = (h) => [...h.matchAll(/<(p|div|ul)\b[^>]*\sclass="[^"]*\b(?:src|sources|bron)\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g)].map((m) => m[0].replace(" bronregel", "")); // 3-12: klasse bronregel (verborgen, Dave) telt niet
   let n = 0;
   for (const p of alle(SITE.root)) {
-    const h = readFileSync(join(SITE.root, p, 'index.html'), 'utf8'); if (!bLinks(h).length) continue;
+    const h = readFileSync(join(SITE.root, p, 'index.html'), 'utf8').replace(/Door (Esther de Graaf|Wouter Jansen|Kim Verhoeven)/g, 'Door Redactie ShopMatch'); if (!bLinks(h).length) continue; // auteursnamen 6-12: byline telt hier niet
     if (G2_PADEN.has(p)) continue; // Golf 2 (2-12): eigen body- en kopwijziging (direct antwoord + FAQ), getest in golf2-0212
     const oud = oudePagina(p); assert.ok(oud, `${p}: B op een pagina die vóór B niet bestond`); n++;
     // L4 1-12: JouwWeb-actie t/m 31 dec 2026 (plain tekst, geen <time>); rest van de body blijft gelijk aan PRE_B.

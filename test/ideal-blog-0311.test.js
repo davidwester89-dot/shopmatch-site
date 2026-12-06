@@ -18,8 +18,8 @@ test('iDEAL-blog: title, meta, H1 en byline volgens briefing', () => {
   const h = read(P);
   assert.match(h, /<title>Webshop maken met iDEAL: platforms en kosten per betaling<\/title>/);
   assert.match(h, /<meta name="description" content="Welke webshopplatforms hebben iDEAL ingebouwd en wat kost een betaling\? Shopify, Wix, JouwWeb, WooCommerce en meer naast elkaar, plus wat Wero verandert\.">/);
-  assert.match(h, /Door Redactie ShopMatch · <time datetime="2026-11-03">/);
-  assert.match(h, /"author": ?\{"@type": ?"Organization", ?"name": ?"Redactie ShopMatch"/);
+  assert.match(h, /Door (Esther de Graaf|Wouter Jansen|Kim Verhoeven) · <time datetime="2026-11-03">/);
+  assert.match(h, /"author": ?\{"@type": ?"Person", ?"name": ?"(Esther de Graaf|Wouter Jansen|Kim Verhoeven)"/);
   assert.equal((h.match(/property="og:image"/g) || []).length, 1);
 });
 
@@ -52,5 +52,5 @@ test('L7 3-11 (iDEAL-blog): lastmod, dateModified en zichtbare bijgewerkt-regel 
     if (p !== '/blog/') assert.equal(dm, lm, `${p} dateModified ${dm} = lastmod ${lm}`);
   }
   // 5-11: bronlinks Wero/Shopify/Wix hersteld (bodywijziging) → post op de pushdatum 2026-11-05 (test/ideal-bronlinks-0511.test.js).
-  assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/blog\/webshop-maken-met-ideal\/<\/loc><lastmod>2026-11-24<\/lastmod>/);
+  assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/blog\/webshop-maken-met-ideal\/<\/loc><lastmod>2026-12-06<\/lastmod>/); // auteursnamen 6-12
 });
