@@ -100,7 +100,7 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
       const old = bPages.get(f);
       if (!old) continue;
       const path = fileToPath(f);
-      if (path !== '/platformen/hostinger/') {
+      if (path !== '/platformen/hostinger/' && path !== '/platformen/squarespace/') { // squarespace: doorverwijzing → pagina (audit 6-12)
         if (veld(html, /<title>(.*?)<\/title>/) && path !== '/blog/b2b-webshop-beginnen/') assert.equal(veld(html, /<title>(.*?)<\/title>/), veld(old, /<title>(.*?)<\/title>/), `${path} title`);
         if (veld(html, /<meta name="description" content="([^"]*)"/)) assert.equal(veld(html, /<meta name="description" content="([^"]*)"/), veld(old, /<meta name="description" content="([^"]*)"/), `${path} meta`);
         if (veld(html, /<h1[^>]*>(.*?)<\/h1>/)) assert.equal(veld(html, /<h1[^>]*>(.*?)<\/h1>/), veld(old, /<h1[^>]*>(.*?)<\/h1>/), `${path} h1`);

@@ -44,6 +44,16 @@ const VOORBEELDEN = [
   ['Website zonder verkoop', { doel: 'site', producten: '0', budget: 'laag', techniek: 'geen', nl: 'nee' }],
 ];
 const antwoordTekst = (a) => VRAGEN.map((v) => v.opties.find(([val]) => val === a[v.id])[1]).join(' · ');
+// Audit 6-12-2026: hetzelfde platform nooit twee keer als 'Beste keuze'. Twee situaties met dezelfde winnaar worden één kaart (titels samen, regels samen).
+const uniekeSituaties = () => {
+  const lijst = [...situaties().filter((x) => x.top && isPartner(x.top)), ...situaties().filter((x) => x.top && !isPartner(x.top))];
+  const uit = [];
+  for (const x of lijst) {
+    const al = uit.find((y) => y.top === x.top);
+    if (al) { al.titel = `${al.titel}, ook ${x.titel[0].toLowerCase()}${x.titel.slice(1)}`.replace(', ook laagste prijs als je vooruit betaalt', ', ook het goedkoopst bij jaarbetaling'); al.regel = `${al.regel} ${x.regel}`; } else uit.push({ ...x });
+  }
+  return uit;
+};
 const matchVoorbeelden = () => `<section class="method" id="voorbeelden"><h2>Voorbeelden: zo valt de match uit</h2><p>Vier voorbeeldsituaties met de top 3 die de match nu geeft. Andere antwoorden geven een andere volgorde.</p>
 ${VOORBEELDEN.map(([titel, a]) => `<h3>${esc(titel)}</h3><p class="sub">Antwoorden: ${esc(antwoordTekst(a))}</p><ol>${score(a).slice(0, 3).map((r) => `<li><a href="/platformen/${P[r.id].slug}/">${esc(P[r.id].naam)}</a>${((w) => (w.length ? ` – ${esc(w.join('; '))}` : ''))(r.waarom.filter((w) => !w.includes('€')))}</li>`).join('')}</ol>`).join('\n')}
 <p>Prijs en uitleg per platform zie je in je eigen uitslag, of op <a href="/vergelijken/">alle platforms naast elkaar</a>.</p></section>`;
@@ -129,7 +139,7 @@ ${HERO_ART}
 <h2 id="h-picks">Beste keuze per situatie</h2>
 <p class="sub">Per situatie bepaalt een vaste regel op functies en prijs de keuze, uit de sites van de aanbieders.</p>
 <div class="picks out">
-${[...situaties().filter((x) => x.top && isPartner(x.top)), ...situaties().filter((x) => x.top && !isPartner(x.top))].map((x) => pickCard(x)).join('\n')}
+${uniekeSituaties().map((x) => pickCard(x)).join('\n')}
 </div>
 <p class="picks-more"><a href="/shop-match/">Jouw situatie is anders? Doe de match in 1 minuut →</a></p>
 </section>
