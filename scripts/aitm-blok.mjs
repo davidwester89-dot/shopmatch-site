@@ -12,7 +12,7 @@ const T = {
  "webshop": {
   "doel": "/ai-voor-webshops/",
   "kop": "Productteksten en klantvragen met AI",
-  "tekst": "Een AI-tool op maat schrijft productteksten in de stijl van jouw webshop en zet antwoorden op klantvragen en retourmails voor je klaar. Jij keurt goed voordat er iets online gaat. Vaste prijs vanaf €950, eerst een gratis demo.",
+  "tekst": "Een AI-tool op maat schrijft productteksten in de stijl van jouw webshop en zet antwoorden op klantvragen en retourmails voor je klaar. Jij keurt goed voordat er iets online gaat. Vaste prijs vanaf €895, eerst een gratis demo.",
   "knop": "Bekijk AI voor webshops bij AI Tool Match"
  }
 };
