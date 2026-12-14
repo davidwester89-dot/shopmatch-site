@@ -19,7 +19,9 @@ test('SC-punten 01-11: kolomkop, stempels, Lightspeed-titel, filterregel', () =>
   assert.match(tekst('/platformen/shopify/'), /Prijzen gecontroleerd op 17 oktober 2026[^.]*?, Shopify op 1 november 2026/);
   const t = read('dist/platformen/lightspeed/index.html').match(/<title>(.*?)<\/title>/)[1];
   assert.equal(t, 'Lightspeed kosten 2026: vanaf € 78 p/m (€ 68 jaarbetaling)'); assert.ok(t.length <= 60);
-  assert.match(tekst('/vergelijken/'), /Noemt een aanbieder geen maximum aantal producten, dan filteren we zonder grens\./);
+  // Dave 14-12: geen uitleg- of tellerregel meer onder het filter; bij 0 platforms staat #f-empty.
+  assert.doesNotMatch(tekst('/vergelijken/'), /telt mee|van 7 platforms/);
+  assert.match(read('dist/vergelijken/index.html'), /id="f-empty"/);
   // Klopt met de code: vergelijk.js behandelt data-max="nv" (niet vermeld) als Infinity.
   assert.match(read('src/assets/js/vergelijk.js'), /d\.max === 'inf' \|\| d\.max === 'nv' \? Infinity/);
 });

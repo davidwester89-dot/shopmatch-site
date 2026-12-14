@@ -31,7 +31,7 @@ test('partner-FAQ en Niet vermeld: actueel en overal gelijk', () => {
   assert.match(zichtbaar(home), /Soms\. De knoppen naar [^.]+ zijn partnerlinks/);
   assert.equal(punt(null), 0, 'checklist: niet vermeld = 0 punten (anders klopt de uitleg niet meer)');
   for (const f of files('dist')) assert.doesNotMatch(zichtbaar(read(f)), /[Nn]iet vermeld telt (als 0|niet mee)|telt het als 0/, f);
-  for (const p of ['/vergelijken/', '/over/', '/platformen/mijndomein/']) assert.match(zichtbaar(read(`dist${p}index.html`)), /levert (het )?geen punt op, net als nee/, p);
+  for (const p of ['/over/', '/platformen/mijndomein/']) /* /vergelijken/: uitlegregel onder filter weg (Dave 14-12) */ assert.match(zichtbaar(read(`dist${p}index.html`)), /levert (het )?geen punt op, net als nee/, p);
 });
 
 test('L7 3-11: lastmod, zichtbare bijgewerkt-regel en dateModified', () => {
