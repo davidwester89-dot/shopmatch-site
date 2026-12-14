@@ -3,7 +3,7 @@ title: Klantenservice voor je webshop: WhatsApp, mail en chat in één inbox
 seo_title: Klantenservice webshop: Trengo prijzen (2026)
 description: Klantvragen via WhatsApp, mail, chat en Instagram in één inbox? Zo werkt Trengo voor webshops, wat Base, Boost en Pro kosten en wanneer het loont.
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-14
 checked: 2026-12-03
 tools: /shop-match/, /vergelijken/, /webshop-beginnen-kosten/
 sources:
@@ -20,7 +20,7 @@ Een groeiende webshop krijgt vragen via alle kanalen tegelijk. De ene klant appt
 
 ## Waarom één inbox voor je klantenservice?
 
-Zolang je alleen werkt, red je het met je gewone mailbox en WhatsApp op je telefoon. Dat verandert als er een collega bij komt. Dan wil je zien wie een vraag al heeft opgepakt, wat er eerder met een klant is besproken en welke berichten nog open staan.
+Zolang je alleen werkt, red je het met je gewone mailbox en WhatsApp op je telefoon. Dat verandert als er een collega bij komt. Dan wil je zien wie een vraag al heeft opgepakt, wat er eerder met een klant is besproken en welke berichten nog openstaan.
 
 In een gedeelde inbox wijs je elk gesprek toe aan een collega. Je ziet de hele geschiedenis van een klant, over alle kanalen. Voor vragen die steeds terugkomen, zoals "waar is mijn pakket?", gebruik je vaste antwoorden. Zo blijft er niets liggen en antwoord je niet twee keer op hetzelfde bericht.
 
