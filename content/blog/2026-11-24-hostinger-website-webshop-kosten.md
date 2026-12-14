@@ -1,7 +1,7 @@
 ---
 title: Hostinger: website of webshop — prijzen en limieten
 seo_title: Hostinger website of webshop: prijzen en limieten
-description: Wat kost Hostinger Website Builder voor een site of webshop? Abonnementen, limieten en wanneer Wix of Shopify logischer is — alleen Hostinger-prijzen.
+description: Wat kost Hostinger Website Bouwer voor een site of webshop? Abonnementen, limieten en wanneer Wix of Shopify logischer is — alleen Hostinger-prijzen.
 date: 2026-11-24
 updated: 2026-11-24
 checked: 2026-11-05
