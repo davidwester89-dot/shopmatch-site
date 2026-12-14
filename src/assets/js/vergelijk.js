@@ -2,7 +2,6 @@
 const form = document.getElementById('filters');
 const tbody = document.querySelector('#matrix tbody');
 const rows = [...tbody.rows];
-const count = document.getElementById('f-count');
 const empty = document.getElementById('f-empty');
 const idsBox = document.getElementById('f-ids');
 const sort = document.getElementById('f-sort');
@@ -20,7 +19,6 @@ function apply() {
     const ok = (!ids.length || ids.includes(d.id)) && Number(d.prijs) <= budget && max >= prod && need.every((k) => d[k] === 'ja' || d[k] === 'deels');
     r.hidden = !ok; if (ok) n++;
   }
-  count.textContent = `${n} van ${rows.length} platforms`;
   empty.hidden = n > 0;
 }
 const start = [...rows];

@@ -296,8 +296,6 @@ export const vsHub = {
 <form class="filters card" id="filters" aria-labelledby="h-f"><h2 id="h-f">Filter de platforms</h2>
 <div class="fgrid">${sel('f-budget', 'Budget per maand', BUDGET)}${sel('f-prod', 'Aantal producten', PROD)}</div>
 <fieldset class="q"><legend>Moet kunnen</legend><div class="fchecks">${FILTERS.map((k) => `<label class="check"><input type="checkbox" name="need" value="${k}"><span>${esc(PUNTEN[k].lang)}</span></label>`).join('')}</div></fieldset>
-<p class="sub">"Deels" telt mee als het kan, bijvoorbeeld met een extensie. Niet vermeld levert geen punt op, net als nee. Noemt een aanbieder geen maximum aantal producten, dan filteren we zonder grens.</p>
-<p class="count" id="f-count" aria-live="polite">${IDS.length} van ${IDS.length} platforms</p>
 <p id="f-ids" class="alert" hidden></p>
 </form>
 <div class="sortbar"><h2 style="margin:0">Alle platforms naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['standaard', 'Partners eerst'], ['score', 'Meeste checklistpunten'], ['prijs', 'Laagste prijs'], ['naam', 'Naam']])}</div>

@@ -5,6 +5,7 @@ export const TAAL_PADEN = new Set([
   '/blog/klantenservice-webshop-trengo/', // "nog open staan" -> "nog openstaan"
   '/', // 14-12 (Dave: advies): "webshopplatforms" zoals in de title van /platformen/
   '/blog/', // 14-12: kaarttekst Hostinger-blog "Website Bouwer" (zo noemt Hostinger NL het product)
+  '/vergelijken/', // 14-12 (Dave): uitleg- en tellerregel onder het platformfilter weg
 ]);
 const IN_BUILD = () => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL_UPD;
 const NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
