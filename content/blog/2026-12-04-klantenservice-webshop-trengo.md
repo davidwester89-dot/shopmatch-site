@@ -3,7 +3,7 @@ title: Klantenservice voor je webshop: WhatsApp, mail en chat in één inbox
 seo_title: Klantenservice webshop: Trengo prijzen (2026)
 description: Klantvragen via WhatsApp, mail, chat en Instagram in één inbox? Zo werkt Trengo voor webshops, wat Base, Boost en Pro kosten en wanneer het loont.
 date: 2026-12-04
-updated: 2026-12-14
+updated: 2026-12-04
 checked: 2026-12-03
 tools: /shop-match/, /vergelijken/, /webshop-beginnen-kosten/
 sources:
