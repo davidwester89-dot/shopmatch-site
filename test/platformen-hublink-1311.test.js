@@ -17,7 +17,7 @@ import { HB_UPD } from '../src/l7-hostinger-blog-1611.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const BASIS = process.env.L7_BASE || '892f3870a445eb0e427f048a7ebc71dc49fc6277';
-const ANKER = 'alle webshopplatformen vergelijken';
+const ANKER = 'alle webshopplatforms vergelijken'; // 14-12 taalronde (Dave): platforms, zoals de title van /platformen/
 const dag = [HB_UPD, buildDag()].sort().at(-1);
 const env = { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', BUILD_DATE: process.env.BUILD_DATE || dag, PUSH_DATE: process.env.PUSH_DATE || dag };
 const ign = /^(404\.html|google[0-9a-f]+\.html)$/;
@@ -46,7 +46,7 @@ test('homepage main: precies één contextuele link naar /platformen/', () => {
   const links = [...m.matchAll(/<a\b[^>]*\bhref="\/platformen\/"[^>]*>[\s\S]*?<\/a>/gi)];
   assert.equal(links.length, 1, links.map((x) => x[0]).join(' | '));
   assert.equal(links[0][0].replace(/<[^>]+>/g, ''), ANKER);
-  assert.ok(m.includes('Beantwoord 5 vragen en zie je top 3, of <a href="/platformen/">alle webshopplatformen vergelijken</a>.'));
+  assert.ok(m.includes('Beantwoord 5 vragen en zie je top 3, of <a href="/platformen/">alle webshopplatforms vergelijken</a>.'));
   assert.equal(veld(html, /<title>(.*?)<\/title>/), 'Webshop maken? Kies het juiste platform | ShopMatch');
   assert.equal(veld(html, /<meta name="description" content="([^"]*)"/), 'Vergelijk Shopify, Wix, JouwWeb, Lightspeed, Hostinger, Mijndomein en WooCommerce op prijs, iDEAL, kassa en B2B. Doe de match en zie je top 3.');
   assert.equal(veld(html, /<h1[^>]*>(.*?)<\/h1>/), 'Webshop kiezen? Vergelijk eerst.');
