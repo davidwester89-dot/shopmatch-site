@@ -24,7 +24,7 @@ const FAQ = {
   ],
   '/platformen/lightspeed/': [
     ['Wat kost Lightspeed eCom per maand?', 'Bij maandbetaling kost Essential € 78, Advanced € 138 en Professional € 298 per maand. Bij jaarbetaling is dat € 68, € 120 en € 259 per maand.'],
-    ['Kan ik met Lightspeed een webshop en kassa combineren?', 'Ja. Webshop en kassa komen van één leverancier, zodat je voorraad in de winkel en online samen beheert.'],
+    ['Kan ik met Lightspeed een webshop en kassa combineren?', 'Ja. Webshop en kassa komen van één leverancier, zodat je je voorraad in de winkel en online samen beheert.'],
     ['Heeft Lightspeed eCom B2B-functies?', 'Ja, in het Professional-pakket.'],
     ['Kan ik Lightspeed eCom maandelijks opzeggen?', 'Ja. Je abonnement is maandelijks op te zeggen en te wijzigen.'],
   ],
