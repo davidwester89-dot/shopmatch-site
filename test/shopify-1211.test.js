@@ -23,7 +23,7 @@ test('Shopify-verdieping 17-11: Plus, rekensom, POS-link, title ongewijzigd', ()
   assert.match(t, /Kosten per transactie en Shopify Payments/);
   assert.match(t, /Totaal eerste jaar € 405,60 € 321,60/);
   const h = read('dist/platformen/shopify/index.html');
-  assert.match(h, /<title>Wat kost Shopify per maand\? Abonnementen en kosten 2026<\/title>/);
+  assert.match(h, /<title>Shopify kosten per maand 2026: abonnementen en tarieven<\/title>/);
   assert.ok(h.includes('href="https://kassamatch.nl/aanbieders/shopify-pos/"'));
   for (const l of ['/vergelijken/shopify-vs-woocommerce/', '/vergelijken/shopify-vs-lightspeed/', '/webshop-beginnen-kosten/', '/blog/webshop-maken-met-ideal/', '/blog/shopify-wix-jouwweb-kleine-webshop/', '/shop-match/', '/vergelijken/']) assert.ok(h.includes(`href="${l}"`), l);
   // Geen nieuwe partnerlink in de verdieping: alleen de bestaande Shopify-knoppen (platform_top, platform_bottom).

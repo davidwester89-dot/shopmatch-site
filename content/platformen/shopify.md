@@ -1,6 +1,6 @@
 ---
 updated: 2026-11-24
-seo_title: Wat kost Shopify per maand? Abonnementen en kosten 2026
+seo_title: Shopify kosten per maand 2026: abonnementen en tarieven
 description: Shopify kost € 28 per maand (Basic, maandbetaling) of € 21 per maand bij jaarbetaling. Alle abonnementen, transactiekosten, iDEAL en btw op een rij.
 sources:
 - Shopify: Prijzen | https://www.shopify.com/nl/prijzen
