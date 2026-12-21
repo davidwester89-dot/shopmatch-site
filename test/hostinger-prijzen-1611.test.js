@@ -73,7 +73,7 @@ test('F2: geen Hostinger-introprijzen sitebreed, wel verlengprijzen en SC-zin', 
   assert.ok(platH.includes('Eenvoudige site of kleine shop'));
   assert.doesNotMatch(platH, /Laagste instapprijs/);
   const home = tekst(read('dist/index.html'));
-  assert.ok(home.includes('Hosting inbegrepen. Laagste maandprijs van de hosted platforms, bij jaarbetaling.'));
+  assert.ok(home.includes('Laagste maandprijs van de hosted platforms, bij jaarbetaling.')) /* taalronde 21-12: dubbele 'Hosting inbegrepen.' weg op de samengevoegde kaart */;
   assert.doesNotMatch(home, /ook bij een lange looptijd/);
   // F1 maakt van JouwWeb/Lightspeed/Mijndomein/WooCommerce bronlinks; deze test dekt Hostinger-prijzen, niet de CTA-vorm.
 });
