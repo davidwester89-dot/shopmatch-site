@@ -59,6 +59,7 @@ export const ECTA = {
     // Niet op de kaart (posts van 18-11 en 20-11, na de sitemap van 17-11): voorlopig alleen keuzehulp.
     '/blog/hostinger-website-webshop-kosten/': KEUZEHULP,
     '/blog/dropshipping-webshop-maken/': KEUZEHULP,
+    '/blog/kleding-webshop-beginnen/': p('shopify', 'wix', 'hostinger'), // 21-12: blog op zoekvolume, alle drie partners in de post
     '/blog/klantenservice-webshop-trengo/': KEUZEHULP, // 4-12: Trengo-knoppen staan in de post zelf (PARTNERLINKS_PAGINA)
   },
 };

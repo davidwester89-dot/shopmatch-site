@@ -199,7 +199,7 @@ ${matchVoorbeelden()}
 
 // ---- Platformpagina's ----
 const RELATED = {
-  shopify: [['/vergelijken/shopify-vs-lightspeed/', 'Shopify of Lightspeed'], ['/vergelijken/shopify-vs-woocommerce/', 'Shopify of WooCommerce'], ['/blog/shopify-wix-jouwweb-kleine-webshop/', 'Blog: Shopify, Wix of JouwWeb voor een kleine webshop'], ['/blog/b2b-webshop-beginnen/', 'Blog: B2B-webshop beginnen, welk platform?']],
+  shopify: [['/vergelijken/shopify-vs-lightspeed/', 'Shopify of Lightspeed'], ['/vergelijken/shopify-vs-woocommerce/', 'Shopify of WooCommerce'], ['/blog/shopify-wix-jouwweb-kleine-webshop/', 'Blog: Shopify, Wix of JouwWeb voor een kleine webshop'], ['/blog/b2b-webshop-beginnen/', 'Blog: B2B-webshop beginnen, welk platform?'], ['/blog/kleding-webshop-beginnen/', 'Blog: kledingwebshop beginnen']],
   lightspeed: [['/vergelijken/shopify-vs-lightspeed/', 'Shopify of Lightspeed'], ['/blog/b2b-webshop-beginnen/', 'Blog: B2B-webshop beginnen, welk platform?']],
   woocommerce: [['/vergelijken/shopify-vs-woocommerce/', 'Shopify of WooCommerce'], ['/blog/b2b-webshop-beginnen/', 'Blog: B2B-webshop beginnen, welk platform?']],
   wix: [['/vergelijken/wix-vs-jouwweb/', 'Wix of JouwWeb'], ['/blog/shopify-wix-jouwweb-kleine-webshop/', 'Blog: Shopify, Wix of JouwWeb voor een kleine webshop']],
@@ -220,7 +220,8 @@ export const VERDIEPING = Object.fromEntries(IDS.filter((id) => existsSync(`cont
 }));
 // CTR-fix 23-10 (GSC 28 d: veel vertoningen, 0 klikken): title/meta/H1 op de zoekwoorden ('lightspeed kosten/abonnement/alternatief', 'wix prijzen/website kosten').
 const SEO_PLATFORM = {
-  shopify: { h1: 'Wat kost Shopify? Abonnementen, kosten, voor- en nadelen' },
+  // 21-12 zoekvolume (GSC 90d /platformen/shopify/: 3.284 vert., pos 75; 'shopify kosten' en 'shopify kosten per maand' Ahrefs NL >100 Easy): zoekwoord vooraan.
+  shopify: { title: 'Shopify kosten per maand 2026: abonnementen en tarieven', h1: 'Shopify kosten: abonnementen, tarieven, voor- en nadelen' },
   lightspeed: { title: 'Lightspeed kosten 2026: vanaf € 78 p/m (€ 68 jaarbetaling)', h1: 'Lightspeed eCom: kosten, abonnementen en alternatieven',
     description: 'Wat kost Lightspeed eCom? Essential € 78, Advanced € 138, Professional € 298 per maand; bij jaarbetaling € 68, € 120 en € 259. Plus alternatieven.' },
   wix: { title: 'Wix prijzen 2026: wat kost een Wix-website per maand?', h1: 'Wix: prijzen per pakket, voor- en nadelen',

@@ -10,6 +10,8 @@ export const SHOPIFY_FAQ = [
   ['Kan ik Shopify gratis proberen?', 'Ja. Shopify begint met een gratis proefperiode van 3 dagen. Bij de meeste abonnementen betaal je daarna de eerste 3 maanden € 1 per maand.'],
   ['Rekent Shopify transactiekosten?', 'Met Shopify Payments betaal je alleen per betaling, op Basic € 0,29 per iDEAL-betaling of 1,9% + € 0,25 per online kaartbetaling. Met een externe betaalprovider komt er 2% (Basic), 1% (Grow) of 0,6% (Advanced) per transactie bij.'],
   ['Wat kost Shopify het eerste jaar?', 'In ons rekenvoorbeeld met Basic en 240 iDEAL-bestellingen van € 50 kost Shopify € 405,60 bij maandbetaling en € 321,60 bij jaarbetaling. Btw, apps, een betaald thema en je domein tellen daarin niet mee.'],
+  // 21-12 (zoekvolume, GSC 90d: 'shopify abonnement' 206, 'shopify pakketten' 127, 'shopify abonnementen' 100). Max. 5 vragen (AEO-regel Golf 2). Jaarprijzen en Plus nagekeken op shopify.com/nl/prijzen 21-12.
+  ['Welke Shopify-abonnementen zijn er?', 'Shopify heeft vier abonnementen: Basic (€ 28 per maand, € 21 bij jaarbetaling), Grow (€ 78, € 59), Advanced (€ 384, € 289) en Plus vanaf € 2.100 per maand. Basic is voor solo-ondernemers; Plus is voor grote bedrijven.'],
 ];
 const NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const fmt = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${NL[m - 1]} ${y}`; };
