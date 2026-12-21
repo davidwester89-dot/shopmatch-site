@@ -60,7 +60,9 @@ const faqBlock = (post) => (post.faq.length ? faqHtml(post.faq.map(([q, a]) => [
 
 export function postPage(post, all) {
   // 4-12: de Trengo-post staat niet in 'Meer op de blog' van andere posts (E-CTA-1 B: koppen en interne links blijven gelijk aan PRE_B).
-  const others = all.filter((x) => x.slug !== post.slug && (post.slug === 'klantenservice-webshop-trengo' || x.slug !== 'klantenservice-webshop-trengo')).slice(0, 2);
+  // Nieuwe posts staan bewust niet in 'Meer op de blog' van oudere posts (E-CTA-1 B-test: koppen/links byte-gelijk). 21-12: kledingwebshop.
+  const LOS = ['klantenservice-webshop-trengo', 'kleding-webshop-beginnen'];
+  const others = all.filter((x) => x.slug !== post.slug && !LOS.includes(x.slug)).slice(0, 2);
   const og = `blog-${post.slug}`;
   const body = `
 <article class="article">
