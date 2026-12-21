@@ -101,9 +101,9 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
       if (!old) continue;
       const path = fileToPath(f);
       if (path !== '/platformen/hostinger/' && path !== '/platformen/squarespace/') { // squarespace: doorverwijzing → pagina (audit 6-12)
-        if (veld(html, /<title>(.*?)<\/title>/) && path !== '/blog/b2b-webshop-beginnen/') assert.equal(veld(html, /<title>(.*?)<\/title>/), veld(old, /<title>(.*?)<\/title>/), `${path} title`);
+        if (veld(html, /<title>(.*?)<\/title>/) && path !== '/blog/b2b-webshop-beginnen/' && path !== '/platformen/shopify/' /* 21-12 zoekvolume: 'shopify kosten' */) assert.equal(veld(html, /<title>(.*?)<\/title>/), veld(old, /<title>(.*?)<\/title>/), `${path} title`);
         if (veld(html, /<meta name="description" content="([^"]*)"/) && path !== '/blog/hostinger-website-webshop-kosten/' /* 14-12 taalronde: productnaam Website Bouwer */) assert.equal(veld(html, /<meta name="description" content="([^"]*)"/), veld(old, /<meta name="description" content="([^"]*)"/), `${path} meta`);
-        if (veld(html, /<h1[^>]*>(.*?)<\/h1>/)) assert.equal(veld(html, /<h1[^>]*>(.*?)<\/h1>/), veld(old, /<h1[^>]*>(.*?)<\/h1>/), `${path} h1`);
+        if (veld(html, /<h1[^>]*>(.*?)<\/h1>/) && path !== '/platformen/shopify/' /* 21-12 zoekvolume */) assert.equal(veld(html, /<h1[^>]*>(.*?)<\/h1>/), veld(old, /<h1[^>]*>(.*?)<\/h1>/), `${path} h1`);
       }
       if (noindex(html) || redirect(html)) continue;
       if (bodyFingerprint(old, CFG) !== bodyFingerprint(html, CFG)) bodyGewijzigd.add(path);
@@ -128,8 +128,8 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
     assert.match(hub, /Laatst bijgewerkt <time datetime="2026-12-06">6 december 2026<\/time>/); // 2-12: partners eerst // auteursnamen 6-12
     assert.doesNotMatch(hub, /"dateModified": ?"2026-11-17"/);
     const shop = readFileSync(join(tOut, 'platformen/shopify/index.html'), 'utf8');
-    assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-06">6 december 2026<\/time>/); // Golf 2 (2-12) // auteursnamen 6-12
-    assert.match(shop, /"dateModified": ?"2026-12-06"/); // auteursnamen 6-12
+    assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-21">21 december 2026<\/time>/); // zoekvolume 21-12 (eerder auteursnamen 6-12)
+    assert.match(shop, /"dateModified": ?"2026-12-21"/); // zoekvolume 21-12
     assert.match(shop, /"datePublished": ?"2026-10-17"/);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
