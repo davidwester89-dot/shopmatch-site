@@ -7,13 +7,15 @@ export const TAAL_PADEN = new Set([
   '/blog/', // 14-12: kaarttekst Hostinger-blog "Website Bouwer" (zo noemt Hostinger NL het product)
   '/vergelijken/', // 14-12 (Dave): uitleg- en tellerregel onder het platformfilter weg
 ]);
-const IN_BUILD = () => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= TAAL_UPD;
+export const TAAL21_UPD = '2026-12-21';
+export const TAAL21_PADEN = new Set(['/']); // 21-12: geen dubbele zin 'Hosting inbegrepen' op de JouwWeb-kaart
+const IN_BUILD = (d = TAAL_UPD) => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= d;
 const NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const fmt = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${NL[m - 1]} ${y}`; };
-export const tilTaal = (pg) => (!TAAL_PADEN.has(pg.path) || !IN_BUILD() ? pg : {
-  ...pg, lastmod: TAAL_UPD,
-  ...(pg.path === '/' && typeof pg.body === 'string' ? { body: pg.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${TAAL_UPD}">${fmt(TAAL_UPD)}</time>`) } : {}),
-  ...(pg.stamp ? { stamp: { ...pg.stamp, updated: TAAL_UPD } } : {}),
-  ...(pg.article ? { article: { ...pg.article, updated: TAAL_UPD } } : {}),
-  ...(pg.schema ? { schema: pg.schema.map((x) => (x && 'dateModified' in x ? { ...x, dateModified: TAAL_UPD } : x)) } : {}),
-});
+export const tilTaal = (pg) => { const d = TAAL21_PADEN.has(pg.path) && IN_BUILD(TAAL21_UPD) ? TAAL21_UPD : TAAL_UPD; return (!TAAL_PADEN.has(pg.path) && d !== TAAL21_UPD) || !IN_BUILD(d) ? pg : {
+  ...pg, lastmod: d,
+  ...(pg.path === '/' && typeof pg.body === 'string' ? { body: pg.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${d}">${fmt(d)}</time>`) } : {}),
+  ...(pg.stamp ? { stamp: { ...pg.stamp, updated: d } } : {}),
+  ...(pg.article ? { article: { ...pg.article, updated: d } } : {}),
+  ...(pg.schema ? { schema: pg.schema.map((x) => (x && 'dateModified' in x ? { ...x, dateModified: d } : x)) } : {}),
+}; };

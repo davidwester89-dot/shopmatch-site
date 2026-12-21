@@ -51,7 +51,7 @@ const uniekeSituaties = () => {
   const uit = [];
   for (const x of lijst) {
     const al = uit.find((y) => y.top === x.top);
-    if (al) { al.titel = `${al.titel}, ook ${x.titel[0].toLowerCase()}${x.titel.slice(1)}`.replace(', ook laagste prijs als je vooruit betaalt', ', ook het goedkoopst bij jaarbetaling'); al.regel = `${al.regel} ${x.regel}`; } else uit.push({ ...x });
+    if (al) { al.titel = `${al.titel}, ook ${x.titel[0].toLowerCase()}${x.titel.slice(1)}`.replace(', ook laagste prijs als je vooruit betaalt', ', ook het goedkoopst bij jaarbetaling'); al.regel = [al.regel, ...x.regel.split(/(?<=\.)\s+/).filter((z) => !al.regel.includes(z.replace(/\.$/, '')))].join(' '); /* taalronde 21-12: geen dubbele zin ('Hosting inbegrepen') */ } else uit.push({ ...x });
   }
   return uit;
 };
