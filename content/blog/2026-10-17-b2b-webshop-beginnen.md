@@ -3,7 +3,7 @@ title: B2B-webshop maken: welk platform past bij zakelijke klanten?
 seo_title: B2B webshop platform vergelijken: 4 opties (2026)
 description: B2B-webshop maken? JouwWeb vanaf € 10, Shopify vanaf € 28, Lightspeed vanaf € 298 per maand (bij jaarbetaling € 21 en € 259). Zo kies je.
 date: 2026-10-17
-updated: 2026-11-24
+updated: 2026-12-22
 checked: 2026-10-17
 tools: /shop-match/, /vergelijken/, /platformen/
 sources:
@@ -95,8 +95,11 @@ Twijfel je? [Start de match](/shop-match/) en zie welke drie platforms bij je pr
 ### Wat is een B2B-webshop?
 Een webshop waarin je aan bedrijven verkoopt in plaats van aan consumenten. Vaak met prijzen zonder btw, betalen op rekening, klantaccounts en soms eigen prijzen per klant.
 
-### Wat is het goedkoopste platform voor een B2B-webshop?
-Van de platforms die B2B-functies noemen, is JouwWeb het goedkoopst: Pro kost € 10 per maand (excl. btw, tot 10 producten) en Business € 20 per maand met onbeperkt producten.
+### Hoe bouw je een B2B-website met webshop?
+In vijf stappen. Bepaal eerst of klanten eigen prijzen krijgen of dat iedereen hetzelfde betaalt. Kies daarna een platform dat B2B-functies noemt: JouwWeb, Shopify, Lightspeed eCom of WooCommerce. Zet je producten erin met prijzen zonder btw, stel klantaccounts en betaalmethoden in, en plaats een testbestelling als zakelijke klant voordat je live gaat.
+
+### Welk B2B-webshop platform is het beste?
+Voor een klein assortiment is JouwWeb het voordeligst: Pro kost € 10 per maand (excl. btw, tot 10 producten) en Business € 20 per maand met onbeperkt producten. Voor vaste afnemers met eigen prijzen past Shopify beter (Basic, € 28 per maand of € 21 bij jaarbetaling). Heb je ook een winkel met kassa, kijk dan naar Lightspeed eCom Professional.
 
 ### Kan ik met Shopify Basic al B2B verkopen?
 Ja. Volgens Shopify zit Shopify B2B in Basic, Grow, Advanced en Plus, maar niet in Starter of Retail. Welke B2B-functies je krijgt, hangt af van je abonnement.

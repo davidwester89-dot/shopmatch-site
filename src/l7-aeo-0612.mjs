@@ -10,6 +10,7 @@ const DATA = {
     lead: 'Een webshop bij Wix kost vanaf € 25 per maand: dat is Core bij jaarbetaling, het eerste pakket waarmee je online betalingen ontvangt. Een website zonder verkoop kan vanaf € 14 per maand (Light). Wix heeft een gratis versie om de editor te proberen en 14 dagen geld-teruggarantie op een premiumpakket.',
     faq: [
       ['Wat kost Wix per maand?', 'Bij jaarbetaling kost Light € 14, Core € 25, Business € 34 en Business Elite € 149 per maand, exclusief toeslagen zoals Wix ze toont.'],
+      ['Is Wix of Shopify beter voor een kleine webshop?', 'Dat hangt af van wat je verkoopt. Wix (Core, € 25 per maand bij jaarbetaling) past als je site vooral mooi moet zijn en je er een paar producten naast verkoopt. Shopify (Basic, € 21 per maand bij jaarbetaling) past als de webshop de kern is en je wilt groeien of over de grens wilt verkopen.'],
       ['Kan ik met Wix een webshop maken?', 'Ja, vanaf Core (€ 25 per maand bij jaarbetaling). Dan ontvang je online betalingen en verkoop je onbeperkt producten. Met Light kun je niet online verkopen.'],
       ['Kan ik iDEAL gebruiken in een Wix-webshop?', 'Ja. Je koppelt iDEAL via Wix Payments of Stripe.'],
       ['Kan ik Wix gratis proberen?', 'Ja. De gratis versie heeft Wix-advertenties en een Wix-adres. Op een premiumpakket krijg je 14 dagen je geld terug.'],
@@ -20,6 +21,7 @@ const DATA = {
     lead: 'Een webshop bij JouwWeb kost vanaf € 10 per maand: Pro, voor maximaal 10 producten, bij jaarbetaling en excl. btw. Business met onbeperkt producten kost € 20 per maand. JouwWeb is een websitebouwer uit Eindhoven en rekent geen verkoopcommissie.',
     faq: [
       ['Wat kost JouwWeb per maand?', 'Bij jaarbetaling kost Lite € 5,50, Pro € 10 en Business € 20 per maand, excl. btw. Maandelijks betalen kan ook: Pro kost dan € 12 per maand. Het Gratis-pakket heeft geen eigen domeinnaam.'],
+      ['Wat kost JouwWeb per jaar?', 'JouwWeb Pro kost € 120 per jaar bij jaarbetaling, excl. btw. De domeinnaam is het eerste jaar gratis; vanaf het tweede jaar komt daar € 20 bij. Business kost € 240 per jaar.'],
       ['Hoeveel producten kan ik verkopen met JouwWeb?', 'Met Pro maximaal 10 producten. Met Business verkoop je onbeperkt producten.'],
       ['Rekent JouwWeb verkoopcommissie?', 'Nee. JouwWeb rekent geen commissie over je verkopen.'],
       ['Zit een domeinnaam bij JouwWeb inbegrepen?', 'Bij Lite, Pro en Business is je domeinnaam het eerste jaar gratis. Daarna kost hij € 20 per jaar.'],
