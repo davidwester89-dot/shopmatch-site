@@ -58,10 +58,10 @@ Shopify en Wix kunnen per variant een eigen foto, prijs en voorraad bijhouden. Z
 
 ## Wat je regelt voordat je verkoopt
 
-- **Inschrijving bij de KvK.** Verkoop je regelmatig met winst als doel, dan ben je ondernemer en schrijf je je in. Twijfel je, dan helpt de KVK-check of je je moet inschrijven.
+- **Inschrijving bij de KvK.** Verkoop je regelmatig met winst als doel, dan ben je ondernemer en schrijf je je in. Twijfel je, dan helpt de KvK-check of je je moet inschrijven.
 - **Betalen met iDEAL.** Nederlandse klanten verwachten iDEAL bij het afrekenen. Alle platforms hierboven ondersteunen het.
 - **Bedenktijd en retour.** Online kopers mogen 14 dagen nadenken en een bestelling terugsturen. Zet je retourvoorwaarden duidelijk in je webshop. Sinds juni 2026 hoort daar ook een herroepingsknop bij; lees [herroepingsknop in je webshop](/blog/herroepingsknop-webshop/).
-- **Algemene voorwaarden en privacy.** Leveringstijd, verzendkosten en hoe je omgaat met klantgegevens.
+- **Algemene voorwaarden en privacy.** Levertijd, verzendkosten en hoe je omgaat met klantgegevens.
 
 ## Eigen collectie, inkoop of zonder voorraad?
 
@@ -75,7 +75,7 @@ Er zijn grofweg drie manieren om aan kleding te komen:
 
 ### Wat kost het om een kledingwebshop te beginnen?
 
-Het abonnement begint rond € 17 tot € 28 per maand, afhankelijk van platform en betaaltermijn. Shopify Basic kost € 21 per maand bij jaarbetaling. Daarnaast betaal je per betaling, voor je domeinnaam, verzending en eventueel apps of een thema.
+Het abonnement kost ongeveer € 17 tot € 28 per maand, afhankelijk van platform en betaaltermijn. Shopify Basic kost € 21 per maand bij jaarbetaling. Daarnaast betaal je per betaling, voor je domeinnaam, verzending en eventueel apps of een thema.
 
 ### Welk platform is het beste voor kleding?
 
@@ -83,7 +83,7 @@ Voor de meeste kledingwinkels Shopify: varianten in maat en kleur, voorraad per 
 
 ### Moet ik me inschrijven bij de KvK voor een kledingwebshop?
 
-Als je regelmatig verkoopt met winst als doel, ben je ondernemer en schrijf je je in bij de KvK. De KVK heeft een check om te zien of dat voor jou geldt.
+Als je regelmatig verkoopt met winst als doel, ben je ondernemer en schrijf je je in bij de KvK. De KvK heeft een check om te zien of dat voor jou geldt.
 
 ### Mogen klanten kleding terugsturen?
 

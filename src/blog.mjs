@@ -18,6 +18,7 @@ export const TOOLNAMES = {
   '/vergelijken/': 'Webshopplatforms vergelijken',
   '/platformen/': 'Alle platforms op een rij',
   '/webshop-beginnen-kosten/': 'Wat kost een webshop beginnen?',
+  '/platformen/hostinger/': 'Hostinger: prijzen en functies',
 };
 const PNAAM = { trengo: 'Trengo' };
 const readMin = (w) => Math.max(1, Math.round(w / 200));

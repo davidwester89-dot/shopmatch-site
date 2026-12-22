@@ -8,11 +8,13 @@ export const TAAL_PADEN = new Set([
   '/vergelijken/', // 14-12 (Dave): uitleg- en tellerregel onder het platformfilter weg
 ]);
 export const TAAL21_UPD = '2026-12-21';
+export const TAAL22_UPD = '2026-12-22';
+export const TAAL22_PADEN = new Set(['/blog/kleding-webshop-beginnen/', '/blog/hostinger-website-webshop-kosten/']); // 22-12: linktekst i.p.v. kaal pad (Hostinger-blog), 'kost ongeveer', 'Levertijd', KvK
 export const TAAL21_PADEN = new Set(['/']); // 21-12: geen dubbele zin 'Hosting inbegrepen' op de JouwWeb-kaart
 const IN_BUILD = (d = TAAL_UPD) => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= d;
 const NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const fmt = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${NL[m - 1]} ${y}`; };
-export const tilTaal = (pg) => { const d = TAAL21_PADEN.has(pg.path) && IN_BUILD(TAAL21_UPD) ? TAAL21_UPD : TAAL_UPD; return (!TAAL_PADEN.has(pg.path) && d !== TAAL21_UPD) || !IN_BUILD(d) ? pg : {
+export const tilTaal = (pg) => { const d = TAAL22_PADEN.has(pg.path) && IN_BUILD(TAAL22_UPD) ? TAAL22_UPD : TAAL21_PADEN.has(pg.path) && IN_BUILD(TAAL21_UPD) ? TAAL21_UPD : TAAL_UPD; return (!TAAL_PADEN.has(pg.path) && d !== TAAL21_UPD && d !== TAAL22_UPD) || !IN_BUILD(d) ? pg : {
   ...pg, lastmod: d,
   ...(pg.path === '/' && typeof pg.body === 'string' ? { body: pg.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${d}">${fmt(d)}</time>`) } : {}),
   ...(pg.stamp ? { stamp: { ...pg.stamp, updated: d } } : {}),
