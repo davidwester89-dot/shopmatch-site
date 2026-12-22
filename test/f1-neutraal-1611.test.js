@@ -104,7 +104,7 @@ test('gebouwde site: F1-merken nergens CTA of sponsored; 25 exacte bronlinks; be
 
   // datePublished van bestaande posts blijft.
   assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /"datePublished": ?"2026-10-17"/);
-  assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /"dateModified": ?"2026-12-06"/); // Golf 2 (2-12) // auteursnamen 6-12
+  assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /"dateModified": ?"2026-12-22"/); // AEO 22-12; eerder Golf 2 (2-12) // auteursnamen 6-12
   assert.match(read('dist/blog/shopify-wix-jouwweb-kleine-webshop/index.html'), /"datePublished": ?"2026-10-17"/);
   assert.match(read('dist/blog/shopify-wix-jouwweb-kleine-webshop/index.html'), /"dateModified": ?"2026-12-06"/); // partnerzin kort (sitecheck 2-12, live 3-12) // auteursnamen 6-12
 
