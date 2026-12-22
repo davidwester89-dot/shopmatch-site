@@ -3,7 +3,6 @@
 import { faqHtml } from './parts.mjs';
 export const AEO18_UPD = '2026-12-18';
 export const AEO18_PADEN = new Set(['/platformen/mijndomein/', '/platformen/woocommerce/', '/platformen/hostinger/', '/platformen/lightspeed/']);
-const AEO18_LATER = { '/platformen/woocommerce/': '2026-12-22' }; // sitecheck 22-12: bronlink WooCommerce
 const FAQ = {
   '/platformen/mijndomein/': [
     ['Wat kost Mijndomein MijnWebshop per maand?', 'Bij maandbetaling kost Start € 15, Plus € 29,50 en Pro € 43,50 per maand, excl. btw. Bij jaarbetaling is dat € 13,50, € 27 en € 40 per maand.'],
@@ -35,12 +34,11 @@ const fmt = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} 
 const updatedTime = /((?:[Ll]aatst\s+)?(?:[Bb]ijgewerkt|[Uu]pdated)(?:\s+(?:op|on))?\s*:?\s*)(<time\b[^>]*datetime=")[^"]+("[^>]*>)[^<]*(<\/time>)/g;
 export function aeo18Datum(p) {
   if (!AEO18_PADEN.has(p.path)) return p;
-  const upd = AEO18_LATER[p.path] || AEO18_UPD;
   const faq = FAQ[p.path];
   if (!p.body.includes('<h2>Alternatieven</h2>')) throw new Error(`AEO 18-12: geen Alternatieven-kop op ${p.path}`);
   let body = p.body.replace('<h2>Alternatieven</h2>', `<section class="faq-sec">${faqHtml(faq)}</section>\n<h2>Alternatieven</h2>`);
-  body = body.replace(updatedTime, (_, label, open, close, end) => `${label}${open}${upd}${close}${fmt(upd)}${end}`);
+  body = body.replace(updatedTime, (_, label, open, close, end) => `${label}${open}${AEO18_UPD}${close}${fmt(AEO18_UPD)}${end}`);
   const schema = [...(p.schema || []), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
-  return { ...p, body, lastmod: upd, updated: upd, ...(p.stamp ? { stamp: { ...p.stamp, updated: upd } } : {}), ...(p.article ? { article: { ...p.article, updated: upd } } : {}),
-    schema: schema.map((x) => ('dateModified' in x ? { ...x, dateModified: upd } : x)) };
+  return { ...p, body, lastmod: AEO18_UPD, updated: AEO18_UPD, ...(p.stamp ? { stamp: { ...p.stamp, updated: AEO18_UPD } } : {}), ...(p.article ? { article: { ...p.article, updated: AEO18_UPD } } : {}),
+    schema: schema.map((x) => ('dateModified' in x ? { ...x, dateModified: AEO18_UPD } : x)) };
 }

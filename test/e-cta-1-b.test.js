@@ -30,8 +30,7 @@ const basis = () => {
   basisDir = tmp; return tmp;
 };
 after(() => { if (basisDir) rmSync(basisDir, { recursive: true, force: true }); });
-// Sitecheck 22-12: woocommerce.com/nl/ stuurt door naar een aanmeldpagina voor e-mails; de bronlink gaat nu naar woocommerce.com/. ideal.nl zette .html achter zijn adressen.
-const oudePagina = (p) => { try { return readFileSync(join(basis(), 'dist', p, 'index.html'), 'utf8').replaceAll('href="https://woocommerce.com/nl/"', 'href="https://woocommerce.com/"').replace(/href="https:\/\/ideal\.nl\/([a-z-]+)"/g, 'href="https://ideal.nl/$1.html"'); } catch { return null; } };
+const oudePagina = (p) => { try { return readFileSync(join(basis(), 'dist', p, 'index.html'), 'utf8'); } catch { return null; } };
 
 const SITE = {
   build: () => execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } }),

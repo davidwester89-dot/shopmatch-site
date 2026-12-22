@@ -7,10 +7,10 @@ updated: 2026-11-24
 checked: 2026-11-02
 tools: /shop-match/, /vergelijken/, /webshop-beginnen-kosten/
 sources:
-- iDEAL: Naar Wero | https://ideal.nl/naar-wero.html
-- iDEAL: Het nieuwe iDEAL | https://ideal.nl/het-nieuwe-ideal.html
-- iDEAL: Wat is iDEAL | Wero? | https://ideal.nl/wat-is-ideal.html
-- iDEAL: Organisaties | https://ideal.nl/organisaties.html
+- iDEAL: Naar Wero | https://ideal.nl/naar-wero
+- iDEAL: Het nieuwe iDEAL | https://ideal.nl/het-nieuwe-ideal
+- iDEAL: Wat is iDEAL | Wero? | https://ideal.nl/wat-is-ideal
+- iDEAL: Organisaties | https://ideal.nl/organisaties
 - Shopify: Prijzen | https://www.shopify.com/nl/prijzen
 - Shopify Help: iDEAL | Wero | https://help.shopify.com/nl/manual/payments/shopify-payments/local-payment-methods/ideal
 - Wix Help: iDEAL | Wero toevoegen via Wix Payments | https://support.wix.com/nl/article/ideal-als-betaalmethode-koppelen-via-wix-payments
@@ -87,7 +87,7 @@ iDEAL meldt dat de overgang naar Wero is gestart. Wero is het nieuwe Europese be
 
 Wat je merkt als webshop, schrijft iDEAL zo: "Je ziet straks een nieuw logo: iDEAL | Wero. Verder blijft alles zoals het is – je checkout blijft werken, je PSP blijft hetzelfde en jij hoeft niks aan te passen." Je betaalprovider (PSP) zorgt voor de updates en het nieuwe logo, en houdt je op de hoogte.
 
-Uiterlijk eind 2027 is iedere iDEAL-acceptant overgestapt naar Wero, volgens de [planning van iDEAL](https://ideal.nl/naar-wero.html). Daarna verdwijnt het iDEAL-merk stap voor stap.
+Uiterlijk eind 2027 is iedere iDEAL-acceptant overgestapt naar Wero, volgens de [planning van iDEAL](https://ideal.nl/naar-wero). Daarna verdwijnt het iDEAL-merk stap voor stap.
 
 De naam zie je nu al: {{tekstlink:shopify}}, {{tekstlink:wix}}, JouwWeb, Mollie en WooCommerce noemen de betaalmethode iDEAL | Wero.
 

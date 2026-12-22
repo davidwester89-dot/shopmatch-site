@@ -9,7 +9,7 @@ tools: /shop-match/, /vergelijken/, /webshop-beginnen-kosten/
 sources:
 - Trengo: Prijzen | https://trengo.com/pricing
 - Trengo Help: Shopify koppelen | https://help.trengo.com/nl/article/integrating-shopify-with-trengo
-- Trengo Help: WooCommerce koppelen | https://help.trengo.com/article/integrating-woocommerce-with-trengo
+- Trengo Help: WooCommerce koppelen | https://help.trengo.com/article/integrate-woocommerce-with-trengo
 - Trengo Help: Lightspeed eCom koppelen | https://help.trengo.com/article/integrating-lightspeed-e-series-with-trengo
 ---
 Een groeiende webshop krijgt vragen via alle kanalen tegelijk. De ene klant appt over zijn bestelling, de ander mailt over een retour en een derde stuurt een bericht via Instagram. Met een gedeelde inbox zoals Trengo komen die allemaal op één plek binnen. Hier lees je hoe dat werkt, wat het kost en wanneer het loont.

@@ -45,8 +45,8 @@ test('L7: /platformen/shopify/ 18-11 door ALT_ZIN-bodywijziging; hub 18-11 door 
     assert.match(read(`dist${p}index.html`), /"datePublished": ?"2026-10-17"/);
   }
   // Hub /platformen/ heeft op 18-11 een eigen bodywijziging (Hostinger-prijstekst), niet alleen door dit Shopify-kind.
-  assert.ok(sm.includes('<loc>https://shopmatch.nl/platformen/</loc><lastmod>2026-12-22</lastmod>')); // bronlinks 22-12 // 2-12: partners eerst // auteursnamen 6-12
-  assert.match(read('dist/platformen/index.html'), /bijgewerkt (?:op )?<time datetime="2026-12-22">/i); // bronlinks 22-12
+  assert.ok(sm.includes('<loc>https://shopmatch.nl/platformen/</loc><lastmod>2026-12-06</lastmod>')); // 2-12: partners eerst // auteursnamen 6-12
+  assert.match(read('dist/platformen/index.html'), /bijgewerkt (?:op )?<time datetime="2026-12-06">/i); // auteursnamen 6-12
   assert.doesNotMatch(read('dist/platformen/index.html'), /"dateModified": ?"2026-11-17"/);
 });
 
