@@ -14,15 +14,15 @@ test('L7 1-12: JouwWeb-actiepagina\'s en /shop-match/ op 2026-12-01; hubs ongewi
   assert.equal(JA_UPD, '2026-12-01');
   const sm = read('dist/sitemap.xml');
   for (const p of JA_PADEN) {
-    assert.match(sm, new RegExp(`<loc>https://shopmatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${p === '/platformen/jouwweb/' && buildDag() >= '2026-12-22' ? '2026-12-22' /* AEO 22-12 */ : AEO6_PADEN_TEST.has(p) || AUTEUR_TEST.has(p) ? '2026-12-06' : NOOT_PADEN_TEST.has(p) ? '2026-12-03' : JA_UPD}</lastmod>`), p);
+    assert.match(sm, new RegExp(`<loc>https://shopmatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${['/platformen/jouwweb/', '/shop-match/', '/beste-webshop-platform/'].includes(p) && buildDag() >= '2026-12-22' ? '2026-12-22' /* AEO en bronlinks 22-12 */ : AEO6_PADEN_TEST.has(p) || AUTEUR_TEST.has(p) ? '2026-12-06' : NOOT_PADEN_TEST.has(p) ? '2026-12-03' : JA_UPD}</lastmod>`), p);
     const h = read(`dist${p}index.html`);
-    assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${p === '/platformen/jouwweb/' && buildDag() >= '2026-12-22' ? '2026-12-22' /* AEO 22-12 */ : AEO6_PADEN_TEST.has(p) || AUTEUR_TEST.has(p) ? '2026-12-06' : NOOT_PADEN_TEST.has(p) ? '2026-12-03' : JA_UPD}">`, 'i'), p); // auteursnamen 6-12
-    assert.match(h, new RegExp(`"dateModified": ?"${p === '/platformen/jouwweb/' && buildDag() >= '2026-12-22' ? '2026-12-22' /* AEO 22-12 */ : AEO6_PADEN_TEST.has(p) || AUTEUR_TEST.has(p) ? '2026-12-06' : NOOT_PADEN_TEST.has(p) ? '2026-12-03' : JA_UPD}"`), p); // auteursnamen 6-12
+    assert.match(h, new RegExp(`bijgewerkt (op )?<time datetime="${['/platformen/jouwweb/', '/shop-match/', '/beste-webshop-platform/'].includes(p) && buildDag() >= '2026-12-22' ? '2026-12-22' /* AEO en bronlinks 22-12 */ : AEO6_PADEN_TEST.has(p) || AUTEUR_TEST.has(p) ? '2026-12-06' : NOOT_PADEN_TEST.has(p) ? '2026-12-03' : JA_UPD}">`, 'i'), p); // auteursnamen 6-12
+    assert.match(h, new RegExp(`"dateModified": ?"${['/platformen/jouwweb/', '/shop-match/', '/beste-webshop-platform/'].includes(p) && buildDag() >= '2026-12-22' ? '2026-12-22' /* AEO en bronlinks 22-12 */ : AEO6_PADEN_TEST.has(p) || AUTEUR_TEST.has(p) ? '2026-12-06' : NOOT_PADEN_TEST.has(p) ? '2026-12-03' : JA_UPD}"`), p); // auteursnamen 6-12
   }
   for (const p of TEKST_PADEN) {
     assert.match(read(`dist${p}index.html`), /31 december 2026/, p);
   }
-  for (const [p, d] of [['/blog/', buildDag() >= '2026-12-21' ? '2026-12-21' /* kledingblog 21-12 */ : buildDag() >= '2026-12-14' ? '2026-12-14' /* taalronde 14-12 */ : TR_PADEN_TEST.has('/blog/') && buildDag() >= '2026-12-04' ? '2026-12-04' : '2026-11-24'], ['/platformen/', '2026-12-06' /* auteursnamen 6-12 */], ['/gidsen/', '2026-11-05'], ['/privacy/', '2026-12-03']]) {
+  for (const [p, d] of [['/blog/', buildDag() >= '2026-12-21' ? '2026-12-21' /* kledingblog 21-12 */ : buildDag() >= '2026-12-14' ? '2026-12-14' /* taalronde 14-12 */ : TR_PADEN_TEST.has('/blog/') && buildDag() >= '2026-12-04' ? '2026-12-04' : '2026-11-24'], ['/platformen/', '2026-12-22' /* bronlinks 22-12 */], ['/gidsen/', '2026-11-05'], ['/privacy/', '2026-12-03']]) {
     assert.match(sm, new RegExp(`<loc>https://shopmatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${d}</lastmod>`), p);
   }
 });
