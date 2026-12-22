@@ -181,7 +181,7 @@ export const quiz = {
   path: '/shop-match/', title: 'Webshopplatform kiezen: keuzehulp in 5 vragen | ShopMatch', h1: 'Welk webshopplatform past bij jou?', crumb: 'De match', og: 'match', noCta: true, stamp: { updated: MATCH_UPD }, lastmod: MATCH_UPD,
   description: 'Vijf vragen over je plannen, aantal producten, budget en ervaring. Je krijgt de drie platforms die het best passen, met prijs en uitleg.',
   scripts: ['/js/quiz.js'],
-  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'ShopMatch', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: SITE.domain + '/shop-match/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG, dateModified: MATCH_UPD }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: matchFaq().map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'ShopMatch', url: SITE.domain + '/shop-match/', isAccessibleForFree: true, publisher: ORG, dateModified: MATCH_UPD }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: matchFaq().map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }],
   body: `<h1>Welk webshopplatform past bij jou?</h1><p class="lead">Beantwoord 5 korte vragen. Je ziet meteen wat past, wat het kost en waarom.</p>
 <div class="mgrid">
 <form id="form" class="quiz card" novalidate>
@@ -210,6 +210,7 @@ const RELATED = {
 // Eén zin onder Alternatieven (SEO-audit 20-10, SM-01): interne links naar platforms die nog niet geïndexeerd zijn.
 const ALT_ZIN = {
   shopify: '<p>Wil je klein en goedkoper starten? Kijk dan ook naar <a href="/platformen/hostinger/">Hostinger</a>, of naar <a href="/platformen/wix/">Wix</a> als je veel ontwerpvrijheid wilt.</p>',
+  wix: '<p>Twijfel je over een ander designgericht platform? Lees dan wat <a href="/platformen/squarespace/">Squarespace kost</a> en voor wie het past.</p>',
 };
 // Verdieping per platform (optioneel): content/platformen/<id>.md met frontmatter updated + sources (Naam | https://url).
 // Komt onder "Voor wie?"; de bronnen gaan mee in de bronregel en updated wordt lastmod en dateModified.
