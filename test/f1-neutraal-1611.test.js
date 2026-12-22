@@ -20,7 +20,7 @@ const ONBETAALD = {
   jouwweb: { naam: 'JouwWeb', href: 'https://www.jouwweb.nl/' },
   lightspeed: { naam: 'Lightspeed eCom', href: 'https://www.lightspeedhq.nl/ecommerce/' },
   mijndomein: { naam: 'Mijndomein MijnWebshop', href: 'https://www.mijndomein.nl/producten/webshop' },
-  woocommerce: { naam: 'WooCommerce', href: 'https://woocommerce.com/nl/' },
+  woocommerce: { naam: 'WooCommerce', href: 'https://woocommerce.com/' },
 };
 const BETAALD = ['shopify', 'hostinger', 'wix'];
 const bronVan = (id) => `<a href="${ONBETAALD[id].href}" rel="noopener">Bron: ${ONBETAALD[id].naam}</a>`;

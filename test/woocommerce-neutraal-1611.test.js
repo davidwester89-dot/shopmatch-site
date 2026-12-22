@@ -16,13 +16,13 @@ const LATER = (k) => { const v = process.env[k] || amsterdamToday(); return v > 
 const read = (p) => readFileSync(p, 'utf8');
 const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : p.endsWith('.html') || p.endsWith('.js') ? [p] : []; });
 
-const BRON = '<a href="https://woocommerce.com/nl/" rel="noopener">Bron: WooCommerce</a>';
+const BRON = '<a href="https://woocommerce.com/" rel="noopener">Bron: WooCommerce</a>';
 
 test('knop() en uitgaand() voor WooCommerce zijn een gewone bronlink, geen CTA', () => {
   assert.equal(knop('woocommerce', 'x'), BRON);
   assert.equal(knop('woocommerce', 'x', 'btn ghost sm'), BRON);
   const o = uitgaand('woocommerce');
-  assert.equal(o.href, 'https://woocommerce.com/nl/');
+  assert.equal(o.href, 'https://woocommerce.com/');
   assert.equal(o.rel, 'noopener');
   assert.equal(o.partner, false);
   assert.ok(!('woocommerce' in PARTNERLINKS));
