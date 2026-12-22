@@ -79,7 +79,7 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
     // Zo blijft deze test groen bij een losse FF-stap (L7_BASE = directe parent, die al 18-11 kan zijn).
     assert.ok(bSm.has('/platformen/'), 'basis heeft /platformen/');
     assert.ok(tSm.get('/platformen/') >= bSm.get('/platformen/'), `/platformen/ ${tSm.get('/platformen/')} < basis ${bSm.get('/platformen/')}`);
-    assert.equal(tSm.get('/platformen/'), '2026-12-22'); // bronlinks 22-12 (eerder auteursnamen 6-12, eerder 2-12: partners eerst)
+    assert.equal(tSm.get('/platformen/'), '2026-12-06'); // auteursnamen 6-12 (eerder 2-12: partners eerst)
     assert.equal(tSm.get('/'), revisieDatum('/', HB_UPD)); // 24-11: bloglijst (dropshipping-post)
     assert.ok(tSm.get('/') >= HL_UPD);
     assert.equal(tSm.get('/blog/'), revisieDatum('/blog/', HB_UPD)); // 24-11: nieuwste post
@@ -125,7 +125,7 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
     const home = readFileSync(join(tOut, 'index.html'), 'utf8');
     assert.equal(dateFields(home).visible, revisieDatum('/', HB_UPD));
     const hub = readFileSync(join(tOut, 'platformen/index.html'), 'utf8');
-    assert.match(hub, /Laatst bijgewerkt <time datetime="2026-12-22">22 december 2026<\/time>/); // bronlinks 22-12 // 2-12: partners eerst // auteursnamen 6-12
+    assert.match(hub, /Laatst bijgewerkt <time datetime="2026-12-06">6 december 2026<\/time>/); // 2-12: partners eerst // auteursnamen 6-12
     assert.doesNotMatch(hub, /"dateModified": ?"2026-11-17"/);
     const shop = readFileSync(join(tOut, 'platformen/shopify/index.html'), 'utf8');
     assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-21">21 december 2026<\/time>/); // zoekvolume 21-12 (eerder auteursnamen 6-12)

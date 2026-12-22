@@ -102,7 +102,7 @@ export const PLATFORMS = {
     bronnen: [['Mijndomein MijnWebshop', 'https://www.mijndomein.nl/producten/webshop']],
   },
   woocommerce: {
-    naam: 'WooCommerce', slug: 'woocommerce', soort: 'Open source (WordPress)', url: 'https://woocommerce.com/',
+    naam: 'WooCommerce', slug: 'woocommerce', soort: 'Open source (WordPress)', url: 'https://woocommerce.com/nl/',
     kort: 'Gratis webshopplug-in voor WordPress: maximale vrijheid, zelf hosten.',
     vanaf: 0, vanafTekst: 'Gratis plug-in, je betaalt hosting en extensies', prijsNoot: 'De plug-in is gratis. Hosting en extensies noemt WooCommerce niet in euro en zonder vermelding van btw. De euro-indicatie is omgerekend tegen de ECB-referentiekoers van 27-10-2026 (€ 1 = US$ 1,1150).',
     plannen: [

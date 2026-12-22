@@ -29,17 +29,17 @@ test('iDEAL-blog: bronnenlijst en JSON-LD citation alleen absolute https-URL\'s,
   assert.equal(lijst.length, 19);
   assert.deepEqual(cit, lijst);
   for (const u of lijst) assert.match(u, /^https:\/\/[^\s|]+$/, u);
-  for (const u of ['https://ideal.nl/wat-is-ideal.html', 'https://help.shopify.com/nl/manual/payments/shopify-payments/local-payment-methods/ideal', 'https://support.wix.com/nl/article/ideal-als-betaalmethode-koppelen-via-wix-payments']) assert.ok(lijst.includes(u), u);
+  for (const u of ['https://ideal.nl/wat-is-ideal', 'https://help.shopify.com/nl/manual/payments/shopify-payments/local-payment-methods/ideal', 'https://support.wix.com/nl/article/ideal-als-betaalmethode-koppelen-via-wix-payments']) assert.ok(lijst.includes(u), u);
   for (const t of ['iDEAL: Wat is iDEAL | Wero?', 'Shopify Help: iDEAL | Wero', 'Wix Help: iDEAL | Wero toevoegen via Wix Payments']) assert.ok(h.includes(`rel="noopener">${t}</a>`), t);
 });
 
 test('L7 5-11 (iDEAL-bronlinks): post op 2026-11-05; hub /blog/ op die datum of later (regel D)', () => {
   const sm = read('dist/sitemap.xml');
   const h = read('dist/blog/webshop-maken-met-ideal/index.html');
-  assert.ok(sm.includes('<loc>https://shopmatch.nl/blog/webshop-maken-met-ideal/</loc><lastmod>2026-12-22</lastmod>')); // bronlinks 22-12
+  assert.ok(sm.includes('<loc>https://shopmatch.nl/blog/webshop-maken-met-ideal/</loc><lastmod>2026-12-06</lastmod>')); // auteursnamen 6-12
   const blogLm = sm.match(/<loc>https:\/\/shopmatch\.nl\/blog\/<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
   assert.ok(blogLm && blogLm >= UPD, `/blog/ lastmod ${blogLm}`);
-  assert.match(h, /"dateModified": ?"2026-12-22"/); // bronlinks 22-12
-  assert.match(h, /bijgewerkt (?:op )?<time datetime="2026-12-22">/i); // bronlinks 22-12
+  assert.match(h, /"dateModified": ?"2026-12-06"/); // auteursnamen 6-12
+  assert.match(h, /bijgewerkt (?:op )?<time datetime="2026-12-06">/i); // auteursnamen 6-12
   assert.match(read('dist/blog/index.html'), new RegExp(`bijgewerkt (?:op )?<time datetime="${blogLm}">`, 'i'));
 });

@@ -10,9 +10,7 @@ export const TAAL_PADEN = new Set([
 export const TAAL21_UPD = '2026-12-21';
 export const TAAL22_UPD = '2026-12-22';
 export const TAAL22_PADEN = new Set(['/blog/kleding-webshop-beginnen/', '/blog/hostinger-website-webshop-kosten/',
-  '/platformen/wix/', '/platformen/jouwweb/', '/blog/b2b-webshop-beginnen/',
-  // sitecheck 22-12: verhuisde bronlinks (WooCommerce, Trengo, iDEAL)
-  '/beste-webshop-platform/', '/platformen/', '/platformen/woocommerce/', '/shop-match/', '/vergelijken/shopify-vs-woocommerce/', '/blog/klantenservice-webshop-trengo/', '/blog/webshop-maken-met-ideal/']); // tweede regel: AEO 22-12, antwoorden op vragen uit GSC; eerste regel: // 22-12: linktekst i.p.v. kaal pad (Hostinger-blog), 'kost ongeveer', 'Levertijd', KvK
+  '/platformen/wix/', '/platformen/jouwweb/', '/blog/b2b-webshop-beginnen/']); // tweede regel: AEO 22-12, antwoorden op vragen uit GSC; eerste regel: // 22-12: linktekst i.p.v. kaal pad (Hostinger-blog), 'kost ongeveer', 'Levertijd', KvK
 export const TAAL21_PADEN = new Set(['/']); // 21-12: geen dubbele zin 'Hosting inbegrepen' op de JouwWeb-kaart
 const IN_BUILD = (d = TAAL_UPD) => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= d;
 const NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];

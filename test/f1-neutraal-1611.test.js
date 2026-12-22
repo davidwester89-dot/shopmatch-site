@@ -20,7 +20,7 @@ const ONBETAALD = {
   jouwweb: { naam: 'JouwWeb', href: 'https://www.jouwweb.nl/' },
   lightspeed: { naam: 'Lightspeed eCom', href: 'https://www.lightspeedhq.nl/ecommerce/' },
   mijndomein: { naam: 'Mijndomein MijnWebshop', href: 'https://www.mijndomein.nl/producten/webshop' },
-  woocommerce: { naam: 'WooCommerce', href: 'https://woocommerce.com/' },
+  woocommerce: { naam: 'WooCommerce', href: 'https://woocommerce.com/nl/' },
 };
 const BETAALD = ['shopify', 'hostinger', 'wix'];
 const bronVan = (id) => `<a href="${ONBETAALD[id].href}" rel="noopener">Bron: ${ONBETAALD[id].naam}</a>`;
@@ -112,5 +112,5 @@ test('gebouwde site: F1-merken nergens CTA of sponsored; 25 exacte bronlinks; be
   assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/gidsen\/<\/loc><lastmod>2026-11-05<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/platformen\/shopify\/<\/loc><lastmod>2026-12-21<\/lastmod>/); // Golf 2 (2-12) // auteursnamen 6-12 // zoekvolume 21-12
   // /shop-match/ lastmod 1-12 (js/lib/platforms.js: JouwWeb-actie t/m 31-12). 2-12: partnerzin kort (client-side partnerlinks.js).
-  assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/shop-match\/<\/loc><lastmod>2026-12-22<\/lastmod>/); // bronlinks 22-12
+  assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/shop-match\/<\/loc><lastmod>2026-12-03<\/lastmod>/);
 });
