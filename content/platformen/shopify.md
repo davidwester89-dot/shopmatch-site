@@ -103,7 +103,7 @@ Betalen al je klanten met een kaart? Dan betaal je bij Basic 1,9% + € 0,25 per
 
 ## Wat kost Shopify Plus?
 
-Shopify Plus is het abonnement "voor complexe bedrijven". Op de Nederlandse prijspagina staat Plus voor vanaf € 2.100 per maand. Een vaste eindprijs noemt Shopify daar niet. Kies je Plus voor één of drie jaar, dan kun je opzeggen na de looptijd van het abonnement.
+Shopify Plus is het abonnement "voor complexe bedrijven". Op de Nederlandse prijspagina staat Plus vanaf € 2.100 per maand. Een vaste eindprijs noemt Shopify daar niet. Kies je Plus voor één of drie jaar, dan kun je opzeggen na de looptijd van het abonnement.
 
 Wat Shopify Plus biedt bovenop Advanced:
 
@@ -124,7 +124,7 @@ Ook van ons: wat de kassa van Shopify kost en voor welke winkel hij past, lees j
 
 Heeft je winkel een Europees adres, dan vraagt {{tekstlink:shopify}} je btw-nummer. Dat vul je in het beheercentrum in via Instellingen, Facturering en dan Factureringsprofiel. Shopify controleert het nummer via VIES, het Europese systeem voor btw-nummers. Je nummer moet geldig zijn voor internationale transacties. Heb je geen btw-nummer, dan geef je dat aan.
 
-In Europa sluit je je contract met Shopify International Limited in Ierland. Dat betekent voor je btw-aangifte iets.
+In Europa sluit je je contract met Shopify International Limited in Ierland. Dat heeft gevolgen voor je btw-aangifte.
 
 De Belastingdienst legt uit: krijg je als ondernemer een dienst van een bedrijf uit een ander EU-land, dan krijg je meestal een factuur met 'btw verlegd'. Je berekent de btw dan zelf en geeft die op in rubriek 4b van je btw-aangifte. Gebruik je het abonnement voor btw-belaste omzet, dan trek je hetzelfde bedrag weer af als voorbelasting in rubriek 5b. Per saldo betaal je dan niets.
 
@@ -139,7 +139,7 @@ Voor het uiterlijk van je winkel kies je een thema. In de Shopify Theme Store vi
 Zo houd je deze kosten in de hand:
 
 1. **Begin met een gratis thema.** Wissel pas als je weet wat je mist.
-2. **Tel je apps.** Zet per app de prijs per maand op een rijtje, en reken die op bij je abonnement.
+2. **Tel je apps.** Zet per app de prijs per maand op een rijtje, en tel die op bij je abonnement.
 3. **Verwijder wat je niet gebruikt.** Een app die je niet meer nodig hebt, kost je anders elke maand geld.
 
 Wil je weten wat een webshop in totaal kost, met domein en betaalkosten? Lees [wat kost een webshop beginnen](/webshop-beginnen-kosten/). Heb je maar een paar producten? Lees dan [Shopify, Wix of JouwWeb voor een kleine webshop](/blog/shopify-wix-jouwweb-kleine-webshop/). Twijfel je tussen platforms? Bekijk [Shopify of WooCommerce](/vergelijken/shopify-vs-woocommerce/) en [Shopify of Lightspeed](/vergelijken/shopify-vs-lightspeed/), of zet alle platforms naast elkaar op [vergelijken](/vergelijken/). Of doe de [ShopMatch](/shop-match/): vijf vragen, en je ziet welk platform bij je past.

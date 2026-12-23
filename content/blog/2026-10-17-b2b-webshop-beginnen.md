@@ -19,7 +19,7 @@ sources:
 - Hostinger: Website Bouwer | https://www.hostinger.com/nl/website-maken
 - Mijndomein: MijnWebshop | https://www.mijndomein.nl/producten/webshop
 ---
-Voor een B2B-webshop noemen vier van de zeven platforms die we volgen B2B-functies. Het goedkoopst begin je bij JouwWeb: Pro € 10 en Business € 20 per maand (excl. btw). Wil je per zakelijke klant eigen prijzen en producten, of B2B en consumenten in één winkel? Dan past Shopify, vanaf € 28 per maand (Basic, € 21 bij jaarbetaling).
+Vier van de zeven platforms die we volgen, noemen functies voor een B2B-webshop. Het goedkoopst begin je bij JouwWeb: Pro € 10 en Business € 20 per maand (excl. btw). Wil je per zakelijke klant eigen prijzen en producten, of B2B en consumenten in één winkel? Dan past Shopify, vanaf € 28 per maand (Basic, € 21 bij jaarbetaling).
 
 > **Direct kiezen:** zet alle platforms met een filter op B2B naast elkaar op [webshopplatforms vergelijken](/vergelijken/), of laat de [ShopMatch](/shop-match/) in vijf vragen kiezen.
 
@@ -42,7 +42,7 @@ Dit is wat de aanbieders zelf over B2B zeggen, met het goedkoopste pakket waarin
 
 Zakelijke klanten kopen anders dan consumenten. Zet deze punten naast je wensen voordat je kiest:
 
-1. **Btw.** Kun je btw verleggen als je aan een bedrijf in een ander EU-land levert? Zie op BoekhoudMatch [wat er bij verlegde btw op je factuur moet](https://boekhoudmatch.nl/btw-berekenen/).
+1. **Btw.** Kun je btw verleggen als je aan een bedrijf in een ander EU-land levert? Lees op BoekhoudMatch [wat er bij verlegde btw op je factuur moet](https://boekhoudmatch.nl/btw-berekenen/).
 2. **Betalen op rekening.** Veel bedrijven betalen liever achteraf via een factuur dan direct met iDEAL.
 3. **Klantaccounts.** Kunnen klanten inloggen, hun bestellingen terugzien en snel opnieuw bestellen?
 4. **Eigen prijzen per klant.** Heb je vaste afnemers met afspraken, dan wil je prijzen of een assortiment per klant.
