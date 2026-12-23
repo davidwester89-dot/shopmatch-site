@@ -2,7 +2,7 @@ import { nuchterDatum } from './src/nuchter-datums.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { vulAuteur, tilAuteur } from './src/auteurs.mjs';
-import { tilTaal } from './src/taalronde-lift.mjs';
+import { tilTaal, TAAL23_PADEN } from './src/taalronde-lift.mjs';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
 import { partnerNoten } from './src/lib/partnerlinks.js';
 import { applyEcta } from './src/e-cta.mjs';
@@ -39,7 +39,7 @@ const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileS
 const { squarespace, audit6Datum } = await import('./src/squarespace-0612.mjs');
 const posts = loadPosts();
 const home = { ...P.home, body: P.home.body.replace('{{latest}}', latestHtml(posts)) };
-export const pages = [home, P.quiz, P.platformHub, ...P.platformPages, squarespace, P.vsHub, ...P.vsPages, P.gidsHub, ...P.guides, ...(posts.length ? [blogIndex(posts), ...posts.map((x) => postPage(x, posts))] : []), P.over, P.privacy, P.notfound].map(efDatum).map(spDatum).map(sdDatum).map(hlDatum).map(hbDatum).map(wnDatum).map(f1Datum).map((p) => dsDatum(p)).map(jwDatum).map(nuchterDatum).map(jaDatum).map(g2Datum).map(drDatum).map((p) => trDatum(p)).map(aeo6Datum).map(audit6Datum).map(tilAuteur).map(tilTaal).map(aeo18Datum).map(zoek21Datum);
+export const pages = [home, P.quiz, P.platformHub, ...P.platformPages, squarespace, P.vsHub, ...P.vsPages, P.gidsHub, ...P.guides, ...(posts.length ? [blogIndex(posts), ...posts.map((x) => postPage(x, posts))] : []), P.over, P.privacy, P.notfound].map(efDatum).map(spDatum).map(sdDatum).map(hlDatum).map(hbDatum).map(wnDatum).map(f1Datum).map((p) => dsDatum(p)).map(jwDatum).map(nuchterDatum).map(jaDatum).map(g2Datum).map(drDatum).map((p) => trDatum(p)).map(aeo6Datum).map(audit6Datum).map(tilAuteur).map(tilTaal).map(aeo18Datum).map(zoek21Datum).map((p) => (TAAL23_PADEN.has(p.path) ? tilTaal(p) : p));
 for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), kortNoot(p.path, partnerNoten(applyEcta(layout(p), p.path, ECTA)), NOOT_LANG)); // E-CTA-1: A/C op gids/blog, geen datumwijziging
 // Doorverwijzingen voor weggehaalde pagina's. GitHub Pages kan geen 301 sturen: statische pagina met meta refresh,
 // canonical naar het doel en noindex. Staan niet in de sitemap.

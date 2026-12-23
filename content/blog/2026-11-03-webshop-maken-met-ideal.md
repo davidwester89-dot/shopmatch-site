@@ -28,7 +28,7 @@ sources:
 - Hostinger: Accepting payments via iDEAL | https://www.hostinger.com/support/6538716-hostinger-ecommerce-accepting-payments-via-ideal/
 ---
 
-Verkoop je aan Nederlandse klanten, dan wil je iDEAL in je checkout. Goed nieuws: op alle zeven platforms die we op ShopMatch vergelijken kan dat. Het verschil zit in hoe je het aanzet en wat je per betaling betaalt. Hieronder zie je het per platform, met de tarieven van de aanbieders zelf.
+Verkoop je aan Nederlandse klanten, dan wil je iDEAL in je checkout. Goed nieuws: op alle zeven platforms die we op ShopMatch vergelijken, kan dat. Het verschil zit in hoe je het aanzet en wat je per betaling betaalt. Hieronder zie je het per platform, met de tarieven van de aanbieders zelf.
 
 > **Kort gezegd:** iDEAL werkt op {{tekstlink:shopify}}, {{tekstlink:wix}}, JouwWeb, WooCommerce, Lightspeed eCom, Mijndomein en Hostinger.
 >
@@ -40,7 +40,7 @@ Verkoop je aan Nederlandse klanten, dan wil je iDEAL in je checkout. Goed nieuws
 
 Volgens iDEAL zelf is iDEAL "de Nederlandse betaalstandaard met een bereik van bijna 100% van de Nederlandse consumenten". Er gaan meer dan 1 miljard iDEAL-transacties per jaar doorheen.
 
-Je klant betaalt direct vanaf zijn eigen bankrekening, in de app of de internetbankieromgeving van zijn bank. Jij krijgt direct een betaalbevestiging. Een iDEAL-betaling kan de klant niet terugdraaien. Wil hij van de koop af, dan regelt hij dat met jou, via de regels voor bedenktijd. Lees daarover ook [de herroepingsknop voor je webshop](/blog/herroepingsknop-webshop/).
+Je klant betaalt direct vanaf zijn eigen bankrekening, in de app of de internetbankieromgeving van zijn bank. Jij krijgt direct een betaalbevestiging. Een iDEAL-betaling kan de klant niet terugdraaien. Wil hij van de koop af, dan regelt hij dat met jou, via de regels voor bedenktijd. Lees daarover meer in [de herroepingsknop voor je webshop](/blog/herroepingsknop-webshop/).
 
 iDEAL vraagt voor het aanbieden van de betaalmethode een overeenkomst met een van de deelnemende contractpartijen. Op een webshopplatform doe je dat via de betaaldienst van het platform zelf of via een gekoppelde betaalprovider, zoals Mollie of Stripe.
 
