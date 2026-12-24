@@ -76,7 +76,7 @@ const jwEur = (n) => '€ ' + (Number.isInteger(n) ? String(n) : n.toFixed(2).re
 const JW_TARIEVEN = `<h3>Jaarbetaling of maandbetaling</h3>
 <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Pakket</th><th scope="col">Per maand bij maandbetaling</th><th scope="col">Per maand bij jaarbetaling</th><th scope="col">Verschil per jaar</th></tr></thead><tbody>${JW_JAAR.map(([n, pm, mnd]) => `<tr><th scope="row">${n}</th><td>${mnd ? jwEur(mnd) : 'Niet vermeld op jouwweb.nl'}</td><td>${jwEur(pm)}</td><td>${mnd ? jwEur((mnd - pm) * 12) : '–'}</td></tr>`).join('')}</tbody></table></div>
 <p class="sub">Standaardtarief, exclusief btw. Verschil per jaar = 12 × het verschil per maand (onze rekensom). JouwWeb Pro kost € 120 per jaar bij jaarbetaling.</p>
-<p>JouwWeb rekent de prijzen op de tarievenpagina bij jaarbetaling. Maandelijks betalen kan ook, maar is duurder: voor Pro noemt JouwWeb € 12 per maand. Voor Lite en Business staat het maandtarief niet op de site.</p>
+<p>De prijzen op de tarievenpagina van JouwWeb gelden bij jaarbetaling. Maandelijks betalen kan ook, maar is duurder: voor Pro noemt JouwWeb € 12 per maand. Voor Lite en Business staat het maandtarief niet op de site.</p>
 <p>Het verschil zit ook in het contract. Bij maandbetaling zeg je op met een opzegtermijn van 1 maand. Een jaarabonnement wordt automatisch met een jaar verlengd, tenzij je minimaal 1 maand voor de verlengingsdatum opzegt. Betalen kan met iDEAL, creditcard, PayPal, Bancontact of overschrijving.</p>
 <p>Wil je eerst kijken of de editor je ligt? Het Gratis-pakket kost niets, maar heeft geen eigen domeinnaam. Meer daarover in <a href="/gratis-website-maken/">gratis website maken</a>.</p>
 <h2>Bijkomende kosten</h2>
