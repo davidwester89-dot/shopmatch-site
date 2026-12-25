@@ -22,7 +22,7 @@ test('L7 1-12: JouwWeb-actiepagina\'s en /shop-match/ op 2026-12-01; hubs ongewi
   for (const p of TEKST_PADEN) {
     assert.match(read(`dist${p}index.html`), /31 december 2026/, p);
   }
-  for (const [p, d] of [['/blog/', buildDag() >= '2026-12-21' ? '2026-12-21' /* kledingblog 21-12 */ : buildDag() >= '2026-12-14' ? '2026-12-14' /* taalronde 14-12 */ : TR_PADEN_TEST.has('/blog/') && buildDag() >= '2026-12-04' ? '2026-12-04' : '2026-11-24'], ['/platformen/', '2026-12-22' /* bronlinks 22-12 */], ['/gidsen/', '2026-11-05'], ['/privacy/', '2026-12-03']]) {
+  for (const [p, d] of [['/blog/', buildDag() >= '2026-12-21' ? '2026-12-21' /* kledingblog 21-12 */ : buildDag() >= '2026-12-14' ? '2026-12-14' /* taalronde 14-12 */ : TR_PADEN_TEST.has('/blog/') && buildDag() >= '2026-12-04' ? '2026-12-04' : '2026-11-24'], ['/platformen/', '2026-12-22' /* bronlinks 22-12 */], ['/gidsen/', '2026-11-05'], ['/privacy/', '2026-12-25' /* bezoekteller 25-12 */]]) {
     assert.match(sm, new RegExp(`<loc>https://shopmatch\\.nl${p.replace(/[/.]/g, '\\$&')}</loc><lastmod>${d}</lastmod>`), p);
   }
 });
