@@ -144,6 +144,17 @@ if (consent.enabled) {
       fetch("https://klikteller.matchteller.workers.dev/", { method: "POST", body: body, keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
     } catch (err) {}
   }
+  // Cookieloze bezoekteller (25-12): één telling per paginaweergave (site, pagina, soort bron, apparaattype). Geen cookies, geen IP, geen ID.
+  // Eigen bezoeken (?intern=1) en geautomatiseerde browsers tellen niet mee.
+  (function ktBezoek() {
+    try {
+      if (localStorage.getItem("bm_intern") === "1" || navigator.webdriver) return;
+      var w = window.innerWidth || 1200, grof = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+      var app = w < 768 ? "mobiel" : (grof && w < 1280 ? "tablet" : "desktop");
+      var body = JSON.stringify({ s: "sm", p: location.pathname, b: ktBron, d: app });
+      fetch("https://klikteller.matchteller.workers.dev/bezoek", { method: "POST", body: body, keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
+    } catch (err) {}
+  })();
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-consent-open], a[data-vendor], a[data-tool]');
     if (!t) return;
