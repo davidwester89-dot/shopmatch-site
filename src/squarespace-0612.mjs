@@ -23,7 +23,7 @@ export const squarespace = {
 <tr><th scope="row">Plus</th><td data-l="Per maand">€ 32</td><td data-l="Transactiekosten">0%</td><td data-l="Kaarttarief">1,7% + € 0,25</td></tr>
 <tr><th scope="row">Advanced</th><td data-l="Per maand">€ 69</td><td data-l="Transactiekosten">0%</td><td data-l="Kaarttarief">1,5% + € 0,25</td></tr>
 </tbody></table></div>
-<p>Alle abonnementen hebben hosting, een gratis eigen domein in het eerste jaar, SEO-instellingen en verkoopfuncties. Core en hoger geven onbeperkt bijdragers en een jaar professionele e-mail via Google Workspace. Basic heeft twee bijdragers.</p>
+<p>Alle abonnementen hebben hosting, een gratis eigen domein in het eerste jaar, SEO-instellingen en verkoopfuncties. Met Core en hoger voeg je een onbeperkt aantal bijdragers toe en krijg je een jaar professionele e-mail via Google Workspace. Basic heeft twee bijdragers.</p>
 <h2>Wat kost een Squarespace-webshop in de praktijk?</h2>
 <p>Een voorbeeld: je verkoopt voor € 1.000 per maand. Op Basic betaal je € 12 abonnement, € 20 transactiekosten (2%) en kaarttarieven. Op Core betaal je € 18 en geen transactiekosten. Vanaf ongeveer € 300 omzet per maand is Core dus voordeliger dan Basic. Verkoop je vooral digitale producten of lidmaatschappen, lees dan de voorwaarden per abonnement op de prijzenpagina van Squarespace.</p>
 <h2>Voor wie past Squarespace?</h2>
