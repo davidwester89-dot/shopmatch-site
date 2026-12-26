@@ -3,7 +3,7 @@ title: B2B-webshop maken: welk platform past bij zakelijke klanten?
 seo_title: B2B webshop platform vergelijken: 4 opties (2026)
 description: B2B-webshop maken? JouwWeb vanaf € 10, Shopify vanaf € 28, Lightspeed vanaf € 298 per maand (bij jaarbetaling € 21 en € 259). Zo kies je.
 date: 2026-10-17
-updated: 2026-12-22
+updated: 2026-12-26
 checked: 2026-10-17
 tools: /shop-match/, /vergelijken/, /platformen/
 sources:
@@ -25,7 +25,7 @@ Vier van de zeven platforms die we volgen, noemen functies voor een B2B-webshop.
 
 Verkoop je aan bedrijven, dan stellen je klanten andere eisen dan consumenten. Ze willen prijzen zonder btw zien, op rekening betalen en snel opnieuw bestellen. Niet elk webshopplatform kan dat. Lightspeed eCom heeft B2B pas in Professional (€ 298 per maand, € 259 bij jaarbetaling) en WooCommerce via een betaalde extensie.
 
-## Welke platforms hebben B2B-functies?
+## B2B webshop software: welke platforms hebben B2B-functies?
 
 Dit is wat de aanbieders zelf over B2B zeggen, met het goedkoopste pakket waarin het zit. Prijzen per maand zoals de aanbieder ze toont: JouwWeb noemt ze excl. btw. Shopify en Lightspeed vermelden op hun prijspagina niet of btw inbegrepen is. Lightspeed: per maand bij maandbetaling (prijspagina gecontroleerd op 1-11-2026).
 
@@ -37,6 +37,19 @@ Dit is wat de aanbieders zelf over B2B zeggen, met het goedkoopste pakket waarin
 | [WooCommerce](/platformen/woocommerce/) | Via een betaalde extensie, zoals B2B for WooCommerce | Plug-in € 0, plus hosting en extensie |
 
 [Wix](/platformen/wix/), [Hostinger](/platformen/hostinger/) en [Mijndomein](/platformen/mijndomein/) noemen op de pagina's die wij volgen geen B2B-functies. Daarom telt B2B bij hen in de checklist als 0. [Zo tellen we](/over/#methode).
+
+## Wat kost B2B webshop software per jaar?
+
+Omgerekend naar een heel jaar, met het goedkoopste pakket waarin B2B zit:
+
+| Platform | Pakket | Per jaar |
+|---|---|---|
+| JouwWeb | Pro (tot 10 producten), jaarbetaling | € 120 |
+| JouwWeb | Business (onbeperkt), jaarbetaling | € 240 |
+| Shopify | Basic, jaarbetaling | € 252 |
+| Lightspeed eCom | Professional, jaarbetaling | € 3.108 |
+
+Betaalkosten per bestelling komen er nog bij. Bij WooCommerce is de plug-in gratis, maar betaal je voor hosting en een B2B-extensie; dat bedrag verschilt per winkel. Tussen JouwWeb Business en Shopify Basic zit maar € 12 per jaar, dus kies daar op functies: heb je eigen prijzen per klant nodig, dan is dat Shopify.
 
 ## Waar let je op bij een B2B-webshop?
 

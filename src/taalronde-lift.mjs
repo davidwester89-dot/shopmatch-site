@@ -9,7 +9,7 @@ export const TAAL_PADEN = new Set([
 ]);
 export const TAAL21_UPD = '2026-12-21';
 export const TAAL26_UPD = '2026-12-26';
-export const TAAL26_PADEN = new Set(['/website-maken-zzp/']); // taalronde 26-12
+export const TAAL26_PADEN = new Set(['/website-maken-zzp/', '/platformen/jouwweb/', '/blog/b2b-webshop-beginnen/']); // laatste twee: zoekwoordronde 26-12; // taalronde 26-12
 export const TAAL25_UPD = '2026-12-25';
 export const TAAL25_PADEN = new Set(['/platformen/squarespace/']); // taalronde 25-12
 export const TAAL24_UPD = '2026-12-24';
