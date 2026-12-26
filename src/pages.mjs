@@ -423,7 +423,7 @@ ${faqHtml(gratisFaq)}${matchCta()}${bron(P.jouwweb.bronnen, P.wix.bronnen, P.woo
 
 const zzpFaq = [
   ['Welke websitebouwer is het beste voor een zzp\'er?', 'Voor een dienstensite zonder webshop is JouwWeb (vanaf € 5,50) een voordelige keuze. Hostinger: bekijk de actuele instapprijs en looptijd bij de aanbieder. Wix geeft de meeste ontwerpvrijheid.'],
-  ['Kan ik afspraken laten boeken op mijn site?', 'Ja. Bij Mijndomein zit boekingen en afspraken in elk MijnWebshop-pakket.'],
+  ['Kan ik afspraken laten boeken op mijn site?', 'Ja. Bij Mijndomein zitten boekingen en afspraken in elk MijnWebshop-pakket.'],
 ];
 export const zzp = bijgewerkt({
   ...article({ path: '/website-maken-zzp/', title: 'Website maken als zzp\'er: beste opties 2026', h1: 'Website maken als zzp\'er', description: 'Als zzp\'er een website maken: wat je nodig hebt en welke websitebouwer past. JouwWeb, Wix, Hostinger en Mijndomein met prijzen.', og: 'website-maken-zzp', parents: G, faq: zzpFaq }),

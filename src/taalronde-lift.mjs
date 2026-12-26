@@ -8,6 +8,8 @@ export const TAAL_PADEN = new Set([
   '/vergelijken/', // 14-12 (Dave): uitleg- en tellerregel onder het platformfilter weg
 ]);
 export const TAAL21_UPD = '2026-12-21';
+export const TAAL26_UPD = '2026-12-26';
+export const TAAL26_PADEN = new Set(['/website-maken-zzp/']); // taalronde 26-12
 export const TAAL25_UPD = '2026-12-25';
 export const TAAL25_PADEN = new Set(['/platformen/squarespace/']); // taalronde 25-12
 export const TAAL24_UPD = '2026-12-24';
@@ -23,7 +25,7 @@ export const TAAL21_PADEN = new Set(['/']); // 21-12: geen dubbele zin 'Hosting 
 const IN_BUILD = (d = TAAL_UPD) => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= d;
 const NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const fmt = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${NL[m - 1]} ${y}`; };
-export const tilTaal = (pg) => { const d = TAAL25_PADEN.has(pg.path) && IN_BUILD(TAAL25_UPD) ? TAAL25_UPD : TAAL24_PADEN.has(pg.path) && IN_BUILD(TAAL24_UPD) ? TAAL24_UPD : TAAL23_PADEN.has(pg.path) && IN_BUILD(TAAL23_UPD) ? TAAL23_UPD : TAAL22_PADEN.has(pg.path) && IN_BUILD(TAAL22_UPD) ? TAAL22_UPD : TAAL21_PADEN.has(pg.path) && IN_BUILD(TAAL21_UPD) ? TAAL21_UPD : TAAL_UPD; return (!TAAL_PADEN.has(pg.path) && d !== TAAL21_UPD && d !== TAAL22_UPD && d !== TAAL23_UPD && d !== TAAL24_UPD && d !== TAAL25_UPD) || !IN_BUILD(d) ? pg : {
+export const tilTaal = (pg) => { const d = TAAL26_PADEN.has(pg.path) && IN_BUILD(TAAL26_UPD) ? TAAL26_UPD : TAAL25_PADEN.has(pg.path) && IN_BUILD(TAAL25_UPD) ? TAAL25_UPD : TAAL24_PADEN.has(pg.path) && IN_BUILD(TAAL24_UPD) ? TAAL24_UPD : TAAL23_PADEN.has(pg.path) && IN_BUILD(TAAL23_UPD) ? TAAL23_UPD : TAAL22_PADEN.has(pg.path) && IN_BUILD(TAAL22_UPD) ? TAAL22_UPD : TAAL21_PADEN.has(pg.path) && IN_BUILD(TAAL21_UPD) ? TAAL21_UPD : TAAL_UPD; return (!TAAL_PADEN.has(pg.path) && d !== TAAL21_UPD && d !== TAAL22_UPD && d !== TAAL23_UPD && d !== TAAL24_UPD && d !== TAAL25_UPD && d !== TAAL26_UPD) || !IN_BUILD(d) ? pg : {
   ...pg, lastmod: d,
   ...(pg.path === '/' && typeof pg.body === 'string' ? { body: pg.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${d}">${fmt(d)}</time>`) } : {}),
   ...(pg.stamp ? { stamp: { ...pg.stamp, updated: d } } : {}),
