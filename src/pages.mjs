@@ -8,7 +8,7 @@ import { bTekstlink, vervangTekstlinks } from './b-tekstlink.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { parseFrontmatter, markdown } from './markdown.mjs';
 import { VRAGEN, score } from './lib/match.js';
-import { HERO_ART } from './hero-art.mjs';
+import { homeBody } from './home.mjs';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst, situaties } from './lib/checklist.js';
 import { ptag, isPartner, P, perAanbieder, by, bron, featureBronnen, matchCta, article, faqHtml, plansTable, pcard, matrix, methodBox, fv, checklistTable, verkoopTekst, maxProdTekst, logoImg } from './parts.mjs';
 
@@ -100,22 +100,6 @@ const homeFaq = [
 ];
 const VS = [['/vergelijken/shopify-vs-lightspeed/', 'Shopify of Lightspeed', 'Voor winkels die ook online verkopen.'], ['/vergelijken/wix-vs-jouwweb/', 'Wix of JouwWeb', 'Websitebouwers voor zzp\'ers en kleine shops.'], ['/vergelijken/shopify-vs-woocommerce/', 'Shopify of WooCommerce', 'Alles geregeld of alles zelf in de hand.']];
 const vsCards = () => `<div class="grid cards">${VS.map(([h, t, d]) => `<a class="card" href="${h}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Bekijk de vergelijking →</span></a>`).join('')}</div>`;
-// Conversie-design (2-12-2026, zelfde patroon als BoekhoudMatch). Kaarten per situatie + knop per rij in de tabel.
-// Volgorde = vaste regel of checklist, nooit partnerstatus. Partnerlink alleen waar goedgekeurd; anders dezelfde knop naar onze platformpagina (F1).
-const PUNT_LABEL = [['ideal', 'iDEAL'], ['hosting', 'Hosting inbegrepen'], ['pos', 'Kassa (POS)'], ['b2b', 'B2B-functies'], ['talen', 'Meerdere talen'], ['onbeperkt', 'Onbeperkt producten'], ['nl', 'Nederlandse aanbieder'], ['geenfee', 'Geen omzetaandeel']];
-const punten = (id) => PUNT_LABEL.filter(([k]) => FEATURES[id][k] && FEATURES[id][k].v === 'ja').map(([, l]) => l).slice(0, 3);
-function knopVoor(id, pos) {
-  const p = P[id], o = uitgaand(id), rev = `/platformen/${p.slug}/`, naam = p.knopnaam || p.naam;
-  if (!o.partner) return `<a class="btn" href="${rev}" data-pos="${pos}">Bekijk ${esc(naam)}</a>`;
-  return `<a class="btn" href="${o.href}" target="_blank" rel="${o.rel}" data-vendor="${id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${id}">Bekijk ${esc(naam)}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opent in een nieuw tabblad)</span></a>`;
-}
-function pickCard(x) {
-  const id = x.top, p = P[id];
-  return `<article class="pick"><p class="pick-badge">${esc(x.titel)}</p>${ptag(id)}<div class="pick-logo">${logo(id)}</div><h3 class="pick-name">${esc(p.naam)}</h3><p class="pick-price"><b>${verkoopTekst(id)}</b></p><ul class="pick-pts">${punten(id).map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="pick-rule">${esc(x.regel)}</p><div class="pick-act">${knopVoor(id, 'home_pick')}<a class="pick-why" href="/platformen/${p.slug}/">Waarom deze?<span class="sr-only"> ${esc(p.naam)}</span></a></div></article>`;
-}
-
-const miniRows = PRANG.map((id) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/platformen/${P[id].slug}/">${esc(P[id].naam)}</a>${ptag(id)}<span class="ov-cta">${knopVoor(id, 'home_tabel')}</span></th><td class="n" data-l="Verkopen vanaf">${verkoopTekst(id)}</td>${[['ideal', 'iDEAL'], ['pos', 'Kassa'], ['b2b', 'B2B'], ['talen', 'Meerdere talen']].map(([k, l]) => `<td data-l="${l}">${fv(FEATURES[id][k], false)}</td>`).join('')}</tr>`).join('');
-
 export const home = {
   path: '/', title: 'Webshop maken? Kies het juiste platform | ShopMatch', ogTitle: 'ShopMatch: welk webshopplatform past bij jouw bedrijf?', h1: 'Webshop kiezen? Vergelijk eerst.', og: 'home', lastmod: MAAND_UPD,
   description: 'Vergelijk Shopify, Wix, JouwWeb, Lightspeed, Hostinger, Mijndomein en WooCommerce op prijs, iDEAL, kassa en B2B. Doe de match en zie je top 3.',
@@ -124,62 +108,12 @@ export const home = {
     { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Webshop kiezen? Vergelijk eerst.', url: SITE.domain + '/', description: 'Vergelijk Shopify, Wix, JouwWeb, Lightspeed, Hostinger, Mijndomein en WooCommerce op prijs, iDEAL, kassa en B2B. Doe de match en zie je top 3.', inLanguage: 'nl-NL', dateModified: MAAND_UPD },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
   ],
-  body: `<section class="hero sec"><div class="hero-txt">
-<p class="h1-brand">Shop<b>Match</b>.nl</p>
-<h1 class="tagline">Webshop kiezen? Vergelijk eerst.</h1>
-<p class="lead">Welk webshopplatform past bij jouw bedrijf? Zeven platforms naast elkaar op prijs, iDEAL, kassa, B2B en contract. Beantwoord 5 vragen en zie je top 3, of <a href="/platformen/">alle webshopplatforms vergelijken</a>.</p>
-<div class="actions"><a class="btn" href="/shop-match/" data-cta="home_hero">Start de match</a><a class="btn ghost" href="/vergelijken/">Vergelijk alle 7 platforms</a></div>
-</div>
-<div class="hero-side">
-${HERO_ART}
-<div class="hero-q"><p class="hero-q-step">Vraag 1 van 5</p><p class="hero-q-title" id="hq">${esc(VRAGEN[0].vraag)}</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${VRAGEN[0].opties.map(([v, l]) => `<a class="choice" href="/shop-match/?doel=${v}" rel="nofollow">${esc(l)}<span aria-hidden="true">→</span></a>`).join('')}</div><p class="hero-q-foot">Daarna nog 4 korte vragen. Gratis, zonder account.</p></div>
-</div>
-<ul class="trustbar">
-<li>${ICONS.kalender}<span>Prijzen gecontroleerd op <time datetime="${CHECKED}">${fmtDate(CHECKED)}</time>${perTijd(PER_ALLE)}, bijgewerkt op <time datetime="${MAAND_UPD}">${fmtDate(MAAND_UPD)}</time></span></li>
-<li>${ICONS.bron}<span>Bron bij elke prijs en functie</span></li>
-<li>${ICONS.schild}<span>Match altijd onafhankelijk</span></li>
-<li>${ICONS.gratis}<span>Gratis, zonder account</span></li>
-</ul>
-</section>
-<section class="sec picks-sec" aria-labelledby="h-picks">
-<h2 id="h-picks">Beste keuze per situatie</h2>
-<p class="sub">Per situatie bepaalt een vaste regel op functies en prijs de keuze, uit de sites van de aanbieders.</p>
-<div class="picks out">
-${uniekeSituaties().map((x) => pickCard(x)).join('\n')}
-</div>
-<p class="picks-more"><a href="/shop-match/">Jouw situatie is anders? Doe de match in 1 minuut →</a></p>
-</section>
-<div class="sec"><section class="logobar" aria-labelledby="h-pl"><h2 id="h-pl">Deze 7 platforms vergelijken we</h2><div class="logos eight">${[...IDS].sort((a, b) => KORT[a].localeCompare(KORT[b], 'nl')).map((id) => `<a class="logo-tile" href="/platformen/${P[id].slug}/">${logo(id, 'lg')}</a>`).join('')}</div></section></div>
-<section class="sec">
-<h2>De platforms op een rij</h2>
-<p class="sub">Partners eerst, daarna gesorteerd op het aantal checklistpunten dat de aanbieder noemt, bij gelijke stand op prijs. Verkopen vanaf = goedkoopste pakket waarmee je online kunt verkopen, zoals de aanbieder het toont. Niet elke aanbieder vermeldt of btw inbegrepen is; dat staat per platform bij de prijzen.</p>
-<div class="table-wrap out ov-out"><table class="data stack ov"><thead><tr><th scope="col">Platform</th><th scope="col">Verkopen vanaf</th><th scope="col">iDEAL</th><th scope="col">Kassa</th><th scope="col">B2B</th><th scope="col">Meerdere talen</th></tr></thead><tbody>${miniRows}</tbody></table></div>
-<p><a href="/vergelijken/">Alle 10 checklistpunten, met filters →</a></p>
-</section>
-<section class="band method-band sec">
-<h2>Zo vergelijken we</h2>
-<ol class="steps">
-<li><strong>Prijs van de aanbieder zelf.</strong> Elke prijs komt van de prijspagina van de aanbieder, met link naar de bron.</li>
-<li><strong>Een vaste checklist.</strong> Tien punten die ondernemers nodig hebben, van iDEAL tot kassa. We tellen alleen wat de aanbieder zelf noemt.</li>
-<li><strong>De match is eerlijk.</strong> Eerst wat past, dan je budget, dan de prijs. In overzichten staan partners bovenaan, met de tag Partner.</li>
-</ol>
-<p class="author">Door ${AUTEUR} · <a href="/over/#methode">Hoe we vergelijken</a></p>
-</section>
-<section class="sec">
-<h2>Populaire vergelijkingen</h2>${vsCards()}
-</section>
-<section class="sec tint">
-<h2>Gidsen</h2><ul class="gidslijst"><li><a href="/beste-webshop-platform/">Het beste webshopplatform van 2026, per situatie</a></li><li><a href="/webshop-beginnen-kosten/">Webshop beginnen: wat kost het?</a></li><li><a href="/gratis-website-maken/">Gratis website maken: wat kan wel en niet?</a></li><li><a href="/website-maken-zzp/">Website maken als zzp'er</a></li></ul>
-</section>
-<section class="sec">
-{{latest}}
-</section>
-<section class="sec tint"><div class="faq-sec">
-${faqHtml(homeFaq)}
-</div></section>
-<section class="sec band-sec">
-<div class="cta-band"><div><h2>Welk webshopplatform past bij jou?</h2><p>Beantwoord 5 vragen en zie je top 3. Gratis, zonder account.</p></div><a class="btn" href="/shop-match/" data-cta="home_band">Start de match</a></div>
-</section>`,
+  full: true, noCta: true, scripts: ['/js/home.js'],
+  body: homeBody({
+    tagline: SITE.tagline, situaties: uniekeSituaties(), prang: PRANG, faq: homeFaq, auteur: AUTEUR,
+    vs: [['shopify', 'lightspeed'], ['wix', 'jouwweb'], ['shopify', 'woocommerce']].map(([a, b], i) => [VS[i][0], a, b, VS[i][1], VS[i][2]]),
+    gecontroleerd: CHECKED, perTijd: perTijd(PER_ALLE), bijgewerkt: MAAND_UPD,
+  }),
 };
 
 export const quiz = {
