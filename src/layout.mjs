@@ -44,11 +44,12 @@ const NAV = [
   ['/over/', 'Over ons'],
 ];
 const navLinks = (navPath) => NAV.map(([h, t, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${navPath.startsWith(h) ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
-// style.css is de basis, apple.css (27-12-2026) legt de rustige stijl eroverheen, home.css staat alleen op de homepage.
+// style.css is de basis, apple.css (27-12-2026) legt de rustige stijl eroverheen. Daarna home.css (alleen de homepage) of pagina.css (alle andere pagina's).
 const leesCss = (...namen) => namen.map((n) => readFileSync(new URL(`./assets/css/${n}.css`, import.meta.url), 'utf8')).join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}');
 const CSS = leesCss('style', 'apple');
 const CSS_HOME = leesCss('home');
+const CSS_PAGINA = leesCss('pagina');
 
 export function networkFooter() {
   return `<div class="net"><p class="fh">Ook van ons</p><ul>${networkFor('shopmatch.nl').map((s) => `<li><a href="${s.url}">${s.logo}</a> · ${esc(s.wat)}</li>`).join('')}</ul></div>`;
@@ -94,7 +95,7 @@ ${p.article ? `<meta property="article:published_time" content="${p.article.date
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="ShopMatch blog" href="/blog/feed.xml">
 <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-<style>${CSS}${p.path === '/' ? CSS_HOME : ''}</style>
+<style>${CSS}${p.path === '/' ? CSS_HOME : CSS_PAGINA}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${hasCta ? ' class="has-cta"' : ''}${GA_ID ? ` data-ga="${GA_ID}"` : ''}${BASE ? ` data-base="${BASE}"` : ''}>
