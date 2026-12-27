@@ -18,7 +18,7 @@ const G = GA_ID ? { script: ` https://www.googletagmanager.com${CONSENT_HASHES ?
 
 export const SITE = {
   name: 'ShopMatch', domain: 'https://shopmatch.nl', email: 'info@shopmatch.nl',
-  tagline: 'Webshop kiezen? Vergelijk eerst.', updated: '2026-10-17', theme: '#4b3fc4', owner: 'Redactie ShopMatch',
+  tagline: 'Webshop kiezen? Vergelijk eerst.', updated: '2026-10-17', theme: '#ffffff', owner: 'Redactie ShopMatch',
 };
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const BRAND = 'Shop<b>Match</b>';
@@ -36,7 +36,7 @@ export const ICONS = {
 };
 
 const NAV = [
-  ['/shop-match/', 'Start de match', 'nav-cta'],
+  ['/shop-match/', 'Match'],
   ['/vergelijken/', 'Vergelijken'],
   ['/platformen/', 'Platforms'],
   ['/gidsen/', 'Gidsen'],
@@ -44,8 +44,12 @@ const NAV = [
   ['/over/', 'Over ons'],
 ];
 const navLinks = (navPath) => NAV.map(([h, t, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${navPath.startsWith(h) ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
-const CSS = readFileSync(new URL('./assets/css/style.css', import.meta.url), 'utf8')
+// style.css is de basis, apple.css (27-12-2026) legt de rustige stijl eroverheen. Daarna home.css (alleen de homepage) of pagina.css (alle andere pagina's).
+const leesCss = (...namen) => namen.map((n) => readFileSync(new URL(`./assets/css/${n}.css`, import.meta.url), 'utf8')).join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}');
+const CSS = leesCss('style', 'apple');
+const CSS_HOME = leesCss('home');
+const CSS_PAGINA = leesCss('pagina');
 
 export function networkFooter() {
   return `<div class="net"><p class="fh">Ook van ons</p><ul>${networkFor('shopmatch.nl').map((s) => `<li><a href="${s.url}">${s.logo}</a> · ${esc(s.wat)}</li>`).join('')}</ul></div>`;
@@ -90,8 +94,8 @@ ${p.article ? `<meta property="article:published_time" content="${p.article.date
 <meta name="theme-color" content="${SITE.theme}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="ShopMatch blog" href="/blog/feed.xml">
-<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<style>${CSS}</style>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>${CSS}${p.path === '/' ? CSS_HOME : CSS_PAGINA}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${hasCta ? ' class="has-cta"' : ''}${GA_ID ? ` data-ga="${GA_ID}"` : ''}${BASE ? ` data-base="${BASE}"` : ''}>
@@ -100,13 +104,16 @@ ${PREVIEW ? '<p class="preview">Preview van ShopMatch.nl, nog niet live</p>' : '
 <header class="site"><div class="wrap">
 <a class="logo" href="/" aria-label="${SITE.name}, naar de homepage">${LOGO}<span>${BRAND}</span></a>
 <nav class="main" aria-label="Hoofdmenu">${navLinks(navPath)}</nav>
+${p.path === '/shop-match/' ? '' : '<a class="btn kop-match" href="/shop-match/" data-cta="kop">Start de match</a>'}
 <details class="menu"><summary><span class="burger" aria-hidden="true"></span><span class="menu-txt">Menu</span></summary><nav aria-label="Hoofdmenu">${navLinks(navPath)}</nav></details>
 </div></header>
-<main id="inhoud"><div class="wrap">
+${p.full ? `<main id="inhoud" class="full">
+${p.body}
+</main>` : `<main id="inhoud"><div class="wrap">
 ${crumbs}
 ${a11yTabellen(withStamp(p.body, p.stamp))}
 ${foutGezien(url)}
-</div></main>
+</div></main>`}
 <footer class="site"><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="/">${LOGO}<span>${BRAND}</span></a><p>Eerlijke hulp bij het kiezen van een webshopplatform of websitebouwer.</p></div>

@@ -21,7 +21,7 @@ test('Squarespace: losse pagina, niet in de vergelijking, 7 platforms', () => {
   assert.match(r, /<h1>Squarespace: prijzen, kosten en voor wie het past<\/h1>/);
   assert.ok(readFileSync('dist/sitemap.xml', 'utf8').includes('<loc>https://shopmatch.nl/platformen/squarespace/</loc>'));
   const home = readFileSync('dist/index.html', 'utf8');
-  assert.match(home, /Zeven platforms naast elkaar/); assert.match(home, /Vergelijk alle 7 platforms/); assert.match(home, /Deze 7 platforms vergelijken we/);
+  assert.match(home, /Zeven platforms naast elkaar/); assert.match(home, /Vergelijk alle 7 platforms/); assert.equal([...home.matchAll(/<li data-id="\w+" data-pos=/g)].length, 7); // logowand: alle 7 platforms
   assert.doesNotMatch(readFileSync('dist/vergelijken/index.html', 'utf8'), /squarespace/i);
   for (const f of walk('dist').filter((x) => x.endsWith('.html'))) assert.ok(!/\b(8|acht) (webshop)?platforms\b|Acht (platforms|manieren)/i.test(readFileSync(f, 'utf8')), `${f}: oude telling`);
   assert.match(readFileSync('dist/over/index.html', 'utf8'), /We vergelijken ook aanbieders waar we niet aan verdienen\./);

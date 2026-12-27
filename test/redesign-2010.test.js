@@ -1,19 +1,27 @@
-// Redesign v1 (20-10-2026): hero met eigen illustratie, actieband naar de match, sticky header en donkere footer.
+// Homepage 27-12-2026 (src/home.mjs): rustige stijl, match in de pagina, partnerknoppen boven de match, slotknop. Eerder: redesign v1 (20-10).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { home } from '../src/pages.mjs';
-import { HERO_ART } from '../src/hero-art.mjs';
+import { PARTNERLINKS } from '../src/lib/partnerlinks.js';
 
-test('redesign: hero-illustratie is eigen inline SVG, decoratief, zonder externe beelden', () => {
-  assert.match(home.body, /<div class="hero-side">\s*<div class="hero-art" aria-hidden="true"><svg /);
-  assert.ok(home.body.includes(HERO_ART));
-  assert.doesNotMatch(HERO_ART, /<image|<img|href=|url\(/);
+test('homepage: productbeeld in de hero met maten en decoratieve alt', () => {
+  const img = home.body.match(/<img[^>]*\/img\/home\/winkel-1800\.webp[^>]*>/)[0];
+  assert.match(img, /width="\d+" height="\d+"/); assert.match(img, /alt="/); assert.doesNotMatch(img, /loading="lazy"/);
 });
-test('redesign: actieband onderaan de homepage gaat naar de match', () => {
-  assert.match(home.body, /<div class="cta-band">[\s\S]*<a class="btn" href="\/shop-match\/" data-cta="home_band">Start de match<\/a><\/div>/);
+test('homepage: elke partner staat met een knop boven de match', () => {
+  const kop = home.body.slice(0, home.body.indexOf('id="match"'));
+  for (const id of Object.keys(PARTNERLINKS)) assert.match(kop, new RegExp(`data-vendor="${id}" data-pos="home_direct"`), id);
 });
-test('redesign: sticky header, 1200px kolom en donkere footer in de CSS', () => {
-  const css = readFileSync(new URL('../src/assets/css/style.css', import.meta.url), 'utf8');
-  for (const k of ['header.site{position:sticky', '.wrap{max-width:1200px', 'footer.site{background:var(--deep)', '.cta-band{']) assert.ok(css.includes(k), k);
+test('homepage: de match werkt ook zonder JavaScript (vraag 1 is een link naar /shop-match/)', () => {
+  assert.equal([...home.body.matchAll(/<a class="antw" data-v="(\w+)" href="\/shop-match\/\?doel=\1"/g)].length, 4);
+});
+test('homepage: slotblok gaat naar de match', () => {
+  assert.match(home.body, /<a class="btn" href="\/shop-match\/" data-cta="home_band">Start de match<\/a>/);
+});
+test('stijl: apple.css komt na style.css op elke pagina, home.css alleen op de homepage', () => {
+  const lees = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  assert.match(lees('src/assets/css/style.css'), /header\.site\{position:sticky/);
+  assert.match(lees('src/assets/css/apple.css'), /footer\.site\{background:#f5f5f7/);
+  assert.match(lees('src/layout.mjs'), /apple\.css/);
 });

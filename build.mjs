@@ -11,7 +11,7 @@ import * as P from './src/pages.mjs';
 import { maakLogoCellen } from './src/lib/logo-cellen.mjs';
 import { PLATFORMS } from './src/lib/platforms.js';
 import { ZONDER_LOGO } from './src/lib/logo-rechten.js';
-import { loadPosts, postPage, blogIndex, latestHtml, feed } from './src/blog.mjs';
+import { loadPosts, postPage, blogIndex, feed } from './src/blog.mjs';
 import { efDatum } from './src/l7-externe-feedback-0311.mjs';
 import { spDatum } from './src/l7-sc-punten-0411.mjs';
 import { sdDatum } from './src/l7-shopify-1211.mjs';
@@ -29,6 +29,7 @@ import { aeo6Datum } from './src/l7-aeo-0612.mjs';
 import { aeo18Datum } from './src/l7-aeo-1812.mjs';
 import { zoek21Datum } from './src/l7-zoek-2112.mjs';
 import { NOOT_HTML as NOOT_LANG } from './src/lib/partnerlinks.js';
+import { blogLijst } from './src/home.mjs';
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 // Logo's in tabelcellen met precies de naam van een platform (30-10); zelfde vak voor elk platform, alleen beeld.
@@ -38,7 +39,7 @@ const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileS
 // Blog: content/blog/*.md (nieuwste eerst; posts met een datum in de toekomst worden overgeslagen).
 const { squarespace, audit6Datum } = await import('./src/squarespace-0612.mjs');
 const posts = loadPosts();
-const home = { ...P.home, body: P.home.body.replace('{{latest}}', latestHtml(posts)) };
+const home = { ...P.home, body: P.home.body.replace('{{latest}}', blogLijst(posts)) };
 export const pages = [home, P.quiz, P.platformHub, ...P.platformPages, squarespace, P.vsHub, ...P.vsPages, P.gidsHub, ...P.guides, ...(posts.length ? [blogIndex(posts), ...posts.map((x) => postPage(x, posts))] : []), P.over, P.privacy, P.notfound].map(efDatum).map(spDatum).map(sdDatum).map(hlDatum).map(hbDatum).map(wnDatum).map(f1Datum).map((p) => dsDatum(p)).map(jwDatum).map(nuchterDatum).map(jaDatum).map(g2Datum).map(drDatum).map((p) => trDatum(p)).map(aeo6Datum).map(audit6Datum).map(tilAuteur).map(tilTaal).map(aeo18Datum).map(zoek21Datum).map((p) => (TAAL23_PADEN.has(p.path) || TAAL24_PADEN.has(p.path) || TAAL25_PADEN.has(p.path) || TAAL26_PADEN.has(p.path) || TAAL27_PADEN.has(p.path) ? tilTaal(p) : p));
 for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), kortNoot(p.path, partnerNoten(applyEcta(layout(p), p.path, ECTA)), NOOT_LANG)); // E-CTA-1: A/C op gids/blog, geen datumwijziging
 // Doorverwijzingen voor weggehaalde pagina's. GitHub Pages kan geen 301 sturen: statische pagina met meta refresh,
@@ -49,6 +50,8 @@ const redirectHtml = (to) => `<!doctype html>\n<html lang="nl"><head><meta chars
 for (const [from, to] of Object.entries(REDIRECTS)) write(join(OUT, from, 'index.html'), redirectHtml(to));
 cpSync('src/assets/js', join(OUT, 'js'), { recursive: true });
 cpSync('src/lib', join(OUT, 'js/lib'), { recursive: true, filter: (p) => !/(logo-(rechten|cellen)\.m?js|[\\/]checklist\.js)$/.test(p) }); // alleen build-time, niet publiceren (checklist.js: SC 30-10)
+cpSync('src/assets/img', join(OUT, 'img'), { recursive: true });
+for (const id of Object.keys(PLATFORMS)) cpSync(`scripts/merken/${id}.png`, join(OUT, `img/merken/${id}.png`)); // iconen in de prijslijst op de homepage
 cpSync('src/assets/og', join(OUT, 'og'), { recursive: true });
 cpSync('src/assets/logos', join(OUT, 'logos'), { recursive: true, filter: (f) => !f.endsWith('.md') });
 cpSync('src/assets/icons', OUT, { recursive: true });
