@@ -136,3 +136,4 @@ details.menu summary::after{content:none!important}
 /* basisregels die de rustige stijl anders overstemmen */
 .btn:not(.ghost){box-shadow:none}.btn:hover{transform:none}
 footer.site p{color:var(--muted)}
+details.menu nav a{display:flex}details.menu nav a:hover,details.menu nav a[aria-current]{background:none}details.menu nav a+a{border-top:1px solid var(--line)}
