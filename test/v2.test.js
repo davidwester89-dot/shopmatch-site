@@ -86,7 +86,7 @@ test('build: huisstijl, componenten en regels op elke pagina', () => {
   const PL = Object.keys(PARTNERLINKS);
   assert.deepEqual(rows.map((r) => r[1]), [...ranglijst().filter((id) => PL.includes(id)), ...ranglijst().filter((id) => !PL.includes(id))]);
   const h = read('dist/index.html');
-  for (const k of ['class="hero-q"', 'class="trustbar"', 'class="picks out"', 'method-band']) assert.ok(h.includes(k), k);
+  for (const k of ['id="match"', 'id="groei"', 'id="kunnen"', 'id="beste"', 'class="keuzes out"', 'id="duels"', 'Zo vergelijken we']) assert.ok(h.includes(k), k);
   const m = read('dist/shop-match/index.html');
   assert.match(m, /id="result"/); assert.match(m, /id="q-prog"/); assert.match(m, /Zo werkt de match/);
   for (const id of IDS) assert.match(read(`dist/platformen/${id === 'lightspeed' ? 'lightspeed' : id}/index.html`), /Checklist: wat zit erin\?/);

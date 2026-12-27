@@ -45,8 +45,7 @@ test('homepage main: precies één contextuele link naar /platformen/', () => {
   const m = main(html);
   const links = [...m.matchAll(/<a\b[^>]*\bhref="\/platformen\/"[^>]*>[\s\S]*?<\/a>/gi)];
   assert.equal(links.length, 1, links.map((x) => x[0]).join(' | '));
-  assert.equal(links[0][0].replace(/<[^>]+>/g, ''), ANKER);
-  assert.ok(m.includes('Beantwoord 5 vragen en zie je top 3, of <a href="/platformen/">alle webshopplatforms vergelijken</a>.'));
+  assert.equal(links[0][0].replace(/<[^>]+>/g, '').toLowerCase(), ANKER); // 27-12: losse link onder Gidsen, dus met hoofdletter
   assert.equal(veld(html, /<title>(.*?)<\/title>/), 'Webshop maken? Kies het juiste platform | ShopMatch');
   assert.equal(veld(html, /<meta name="description" content="([^"]*)"/), 'Vergelijk Shopify, Wix, JouwWeb, Lightspeed, Hostinger, Mijndomein en WooCommerce op prijs, iDEAL, kassa en B2B. Doe de match en zie je top 3.');
   assert.equal(veld(html, /<h1[^>]*>(.*?)<\/h1>/), 'Webshop kiezen? Vergelijk eerst.');

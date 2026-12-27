@@ -35,7 +35,7 @@ const merk = (id, base) => (['wix', 'hostinger'].includes(id)
 export function knopHtml(id, pos, { cls = 'btn', base = '', wix, logo = false } = {}) {
   const l = logo ? merk(id, base) : ''; const o = uitgaand(id, wix ? { trafcat: wix } : undefined); const naam = PLATFORMS[id].knopnaam || naamKort(id);
   return o.partner
-    ? `<a class="${cls}" href="${o.href.replace(/&(?!amp;)/g, '&amp;')}" target="_blank" rel="${o.rel}" data-vendor="${id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${id}">${l}Bekijk ${naam}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opent in een nieuw tabblad)</span></a>`
+    ? `<a class="${cls}" href="${o.href}" target="_blank" rel="${o.rel}" data-vendor="${id}" data-pos="${pos}" data-cta="outbound" data-partner-slot="${id}">${l}Bekijk ${naam}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opent in een nieuw tabblad)</span></a>`
     : `<a class="${cls}" href="${base}/platformen/${PLATFORMS[id].slug}/" data-pos="${pos}">${l}Bekijk ${naam}</a>`;
 }
 

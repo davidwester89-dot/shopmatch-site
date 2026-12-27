@@ -6,7 +6,7 @@ import { VRAGEN } from './lib/match.js';
 import { IDS, BEST_FOR, FEATURES } from './lib/platforms.js';
 import { P, ptag, isPartner, logoImg, verkoopTekst, INSTAP_ZIE_HOSTINGER } from './parts.mjs';
 import { STAPPEN, START, aantal, groeiHtml, knopHtml, naamKort } from './lib/groei.js';
-import { doelIcoon } from './lib/doel-iconen.js';
+import { doelIcoon } from './doel-iconen.mjs';
 
 const beeld = (n, [klein, groot], [w, h], extra) => `<img src="/img/home/${n}-${klein}.webp" srcset="/img/home/${n}-${klein}.webp ${klein}w, /img/home/${n}-${groot}.webp ${groot}w" width="${w}" height="${h}" decoding="async" ${extra}>`;
 const lijst = (l) => `<ul class="gidslijst">${l.map(([h, t, s]) => `<li><a href="${h}"><span>${esc(t)}${s ? `<small>${s}</small>` : ''}</span></a></li>`).join('')}</ul>`;
@@ -63,7 +63,7 @@ const opbouw = ({ tagline, situaties, prang, vs, faq, auteur, gecontroleerd, per
 <section class="hs hs-vlak hs-lees"><div class="wrap">
 <div class="leesrij"><h2>Zo vergelijken we.</h2><div>
 <ol class="rustig"><li><strong>Prijs van de aanbieder zelf.</strong> Elke prijs komt van de prijspagina van de aanbieder, met link naar de bron. Prijzen gecontroleerd op <time datetime="${gecontroleerd}">${fmtDate(gecontroleerd)}</time>${perTijd}.</li><li><strong>Een vaste checklist.</strong> Tien punten die ondernemers nodig hebben, van iDEAL tot kassa. We tellen alleen wat de aanbieder zelf noemt.</li><li><strong>De match is eerlijk.</strong> Eerst wat past, dan je budget, dan de prijs. In overzichten staan partners bovenaan, met de tag Partner.</li></ol>
-<p class="author">Door ${auteur} · <a href="/over/#methode">Hoe we vergelijken</a> · Bijgewerkt op <time datetime="${bijgewerkt}">${fmtDate(bijgewerkt)}</time></p></div></div>
+<p class="author">Door ${auteur} · <a href="/over/#methode">Hoe we vergelijken</a> · Laatst bijgewerkt op <time datetime="${bijgewerkt}">${fmtDate(bijgewerkt)}</time></p></div></div>
 <div class="leesrij"><h2>Gidsen.</h2>${lijst([['/beste-webshop-platform/', 'Het beste webshopplatform van 2026, per situatie'], ['/webshop-beginnen-kosten/', 'Webshop beginnen: wat kost het?'], ['/gratis-website-maken/', 'Gratis website maken: wat kan wel en niet?'], ['/website-maken-zzp/', 'Website maken als zzp\'er'], ['/platformen/', 'Alle webshopplatforms vergelijken']])}</div>
 <div class="leesrij"><h2>Nieuw op de blog.</h2>{{latest}}</div>
 <div class="leesrij faq"><h2>Veelgestelde vragen.</h2><div>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div></div>

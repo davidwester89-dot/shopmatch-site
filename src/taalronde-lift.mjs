@@ -9,7 +9,8 @@ export const TAAL_PADEN = new Set([
 ]);
 export const TAAL21_UPD = '2026-12-21';
 export const TAAL27_UPD = '2026-12-27';
-export const TAAL27_PADEN = new Set(['/blog/shopify-wix-jouwweb-kleine-webshop/', '/blog/dropshipping-webshop-maken/']); // taalronde 27-12
+export const TAAL27_PADEN = new Set(['/', // homepage opnieuw opgezet (src/home.mjs); andere pagina's hielden dezelfde inhoud
+  '/blog/shopify-wix-jouwweb-kleine-webshop/', '/blog/dropshipping-webshop-maken/']); // taalronde 27-12
 export const TAAL26_UPD = '2026-12-26';
 export const TAAL26_PADEN = new Set(['/website-maken-zzp/', '/platformen/jouwweb/', '/blog/b2b-webshop-beginnen/']); // laatste twee: zoekwoordronde 26-12; // taalronde 26-12
 export const TAAL25_UPD = '2026-12-25';
