@@ -27,7 +27,7 @@ Je wilt een kleine webshop beginnen en drie namen komen steeds terug: {{tekstlin
 >
 > Wil je groeien, over de grens verkopen of ook een winkelkassa? Dan is Shopify sterker (Basic € 28 per maand bij maandbetaling, € 21 bij jaarbetaling).
 >
-> Wix past als het ontwerp van je site voorop staat en de webshop erbij komt (Core € 25 per maand bij jaarbetaling).
+> Wix past als het ontwerp van je site vooropstaat en de webshop erbij komt (Core € 25 per maand bij jaarbetaling).
 >
 > Alle zeven platforms naast elkaar: [webshopplatforms vergelijken](/vergelijken/).
 
@@ -86,7 +86,7 @@ Wat er nog bij kan komen:
 - **Domeinnaam.** Het eerste jaar is gratis, daarna betaal je € 20 per jaar. Een extra domeinnaam kost ook € 20 per jaar.
 - **Mailbox.** Pro heeft 1 mailbox en Business 1 XL-mailbox. Een extra mailbox kost € 15 per jaar.
 - **Kosten per betaling.** JouwWeb rekent 0% verkoopcommissie, maar je betaalprovider rekent wel per betaling. JouwWeb koppelt automatische betalingen vooral via Mollie. Daar kost een iDEAL-betaling in Nederland € 0,32 (tarief van Mollie). Voor iDEAL via Mollie heb je een KvK-inschrijving en een zakelijke bankrekening nodig. Zonder KvK kun je Stripe of PayPal gebruiken.
-- **Contract.** Betaal je per jaar, dan verlengt je abonnement automatisch met een jaar, tenzij je minstens een maand voor de verlengdatum opzegt. Betaal je per maand, dan zeg je op met een opzegtermijn van een maand. Het maandtarief bij maandbetaling staat niet op de prijspagina.
+- **Contract.** Betaal je per jaar, dan wordt je abonnement automatisch met een jaar verlengd, tenzij je minstens een maand voor de verlengdatum opzegt. Betaal je per maand, dan zeg je op met een opzegtermijn van een maand. Het maandtarief bij maandbetaling staat niet op de prijspagina.
 
 Een voorbeeld: met 30 iDEAL-bestellingen per maand betaal je bij Mollie € 9,60 per maand aan transactiekosten (30 × € 0,32), naast je JouwWeb-abonnement.
 
