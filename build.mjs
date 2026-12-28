@@ -2,6 +2,7 @@ import { nuchterDatum } from './src/nuchter-datums.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { vulAuteur, tilAuteur } from './src/auteurs.mjs';
+import { kleedAan } from './src/aankleding.mjs';
 import { tilTaal, TAAL23_PADEN, TAAL24_PADEN, TAAL25_PADEN, TAAL26_PADEN, TAAL27_PADEN } from './src/taalronde-lift.mjs';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
 import { partnerNoten } from './src/lib/partnerlinks.js';
@@ -35,7 +36,7 @@ rmSync(OUT, { recursive: true, force: true });
 // Logo's in tabelcellen met precies de naam van een platform (30-10); zelfde vak voor elk platform, alleen beeld.
 // Niet voor merken in ZONDER_LOGO (merkrichtlijn vraagt toestemming; SC 30-10): daar blijft alleen de naam.
 const logoCellen = maakLogoCellen(Object.entries(PLATFORMS).filter(([id]) => !ZONDER_LOGO.has(id)).map(([id, p]) => ({ namen: [...new Set([p.naam, p.naam.split(' ')[0]])], src: `${BASE}/logos/${id}.svg`, merk: p.naam.split(' ')[0] })));
-const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, vulAuteur(p, p.endsWith('.html') ? logoCellen(s) : s)); };
+const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, p.endsWith('.html') ? kleedAan(vulAuteur(p, logoCellen(s)), p.slice(OUT.length).replace(/\\/g, '/').replace(/index\.html$/, ''), BASE) : vulAuteur(p, s)); };
 // Blog: content/blog/*.md (nieuwste eerst; posts met een datum in de toekomst worden overgeslagen).
 const { squarespace, audit6Datum } = await import('./src/squarespace-0612.mjs');
 const posts = loadPosts();

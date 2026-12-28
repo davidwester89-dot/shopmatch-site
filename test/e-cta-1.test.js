@@ -33,7 +33,7 @@ const blokken = (s) => [...s.matchAll(BLOK)].map((m) => ({ pos: m[1], html: m[0]
 const extern = (b) => [...b.matchAll(/<a\s[^>]*href="(https?:\/\/[^"]*)"[^>]*>/g)];
 const paden = Object.keys(ECTA.pages);
 let gebouwd = false;
-const lees = (p) => { if (!gebouwd) { SITE.build(); gebouwd = true; } return readFileSync(SITE.file(p), 'utf8'); };
+const lees = (p) => { if (!gebouwd) { SITE.build(); gebouwd = true; } return readFileSync(SITE.file(p), 'utf8').replace(/<!--a-->[\s\S]*?<!--\/a-->/g, ''); }; // zonder het beeld van de aankleding (28-12)
 
 test('E-CTA-1: config = PM-partnerkaart; alle gids- en blogpagina\'s erin; reflinks alleen goedgekeurde links', () => {
   assert.ok(ECTA.pmKaart, 'pad naar de PM-partnerkaart');
