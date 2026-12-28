@@ -3,13 +3,13 @@
 import { faqHtml } from './parts.mjs';
 export const AEO18_UPD = '2026-12-18';
 export const AEO18_PADEN = new Set(['/platformen/mijndomein/', '/platformen/woocommerce/', '/platformen/hostinger/', '/platformen/lightspeed/']);
-const AEO18_LATER = { '/platformen/woocommerce/': '2026-12-22' }; // sitecheck 22-12: bronlink WooCommerce
+const AEO18_LATER = { '/platformen/woocommerce/': '2026-12-22', '/platformen/mijndomein/': '2026-12-28' /* taalronde 28-12 */ }; // sitecheck 22-12: bronlink WooCommerce
 const FAQ = {
   '/platformen/mijndomein/': [
     ['Wat kost Mijndomein MijnWebshop per maand?', 'Bij maandbetaling kost Start € 15, Plus € 29,50 en Pro € 43,50 per maand, excl. btw. Bij jaarbetaling is dat € 13,50, € 27 en € 40 per maand.'],
     ['Hoeveel producten kan ik verkopen bij Mijndomein?', 'Start is voor 25 producten, Plus voor 1.000 en Pro voor 20.000 producten.'],
     ['Kan ik iDEAL gebruiken in een Mijndomein-webshop?', 'Ja. Betalingen lopen via Mollie en Stripe, met iDEAL, Klarna, PayPal en Apple Pay.'],
-    ['Kan ik MijnWebshop maandelijks opzeggen?', 'Nee. Je betaalt per maand, maar een pakket loopt 12 maanden en verlengt automatisch.'],
+    ['Kan ik MijnWebshop maandelijks opzeggen?', 'Nee. Je betaalt per maand, maar een pakket loopt 12 maanden en wordt automatisch verlengd.'],
   ],
   '/platformen/woocommerce/': [
     ['Wat kost een webshop met WooCommerce?', 'De plug-in is gratis, zonder abonnement of omzetaandeel. Hosting betaal je zelf: WooCommerce noemt US$ 25 tot US$ 350 per maand voor de meeste shops (ca. € 22 tot € 314, ECB-koers 27-10-2026). Betaalde extensies kosten US$ 29 tot US$ 299 per jaar per stuk (ca. € 26 tot € 268, ECB-koers 27-10-2026).'],
