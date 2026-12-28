@@ -1,9 +1,11 @@
 // Welk beeld hoort bij welke pagina (zie aankleding.mjs). De eerste regel die past, telt. Beelden: src/assets/img/kop/<naam>.webp en <naam>-k.webp.
 // Nieuwe pagina's en blogs krijgen vanzelf een beeld via de woorden in het adres; wil je iets anders, zet dan een regel bovenaan.
+// A vs B: de logo's van de twee platforms naast elkaar (src/assets/logos/<naam>.svg); ontbreekt een logo, dan telt de volgende regel.
+const paar = (pad) => pad.split('/').filter(Boolean).at(-1).split('-vs-').map((m) => `logo-${m}`).join('+');
 export const REGELS = [
   [/^\/$/, null],
   [/^\/blog\/$/, 'blog'], [/^\/(gidsen|bronnen)\/$/, 'gidsen'], [/^\/contact\//, 'contact'], [/^\/(privacy|disclaimer|voorwaarden)\//, 'privacy'],
-  [/^\/over\//, 'platform'], [/shop-match/, 'platform'], [/^\/vergelijken\/$/, 'vergelijken'], [/-vs-/, 'versus'],
+  [/^\/over\//, 'platform'], [/shop-match/, 'platform'], [/^\/vergelijken\/$/, 'vergelijken'], [/-vs-/, paar], [/-vs-/, 'versus'],
   [/herroeping|retour/, 'retour'], [/klantenservice|trengo/, 'klant'], [/dropship|b2b/, 'dozen'], [/kleding/, 'kleding'], [/ideal|betaal/, 'ideal'],
   [/kosten|prijs/, 'kosten'], [/2027/, 'jaar2027'], [/^\/platformen\/$/, 'platform'], [/lightspeed|woocommerce|groot/, 'groot'],
   [/website|squarespace|wix|jouwweb|mijndomein|hostinger/, 'website'], [/beste|kleine/, 'vergelijken'], [/^\//, 'platform'],
