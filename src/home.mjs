@@ -6,6 +6,7 @@ import { VRAGEN } from './lib/match.js';
 import { IDS, BEST_FOR, FEATURES } from './lib/platforms.js';
 import { P, ptag, isPartner, logoImg, verkoopTekst, INSTAP_ZIE_HOSTINGER } from './parts.mjs';
 import { STAPPEN, START, aantal, groeiHtml, knopHtml, naamKort } from './lib/groei.js';
+import { tmHome } from './toolmatch.mjs';
 import { doelIcoon } from './doel-iconen.mjs';
 
 const beeld = (n, [klein, groot], [w, h], extra) => `<img src="/img/home/${n}-${klein}.webp" srcset="/img/home/${n}-${klein}.webp ${klein}w, /img/home/${n}-${groot}.webp ${groot}w" width="${w}" height="${h}" decoding="async" ${extra}>`;
@@ -52,7 +53,7 @@ const opbouw = ({ tagline, situaties, prang, vs, faq, auteur, gecontroleerd, per
 
 <section class="hs hs-vlak" id="beste"><div class="wrap">
 <div class="hs-mid"><h2>De beste keuze per situatie.</h2><p class="intro">Een vaste regel op functies en prijs bepaalt wie er wint.</p></div>
-<div class="keuzes out">${situaties.map((x) => `<article class="keuze"><h3>${esc(x.titel.split(',')[0])}</h3><div class="kz-wie">${logoImg(x.top, { maat: 'lg' })}${ptag(x.top)}</div><p class="kz-prijs">${verkoopTekst(x.top).replace(' p/m', '<small> per maand</small>').replace(' + hosting', '<small> plus hosting</small>')}</p><p class="kz-regel">${esc(x.regel)}</p><p class="kz-act">${knopHtml(x.top, 'home_pick')}${isPartner(x.top) ? `<a class="meer" href="/platformen/${P[x.top].slug}/">Waarom deze?<span class="sr-only"> ${esc(naamKort(x.top))}</span></a>` : ''}</p></article>`).join('')}</div>
+<div class="keuzes out">${situaties.map((x) => `<article class="keuze"><h3>${esc(x.titel.split(',')[0])}</h3><div class="kz-wie">${logoImg(x.top, { maat: 'lg' })}${ptag(x.top)}</div><p class="kz-prijs">${verkoopTekst(x.top).replace(' p/m', '<small> per maand</small>').replace(' + hosting', '<small> plus hosting</small>')}</p><p class="kz-regel">${esc(x.regel)}</p><p class="kz-act">${knopHtml(x.top, 'home_pick')}${isPartner(x.top) ? `<a class="meer" href="/platformen/${P[x.top].slug}/">Waarom deze?<span class="sr-only"> ${esc(naamKort(x.top))}</span></a>` : ''}</p></article>`).join('')}${tmHome()}</div>
 </div></section>
 
 <section class="hs" id="duels"><div class="wrap">

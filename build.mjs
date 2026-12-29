@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { vulAuteur, tilAuteur } from './src/auteurs.mjs';
 import { kleedAan } from './src/aankleding.mjs';
-import { tilTaal, TAAL23_PADEN, TAAL24_PADEN, TAAL25_PADEN, TAAL26_PADEN, TAAL27_PADEN } from './src/taalronde-lift.mjs';
+import { tilTaal, TAAL23_PADEN, TAAL24_PADEN, TAAL25_PADEN, TAAL26_PADEN, TAAL27_PADEN, TAAL29_PADEN } from './src/taalronde-lift.mjs';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
 import { partnerNoten } from './src/lib/partnerlinks.js';
 import { applyEcta } from './src/e-cta.mjs';
@@ -35,13 +35,13 @@ const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 // Logo's in tabelcellen met precies de naam van een platform (30-10); zelfde vak voor elk platform, alleen beeld.
 // Niet voor merken in ZONDER_LOGO (merkrichtlijn vraagt toestemming; SC 30-10): daar blijft alleen de naam.
-const logoCellen = maakLogoCellen(Object.entries(PLATFORMS).filter(([id]) => !ZONDER_LOGO.has(id)).map(([id, p]) => ({ namen: [...new Set([p.naam, p.naam.split(' ')[0]])], src: `${BASE}/logos/${id}.svg`, merk: p.naam.split(' ')[0] })));
+const logoCellen = maakLogoCellen(Object.entries(PLATFORMS).filter(([id]) => !ZONDER_LOGO.has(id)).map(([id, p]) => ({ namen: [...new Set([p.naam, p.naam.split(' ')[0]])], src: `${BASE}/logos/${id}.svg`, merk: p.naam.split(' ')[0] })).concat({ namen: ['ToolMatch'], src: `${BASE}/logos/toolmatch.svg`, merk: 'ToolMatch' }));
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, p.endsWith('.html') ? kleedAan(vulAuteur(p, logoCellen(s)), p.slice(OUT.length).replace(/\\/g, '/').replace(/index\.html$/, ''), BASE) : vulAuteur(p, s)); };
 // Blog: content/blog/*.md (nieuwste eerst; posts met een datum in de toekomst worden overgeslagen).
 const { squarespace, audit6Datum } = await import('./src/squarespace-0612.mjs');
 const posts = loadPosts();
 const home = { ...P.home, body: P.home.body.replace('{{latest}}', blogLijst(posts)) };
-export const pages = [home, P.quiz, P.platformHub, ...P.platformPages, squarespace, P.vsHub, ...P.vsPages, P.gidsHub, ...P.guides, ...(posts.length ? [blogIndex(posts), ...posts.map((x) => postPage(x, posts))] : []), P.over, P.privacy, P.notfound].map(efDatum).map(spDatum).map(sdDatum).map(hlDatum).map(hbDatum).map(wnDatum).map(f1Datum).map((p) => dsDatum(p)).map(jwDatum).map(nuchterDatum).map(jaDatum).map(g2Datum).map(drDatum).map((p) => trDatum(p)).map(aeo6Datum).map(audit6Datum).map(tilAuteur).map(tilTaal).map(aeo18Datum).map(zoek21Datum).map((p) => (TAAL23_PADEN.has(p.path) || TAAL24_PADEN.has(p.path) || TAAL25_PADEN.has(p.path) || TAAL26_PADEN.has(p.path) || TAAL27_PADEN.has(p.path) ? tilTaal(p) : p));
+export const pages = [home, P.quiz, P.platformHub, ...P.platformPages, squarespace, P.vsHub, ...P.vsPages, P.gidsHub, ...P.guides, ...(posts.length ? [blogIndex(posts), ...posts.map((x) => postPage(x, posts))] : []), P.over, P.privacy, P.notfound].map(efDatum).map(spDatum).map(sdDatum).map(hlDatum).map(hbDatum).map(wnDatum).map(f1Datum).map((p) => dsDatum(p)).map(jwDatum).map(nuchterDatum).map(jaDatum).map(g2Datum).map(drDatum).map((p) => trDatum(p)).map(aeo6Datum).map(audit6Datum).map(tilAuteur).map(tilTaal).map(aeo18Datum).map(zoek21Datum).map((p) => (TAAL23_PADEN.has(p.path) || TAAL24_PADEN.has(p.path) || TAAL25_PADEN.has(p.path) || TAAL26_PADEN.has(p.path) || TAAL27_PADEN.has(p.path) || TAAL29_PADEN.has(p.path) ? tilTaal(p) : p));
 for (const p of pages) write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), kortNoot(p.path, partnerNoten(applyEcta(layout(p), p.path, ECTA)), NOOT_LANG)); // E-CTA-1: A/C op gids/blog, geen datumwijziging
 // Doorverwijzingen voor weggehaalde pagina's. GitHub Pages kan geen 301 sturen: statische pagina met meta refresh,
 // canonical naar het doel en noindex. Staan niet in de sitemap.

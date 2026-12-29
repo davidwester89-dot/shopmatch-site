@@ -79,7 +79,9 @@ test('build: huisstijl, componenten en regels op elke pagina', () => {
   }
   const v = read('dist/vergelijken/index.html');
   assert.match(v, /id="filters"/); assert.match(v, /id="f-sort"/);
-  const rows = [...v.matchAll(/<tr data-id="(\w+)" data-prijs="([\d.]+)" data-max="(\w+)" data-score="([\d.]+)"/g)];
+  const alleRijen = [...v.matchAll(/<tr data-id="(\w+)" data-prijs="([\d.]+)" data-max="(\w+)" data-score="([\d.]+)"/g)];
+  const rows = alleRijen.filter((r) => r[1] !== 'toolmatch'); // eigen dienst, geen platform (src/toolmatch.mjs)
+  assert.equal(alleRijen.findIndex((r) => r[1] === 'toolmatch'), Object.keys(PARTNERLINKS).length, 'ToolMatch direct na de partners');
   assert.equal(rows.length, IDS.length);
   for (const [, id, prijs, , sc] of rows) { assert.equal(Number(sc), score(id).totaal); assert.equal(Number(prijs), VERKOOP_VANAF[id]); }
   // 2-12-2026 (Dave): partners eerst, daarna de checklistvolgorde.

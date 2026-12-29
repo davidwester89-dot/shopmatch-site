@@ -21,7 +21,7 @@ main:not(.full) p,main:not(.full) li{text-wrap:pretty}
 .crumbs{font-size:.88rem}.crumbs a{text-decoration:none}
 .stamp{font-size:.88rem;margin:0 0 20px}
 .badge-ok{background:none;color:var(--muted);padding:0;font-weight:400}.badge-ok svg{color:var(--brand)}
-.ptag::before{margin-right:.1em}
+.ptag:not(.eigen)::before{margin-right:.1em}
 .partner,.ptag{border:0;background:var(--zacht);color:var(--brand-d);border-radius:99px;padding:3px 10px;font-size:.8rem;font-weight:600;white-space:nowrap}
 /* kop en menu */
 header.site,header.site:where(:not(.x)){background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:none;color:var(--ink)}

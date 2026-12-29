@@ -70,6 +70,7 @@ main.full .actions{display:flex;flex-wrap:wrap;justify-content:center;align-item
 .kz-wie{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;margin:clamp(24px,4vw,44px) 0 0}.kz-wie .plogo{width:auto;height:38px;max-width:170px;object-fit:contain;object-position:left}.keuze .kz-wie .ptag{position:static;margin:0}
 .kz-prijs{font-size:clamp(2.6rem,6vw,3.9rem);font-weight:600;letter-spacing:-.05em;line-height:1;margin:22px 0 14px}.kz-prijs small{margin-left:.28em;font-size:1.06rem;font-weight:400;letter-spacing:-.011em;color:var(--muted)}
 .kz-regel{color:var(--muted);margin:0 0 26px}.kz-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:auto 0 0}
+.keuze.laten{grid-column:1/-1;max-width:none}.keuze.laten h3{min-height:0}.keuze.laten .kz-regel{margin-top:22px;max-width:40em}
 .keuzes+.pnoot{text-align:center;margin:18px 0 0}
 /* twee tegen elkaar */
 .duels{display:grid;gap:16px;margin:clamp(36px,5vw,60px) 0 0}@media(min-width:800px){.duels{grid-template-columns:repeat(3,minmax(0,1fr))}}
