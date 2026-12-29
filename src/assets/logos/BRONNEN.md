@@ -26,3 +26,4 @@ Per maker de merkrichtlijn of perskit en de status. Besluit 30-10: elk merk toon
 | shopify | https://www.shopify.com/legal/trademarks | logo: getoond op besluit 30-10; weghalen op verzoek merk. Richtlijn: logo en merkmateriaal alleen met uitdrukkelijke schriftelijke toestemming (partners binnen het Partner Program) |
 | wix | https://www.wix.com/about/design-assets | logo: toegestaan om Wix aan te duiden; volledig logo ongewijzigd, geen suggestie van partnerschap |
 | woocommerce | https://woocommerce.com/trademark-guidelines/ | logo: getoond op besluit 30-10; weghalen op verzoek merk. Richtlijn: logo alleen met merklicentie van Automattic; naam in platte tekst mag |
+| toolmatch | eigen merk | logo: eigen logo (toolmatch-site/brand), letters omgezet naar paden |

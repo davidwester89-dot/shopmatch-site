@@ -83,19 +83,20 @@ export function pcard(id, { rank, level = 'h2', pos = 'lijst' } = {}) {
 }
 
 /** Vergelijkingstabel: rij per platform, kolom per checklistpunt. Data-attributen voor de filters. */
-export function matrix(ids) {
+export function matrix(ids, extra) {
   const head = `<tr><th scope="col">Platform</th><th scope="col">Verkopen vanaf</th><th scope="col">Producten</th>${IDS_PUNTEN.map((k) => `<th scope="col">${esc(PUNTEN[k].kort)}</th>`).join('')}</tr>`;
   const rows = ids.map((id) => {
     const f = FEATURES[id];
     const data = IDS_PUNTEN.map((k) => `data-${k}="${f[k].v || 'nv'}"`).join(' ');
     const max = MAX_PRODUCTEN[id];
     return `<tr data-id="${id}" data-prijs="${VERKOOP_VANAF[id]}" data-max="${max === Infinity ? 'inf' : max ?? 'nv'}" data-score="${score(id).totaal}" ${data}><th scope="row"><span class="rowlogo">${logoImg(id, { maat: 'sm' })}</span><a href="/platformen/${P[id].slug}/">${esc(P[id].naam)}</a>${ptag(id)}<span class="fnote">${esc(BEST_FOR[id])}</span></th><td class="n" data-l="Verkopen vanaf"><strong>${verkoopTekst(id)}</strong><span class="fnote">${esc(VERKOOP_PAKKET[id])}</span></td><td data-l="Producten">${maxProdTekst(id)}</td>${IDS_PUNTEN.map((k) => `<td data-l="${esc(PUNTEN[k].lang)}">${fv(f[k])}</td>`).join('')}</tr>`;
-  }).join('');
-  return `<p class="scrollhint mx">Veeg opzij voor alle kolommen →</p><div class="table-wrap"><table class="data matrix stack" id="matrix"><caption class="sr-only">Alle platforms naast elkaar: prijs en checklist</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+  });
+  if (extra) rows.splice(extra.na, 0, extra.rij);
+  return `<p class="scrollhint mx">Veeg opzij voor alle kolommen →</p><div class="table-wrap"><table class="data matrix stack" id="matrix"><caption class="sr-only">Alle platforms naast elkaar: prijs en checklist</caption><thead>${head}</thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
 // Partner-tag (Dave 2-12-2026): klein label met groen vinkje erachter bij platforms met een goedgekeurde partnerlink.
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 export const isPartner = (id) => !!PARTNERLINKS_MAP[id];
 export const ptag = (id) => (isPartner(id) ? PTAG : '');
-export const methodBox = (h = 'h2', per = []) => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Prijs van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, zoals die het toont, met link naar de bron. Of btw inbegrepen is, staat per platform voor zover de aanbieder het vermeldt.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of de aanbieder het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel of review. Prijs staat er apart naast.</li><li><strong>Partners eerst in overzichten.</strong> Platforms met een partnerlink staan bovenaan, met de tag Partner. Daarna: meeste checklistpunten die de aanbieder noemt, dan prijs. De match kijkt naar wat past, dan je budget, dan de prijs; daar telt commissie nooit mee.</li></ol><p class="src">Door ${AUTEUR} · Prijzen gecontroleerd op ${fmtDate(CHECKED)}${perTekst(per)}</p></section>`;
+export const methodBox = (h = 'h2', per = [], extra = '') => `<section class="method" id="methode"><${h}>Zo vergelijken we</${h}><ol><li><strong>Prijs van de aanbieder zelf.</strong> Elk bedrag komt van de prijspagina van de aanbieder, zoals die het toont, met link naar de bron. Of btw inbegrepen is, staat per platform voor zover de aanbieder het vermeldt.</li><li><strong>Vaste checklist van 10 punten.</strong> We kijken per punt of de aanbieder het zelf noemt: ja, deels, nee of niet vermeld. Geen oordeel of review. Prijs staat er apart naast.</li><li><strong>Partners eerst in overzichten.</strong> Platforms met een partnerlink staan bovenaan, met de tag Partner. Daarna: meeste checklistpunten die de aanbieder noemt, dan prijs. De match kijkt naar wat past, dan je budget, dan de prijs; daar telt commissie nooit mee.${extra}</li></ol><p class="src">Door ${AUTEUR} · Prijzen gecontroleerd op ${fmtDate(CHECKED)}${perTekst(per)}</p></section>`;

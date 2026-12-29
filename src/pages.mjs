@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { parseFrontmatter, markdown } from './markdown.mjs';
 import { VRAGEN, score } from './lib/match.js';
 import { homeBody } from './home.mjs';
+import { tmRij, tmKaart, tmGids, tmGidsRij, TM_METHODE } from './toolmatch.mjs';
 import { GROEPEN, PUNTEN, IDS_PUNTEN, ranglijst, situaties } from './lib/checklist.js';
 import { ptag, isPartner, P, perAanbieder, by, bron, featureBronnen, matchCta, article, faqHtml, plansTable, pcard, matrix, methodBox, fv, checklistTable, verkoopTekst, maxProdTekst, logoImg } from './parts.mjs';
 
@@ -16,6 +17,7 @@ const KORT = { shopify: 'Shopify', wix: 'Wix', jouwweb: 'JouwWeb', lightspeed: '
 const RANG = ranglijst();
 // Standaardvolgorde in overzichten (Dave 2-12-2026): partners eerst (met tag), daarna de checklistvolgorde. Match leest dit nooit.
 const PRANG = [...RANG.filter((id) => isPartner(id)), ...RANG.filter((id) => !isPartner(id))];
+const AANTAL_PARTNERS = PRANG.filter((id) => isPartner(id)).length; // na de partners staat ToolMatch (src/toolmatch.mjs)
 // Checklistscores weggehaald (29-10-2026): bijgewerkt-datum, lastmod en dateModified van de pagina's die een score toonden.
 // (Daarvoor: 2026-10-26, Squarespace uit de vergelijking, tellingen en selectietekst.)
 const SCORE_WEG = '2026-10-29';
@@ -96,7 +98,7 @@ const PARTNER_NAMEN = ((n) => (n.length > 1 ? `${n.slice(0, -1).join(', ')} en $
 const homeFaq = [
   ['Wat is het beste webshopplatform voor een starter?', 'Dat hangt af van je aantal producten en budget. Met een paar producten start je goedkoop met JouwWeb Pro (€ 10 per maand, tot 10 producten). Wil je groeien of over de grens verkopen, dan is Shopify sterker. Zie <a href="/beste-webshop-platform/">beste webshopplatform 2026</a>.'],
   ['Hoe komt de volgorde tot stand?', 'We kijken naar 10 vaste punten, zoals iDEAL, kassa, B2B en contractvorm. Platforms die meer van die punten zelf noemen, staan hoger. Alles komt van de site van de aanbieder. Prijs staat er apart naast. Zie <a href="/over/#methode">zo vergelijken we</a>.'],
-  ['Verdient ShopMatch aan de aanbevelingen?', `Soms. De knoppen naar ${PARTNER_NAMEN} zijn partnerlinks: neem je via zo'n knop een pakket, dan kan ShopMatch een vergoeding krijgen. Bij die knoppen staat een korte vermelding. In overzichten staan partners bovenaan, met de tag Partner. In de match tellen partnerlinks nooit mee.`],
+  ['Verdient ShopMatch aan de aanbevelingen?', `Soms. De knoppen naar ${PARTNER_NAMEN} zijn partnerlinks: neem je via zo'n knop een pakket, dan kan ShopMatch een vergoeding krijgen. Bij die knoppen staat een korte vermelding. In overzichten staan partners bovenaan, met de tag Partner. In de match tellen partnerlinks nooit mee. ToolMatch is van dezelfde maker als ShopMatch.`],
 ];
 const VS = [['/vergelijken/shopify-vs-lightspeed/', 'Shopify of Lightspeed', 'Voor winkels die ook online verkopen.'], ['/vergelijken/wix-vs-jouwweb/', 'Wix of JouwWeb', 'Websitebouwers voor zzp\'ers en kleine shops.'], ['/vergelijken/shopify-vs-woocommerce/', 'Shopify of WooCommerce', 'Alles geregeld of alles zelf in de hand.']];
 const vsCards = () => `<div class="grid cards">${VS.map(([h, t, d]) => `<a class="card" href="${h}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Bekijk de vergelijking →</span></a>`).join('')}</div>`;
@@ -214,10 +216,10 @@ export const platformHub = {
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Webshopplatforms op een rij', url: SITE.domain + '/platformen/', description: 'Shopify, Wix, JouwWeb, Lightspeed, Hostinger, Mijndomein en WooCommerce: per platform de prijs, de checklist en voor wie het past.', inLanguage: 'nl-NL', dateModified: MAAND_UPD },
     { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PRANG.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/platformen/${P[id].slug}/`, name: P[id].naam })) },
   ],
-  body: `<h1>Webshopplatforms op een rij</h1><p class="lead">Zeven manieren om online te verkopen, van gratis plug-in tot compleet platform met kassa. Partners eerst, daarna gesorteerd op het aantal checklistpunten dat de aanbieder noemt, bij gelijke stand op prijs.</p>
+  body: `<h1>Webshopplatforms op een rij</h1><p class="lead">Zeven manieren om online te verkopen, van gratis plug-in tot compleet platform met kassa. Partners eerst, daarna gesorteerd op het aantal checklistpunten dat de aanbieder noemt, bij gelijke stand op prijs. Wil je niet zelf bouwen, dan vind je ook ToolMatch in de lijst.</p>
 <div class="actions"><a class="btn" href="/shop-match/">Liever advies op maat? Start de match</a><a class="btn ghost" href="/vergelijken/">Filter en vergelijk</a></div>
-<ol class="plist">${PRANG.map((id, i) => pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
-${methodBox('h2', PER_ALLE)}`,
+<ol class="plist">${PRANG.map((id, i) => (i === AANTAL_PARTNERS ? tmKaart() : '') + pcard(id, { rank: i + 1, pos: 'lijst' })).join('')}</ol>
+${methodBox('h2', PER_ALLE, TM_METHODE)}`,
 };
 
 // ---- Vergelijken ----
@@ -232,7 +234,7 @@ export const vsHub = {
   description: 'Alle 7 webshopplatforms in één tabel: prijs, aantal producten, iDEAL, kassa, B2B, talen en contract. Filter op wat jij nodig hebt.',
   // CollectionPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11 / SEO 23-11). Geen tweede WebPage.
   schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Webshopplatforms vergelijken', url: SITE.domain + '/vergelijken/', description: 'Alle 7 webshopplatforms in één tabel: prijs, aantal producten, iDEAL, kassa, B2B, talen en contract. Filter op wat jij nodig hebt.', inLanguage: 'nl-NL', dateModified: MAAND_UPD }],
-  body: `<h1>Webshopplatforms vergelijken (2026)</h1><p class="lead">Zeven platforms op prijs en 10 vaste punten. Filter op wat jouw bedrijf nodig heeft.</p>
+  body: `<h1>Webshopplatforms vergelijken (2026)</h1><p class="lead">Zeven platforms waarmee je zelf bouwt, en ToolMatch als je je webshop laat maken. Vergelijk op prijs en 10 vaste punten.</p>
 <div class="actions"><a class="btn" href="/shop-match/">Liever advies op maat? Start de match</a></div>
 <form class="filters card" id="filters" aria-labelledby="h-f"><h2 id="h-f">Filter de platforms</h2>
 <div class="fgrid">${sel('f-budget', 'Budget per maand', BUDGET)}${sel('f-prod', 'Aantal producten', PROD)}</div>
@@ -240,10 +242,10 @@ export const vsHub = {
 <p id="f-ids" class="alert" hidden></p>
 </form>
 <div class="sortbar"><h2 style="margin:0">Alle platforms naast elkaar</h2>${sel('f-sort', 'Sorteer op', [['standaard', 'Partners eerst'], ['score', 'Meeste checklistpunten'], ['prijs', 'Laagste prijs'], ['naam', 'Naam']])}</div>
-${matrix(PRANG)}
+${matrix(PRANG, { na: AANTAL_PARTNERS, rij: tmRij() })}
 <p class="empty" id="f-empty" hidden>Geen platform voldoet aan alles. Zet een filter uit of <a href="/shop-match/">start de match</a>.</p>
 <p class="src bronregel">Verkopen vanaf = goedkoopste pakket waarmee je online kunt verkopen, per maand, zoals de aanbieder het toont. JouwWeb en Mijndomein noemen excl. btw, Hostinger exclusief btw (volgens de prijspagina van Hostinger), Wix exclusief toeslagen; Shopify, Lightspeed en WooCommerce vermelden het in de opgehaalde prijstekst niet. Bronnen staan op de pagina van elk platform.</p>
-${methodBox('h2', PER_ALLE)}
+${methodBox('h2', PER_ALLE, TM_METHODE)}
 <h2>Twee platforms naast elkaar</h2>${vsCards()}${matchCta()}`,
 };
 
@@ -323,7 +325,8 @@ export const beste = bijgewerkt({
 <h2>Beste alles-in-één bij een Nederlandse partij: Mijndomein</h2><p>Domein, e-mail, cookiebanner en webshop in één pakket. MijnWebshop Start kost € 15 per maand voor 25 producten; het pakket loopt 12 maanden.</p><div class="out">${knop('mijndomein', 'gids_beste')}</div>
 <h2>Beste voor ontwerpvrijheid: Wix</h2><p>Veel vrijheid in vormgeving. Online betalingen ontvangen kan vanaf Core (€ 25 per maand).</p><div class="out">${knop('wix', 'gids_beste', 'btn', { trafcat: 'ecom' })}</div>
 <h2>Beste voor volledige controle: WooCommerce</h2><p>Gratis plug-in voor WordPress, zonder platformkosten of omzetaandeel. Je regelt zelf hosting, updates en beveiliging.</p><div class="out">${knop('woocommerce', 'gids_beste')}</div>
-<h2>Alles op een rij</h2><div class="table-wrap"><table class="data"><thead><tr><th>Situatie</th><th>Platform</th><th>Vanaf per maand</th></tr></thead><tbody><tr><td>Paar producten</td><td><a href="/platformen/jouwweb/">JouwWeb</a></td><td>€ 10</td></tr><tr><td>Kleinste budget</td><td><a href="/platformen/hostinger/">Hostinger</a></td><td>Hostinger: bekijk de actuele instapprijs en looptijd bij de aanbieder.</td></tr><tr><td>Groei en buitenland</td><td><a href="/platformen/shopify/">Shopify</a></td><td>€ 28 (€ 21 bij jaarbetaling)</td></tr><tr><td>Winkel met webshop</td><td><a href="/platformen/lightspeed/">Lightspeed eCom</a></td><td>€ 78 (€ 68 bij jaarbetaling)</td></tr><tr><td>Alles bij één partij</td><td><a href="/platformen/mijndomein/">Mijndomein</a></td><td>€ 15</td></tr><tr><td>Ontwerpvrijheid</td><td><a href="/platformen/wix/">Wix</a></td><td>€ 25</td></tr><tr><td>Volledige controle</td><td><a href="/platformen/woocommerce/">WooCommerce</a></td><td>€ 0 + hosting</td></tr></tbody></table></div>
+${tmGids()}
+<h2>Alles op een rij</h2><div class="table-wrap"><table class="data"><thead><tr><th>Situatie</th><th>Platform</th><th>Vanaf per maand</th></tr></thead><tbody><tr><td>Paar producten</td><td><a href="/platformen/jouwweb/">JouwWeb</a></td><td>€ 10</td></tr><tr><td>Kleinste budget</td><td><a href="/platformen/hostinger/">Hostinger</a></td><td>Hostinger: bekijk de actuele instapprijs en looptijd bij de aanbieder.</td></tr><tr><td>Groei en buitenland</td><td><a href="/platformen/shopify/">Shopify</a></td><td>€ 28 (€ 21 bij jaarbetaling)</td></tr><tr><td>Winkel met webshop</td><td><a href="/platformen/lightspeed/">Lightspeed eCom</a></td><td>€ 78 (€ 68 bij jaarbetaling)</td></tr><tr><td>Alles bij één partij</td><td><a href="/platformen/mijndomein/">Mijndomein</a></td><td>€ 15</td></tr><tr><td>Ontwerpvrijheid</td><td><a href="/platformen/wix/">Wix</a></td><td>€ 25</td></tr><tr><td>Volledige controle</td><td><a href="/platformen/woocommerce/">WooCommerce</a></td><td>€ 0 + hosting</td></tr>${tmGidsRij}</tbody></table></div>
 ${faqHtml(besteFaq)}${matchCta('Welke past bij jouw situatie?')}${bron(...['jouwweb', 'hostinger', 'shopify', 'lightspeed', 'mijndomein', 'wix', 'woocommerce'].map((i) => P[i].bronnen))}</article>`,
 }, MD_VERVOLG);
 
