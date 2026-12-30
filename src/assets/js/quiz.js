@@ -34,7 +34,7 @@ function antwoorden() {
 // Betaalbasis bij de prijs als de aanbieder alleen prijzen bij jaarbetaling toont (prijsregel 30-10, MM 02-11 12:55).
 // jouwweb.nl/tarieven: "Prijzen zijn exclusief BTW en gelden bij jaarlijkse betaling". Alleen tekst; score, volgorde en bedragen ongewijzigd.
 const PRIJS_LABEL = { jouwweb: 'bij jaarbetaling, excl. btw' };
-const prijsTekst = (r, a) => (isTm(r.id) ? (r.prijs === null ? TM_PRIJS : `${fmt(r.prijs)} p/m excl. btw`) : r.id === 'woocommerce' ? '€ 0 + hosting' : r.id === 'hostinger' ? 'Hostinger: bekijk de actuele instapprijs en looptijd bij de aanbieder.' : `${fmt(r.prijs)} p/m`) + (PRIJS_LABEL[r.id] ? ` ${PRIJS_LABEL[r.id]}` : '') + (a.doel === 'site' ? '' : '');
+const prijsTekst = (r, a) => (isTm(r.id) ? (!r.vast ? TM_PRIJS : `${fmt(r.prijs)} p/m excl. btw`) : r.id === 'woocommerce' ? '€ 0 + hosting' : r.id === 'hostinger' ? 'Hostinger: bekijk de actuele instapprijs en looptijd bij de aanbieder.' : `${fmt(r.prijs)} p/m`) + (PRIJS_LABEL[r.id] ? ` ${PRIJS_LABEL[r.id]}` : '') + (a.doel === 'site' ? '' : '');
 
 const aanbieder = (id) => (isTm(id) ? TM : PLATFORMS[id]);
 const tag = (id) => (isTm(id) ? TM_TAG : '');

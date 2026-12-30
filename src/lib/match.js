@@ -68,11 +68,11 @@ export function score(a) {
     out.push({ id, score: s, prijs, waarom: waarom.slice(0, 3) });
   }
   out.push(toolmatch(a, n));
-  return out.sort((x, y) => y.score - x.score || (x.prijs ?? Infinity) - (y.prijs ?? Infinity));
+  return out.sort((x, y) => y.score - x.score || x.prijs - y.prijs);
 }
 
 /** ToolMatch: zelfde startscore en dezelfde soort punten als de platforms. Zonder vaste prijs telt het als duurder dan € 40, en zonder genoemd
- * productaantal of kassa telt dat tegen. prijs = null: "Prijs op maat" (bij gelijke stand komt het na aanbieders met een prijs). */
+ * productaantal of kassa telt dat tegen. prijs = de laagste prijs (de website); vast = false: er komt nog een eigen prijs voor de webshop bij. */
 function toolmatch(a, n) {
   let s = 50; const waarom = [];
   if (a.budget === 'laag') s -= 40;
@@ -84,7 +84,7 @@ function toolmatch(a, n) {
   if (a.techniek === 'veel') s -= 15;
   if (a.nl === 'ja') { s += 14; waarom.push('Nederlandse aanbieder'); }
   waarom.push('Eerst een gratis voorbeeld van je site');
-  return { id: 'toolmatch', score: s, prijs: a.doel === 'site' ? TM.sitePrijs : null, waarom: waarom.slice(0, 3) };
+  return { id: 'toolmatch', score: s, prijs: TM.sitePrijs, vast: a.doel === 'site', waarom: waarom.slice(0, 3) };
 }
 
 export const compleet = (a) => VRAGEN.every((v) => a[v.id]);
