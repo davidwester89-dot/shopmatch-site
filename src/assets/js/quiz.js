@@ -1,7 +1,7 @@
 // ShopMatch: leest de antwoorden, rekent met ./lib/match.js en toont de top 3. Niets verlaat de browser.
 import { score, compleet, VRAGEN } from './lib/match.js';
 import { PLATFORMS, BEST_FOR } from './lib/platforms.js';
-import { knop, metNoot, wixTrafcat } from './lib/partnerlinks.js';
+import { uitgaand, knop, metNoot, wixTrafcat } from './lib/partnerlinks.js';
 import { logoImg } from './lib/logos.js';
 import { TM, TM_TAG, TM_PRIJS, TM_NOOT, TM_MAKER, isTm, tmKnop } from './lib/toolmatch.js';
 import { track } from './consent.js';
@@ -37,7 +37,8 @@ const PRIJS_LABEL = { jouwweb: 'bij jaarbetaling, excl. btw' };
 const prijsTekst = (r, a) => (isTm(r.id) ? (!r.vast ? TM_PRIJS : `${fmt(r.prijs)} p/m excl. btw`) : r.id === 'woocommerce' ? '€ 0 + hosting' : r.id === 'hostinger' ? 'Hostinger: bekijk de actuele instapprijs en looptijd bij de aanbieder.' : `${fmt(r.prijs)} p/m`) + (PRIJS_LABEL[r.id] ? ` ${PRIJS_LABEL[r.id]}` : '') + (a.doel === 'site' ? '' : '');
 
 const aanbieder = (id) => (isTm(id) ? TM : PLATFORMS[id]);
-const tag = (id) => (isTm(id) ? TM_TAG : '');
+// Zelfde label bij alle partners in de uitslag (30-12). De volgorde komt uit match.js en kijkt niet naar partners.
+const tag = (id) => (isTm(id) || uitgaand(id).partner ? TM_TAG : '');
 function toon(a, scroll) {
   const top = score(a).slice(0, 3);
   const [b] = top; const pb = aanbieder(b.id); const site = a.doel === 'site';
