@@ -10,7 +10,7 @@ import { IDS } from '../src/lib/platforms.js';
 test('ToolMatch staat op vijf pagina\'s met utm_source=sm en zonder sponsored', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1' } });
   for (const p of ['/', '/vergelijken/', '/platformen/', '/beste-webshop-platform/', '/shop-match/']) {
-    const links = readFileSync(`dist${p}index.html`, 'utf8').match(/<a [^>]*toolmatch\.nl\/website-voorbeelden\/[^>]*>/g) || [];
+    const links = readFileSync(`dist${p}index.html`, 'utf8').match(/<a [^>]*toolmatch\.nl\/webshop-laten-maken\/[^>]*>/g) || [];
     assert.ok(links.length >= 1, p);
     assert.match(readFileSync(`dist${p}index.html`, 'utf8'), /van dezelfde maker/, p);
     for (const l of links) { assert.match(l, /utm_source=sm&amp;/); assert.match(l, /rel="noopener"/); /* gewone, volgbare link */ }

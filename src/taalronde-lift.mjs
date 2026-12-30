@@ -11,6 +11,7 @@ export const TAAL21_UPD = '2026-12-21';
 export const TAAL27_UPD = '2026-12-27';
 export const TAAL27_PADEN = new Set(['/', // homepage opnieuw opgezet (src/home.mjs); andere pagina's hielden dezelfde inhoud
   '/blog/shopify-wix-jouwweb-kleine-webshop/', '/blog/dropshipping-webshop-maken/']); // taalronde 27-12
+export const TAAL31_UPD = '2026-12-31'; // zelfde pagina's als 30-12: de ToolMatch-link gaat naar toolmatch.nl/webshop-laten-maken/
 export const TAAL30_UPD = '2026-12-30';
 export const TAAL30_PADEN = new Set(['/', '/vergelijken/', '/platformen/', '/beste-webshop-platform/', '/shop-match/']); // 30-12: ToolMatch doet volledig mee, ook in de match
 export const TAAL29_UPD = '2026-12-29';
@@ -32,7 +33,7 @@ export const TAAL21_PADEN = new Set(['/']); // 21-12: geen dubbele zin 'Hosting 
 const IN_BUILD = (d = TAAL_UPD) => (process.env.BUILD_DATE || process.env.PUSH_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' })) >= d;
 const NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const fmt = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${NL[m - 1]} ${y}`; };
-export const tilTaal = (pg) => { const d = TAAL30_PADEN.has(pg.path) && IN_BUILD(TAAL30_UPD) ? TAAL30_UPD : TAAL29_PADEN.has(pg.path) && IN_BUILD(TAAL29_UPD) ? TAAL29_UPD : TAAL27_PADEN.has(pg.path) && IN_BUILD(TAAL27_UPD) ? TAAL27_UPD : TAAL26_PADEN.has(pg.path) && IN_BUILD(TAAL26_UPD) ? TAAL26_UPD : TAAL25_PADEN.has(pg.path) && IN_BUILD(TAAL25_UPD) ? TAAL25_UPD : TAAL24_PADEN.has(pg.path) && IN_BUILD(TAAL24_UPD) ? TAAL24_UPD : TAAL23_PADEN.has(pg.path) && IN_BUILD(TAAL23_UPD) ? TAAL23_UPD : TAAL22_PADEN.has(pg.path) && IN_BUILD(TAAL22_UPD) ? TAAL22_UPD : TAAL21_PADEN.has(pg.path) && IN_BUILD(TAAL21_UPD) ? TAAL21_UPD : TAAL_UPD; return (!TAAL_PADEN.has(pg.path) && d !== TAAL21_UPD && d !== TAAL22_UPD && d !== TAAL23_UPD && d !== TAAL24_UPD && d !== TAAL25_UPD && d !== TAAL26_UPD && d !== TAAL27_UPD && d !== TAAL29_UPD && d !== TAAL30_UPD) || !IN_BUILD(d) ? pg : {
+export const tilTaal = (pg) => { const d = TAAL30_PADEN.has(pg.path) && IN_BUILD(TAAL31_UPD) ? TAAL31_UPD : TAAL30_PADEN.has(pg.path) && IN_BUILD(TAAL30_UPD) ? TAAL30_UPD : TAAL29_PADEN.has(pg.path) && IN_BUILD(TAAL29_UPD) ? TAAL29_UPD : TAAL27_PADEN.has(pg.path) && IN_BUILD(TAAL27_UPD) ? TAAL27_UPD : TAAL26_PADEN.has(pg.path) && IN_BUILD(TAAL26_UPD) ? TAAL26_UPD : TAAL25_PADEN.has(pg.path) && IN_BUILD(TAAL25_UPD) ? TAAL25_UPD : TAAL24_PADEN.has(pg.path) && IN_BUILD(TAAL24_UPD) ? TAAL24_UPD : TAAL23_PADEN.has(pg.path) && IN_BUILD(TAAL23_UPD) ? TAAL23_UPD : TAAL22_PADEN.has(pg.path) && IN_BUILD(TAAL22_UPD) ? TAAL22_UPD : TAAL21_PADEN.has(pg.path) && IN_BUILD(TAAL21_UPD) ? TAAL21_UPD : TAAL_UPD; return (d === TAAL_UPD && !TAAL_PADEN.has(pg.path)) || !IN_BUILD(d) ? pg : {
   ...pg, lastmod: d,
   ...(pg.path === '/' && typeof pg.body === 'string' ? { body: pg.body.replace(/bijgewerkt op <time datetime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>/, `bijgewerkt op <time datetime="${d}">${fmt(d)}</time>`) } : {}),
   ...(pg.stamp ? { stamp: { ...pg.stamp, updated: d } } : {}),
