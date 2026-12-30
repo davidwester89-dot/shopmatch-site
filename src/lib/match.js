@@ -67,19 +67,18 @@ export function score(a) {
     if (a.nl === 'ja' && NL.includes(id)) { s += 14; waarom.push(id === 'lightspeed' ? 'Vestiging in Amsterdam' : 'Nederlandse aanbieder'); }
     out.push({ id, score: s, prijs, waarom: waarom.slice(0, 3) });
   }
-  out.push(toolmatch(a, n));
+  out.push(toolmatch(a));
   return out.sort((x, y) => y.score - x.score || x.prijs - y.prijs);
 }
 
-/** ToolMatch: zelfde startscore en dezelfde soort punten als de platforms. Zonder vaste prijs telt het als duurder dan € 40, en zonder genoemd
- * productaantal of kassa telt dat tegen. prijs = de laagste prijs (de website); vast = false: er komt nog een eigen prijs voor de webshop bij. */
-function toolmatch(a, n) {
+/** ToolMatch: zelfde startscore en dezelfde soort punten als de platforms. Zonder vaste prijs telt het als duurder dan € 40, en zonder
+ * genoemde kassa telt dat tegen bij een winkel. Aantal producten is onbeperkt (30-12), dus geen aftrek. prijs = de laagste prijs (de website); vast = false: er komt nog een eigen prijs voor de webshop bij. */
+function toolmatch(a) {
   let s = 50; const waarom = [];
   if (a.budget === 'laag') s -= 40;
   if (a.budget === 'mid') s -= 25;
   if (a.budget === 'hoog') s += 8;
   if (a.doel === 'winkel') s -= 10;
-  if (a.doel !== 'site' && n >= 1000) s -= 14;
   if (a.techniek === 'geen') { s += 10; waarom.push('Je hoeft niets zelf te bouwen'); }
   if (a.techniek === 'veel') s -= 15;
   if (a.nl === 'ja') { s += 14; waarom.push('Nederlandse aanbieder'); }

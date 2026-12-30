@@ -7,6 +7,7 @@ import { IDS, BEST_FOR, FEATURES } from './lib/platforms.js';
 import { P, ptag, isPartner, logoImg, verkoopTekst, INSTAP_ZIE_HOSTINGER } from './parts.mjs';
 import { STAPPEN, START, aantal, groeiHtml, knopHtml, naamKort } from './lib/groei.js';
 import { tmHome, tmTegel, tmGroei } from './toolmatch.mjs';
+import { TM_MAKER } from './lib/toolmatch.js';
 import { doelIcoon } from './doel-iconen.mjs';
 
 const beeld = (n, [klein, groot], [w, h], extra) => `<img src="/img/home/${n}-${klein}.webp" srcset="/img/home/${n}-${klein}.webp ${klein}w, /img/home/${n}-${groot}.webp ${groot}w" width="${w}" height="${h}" decoding="async" ${extra}>`;
@@ -41,7 +42,7 @@ const opbouw = ({ tagline, situaties, prang, vs, faq, auteur, gecontroleerd, per
 <div class="schuif"><output class="hq-groot" id="g-aantal" for="g-schuif">${aantal(STAPPEN[START])}</output><p>producten</p>
 <input id="g-schuif" type="range" min="0" max="${STAPPEN.length - 1}" step="1" value="${START}" aria-label="Aantal producten" aria-valuetext="${aantal(STAPPEN[START])} producten"></div>
 <ul class="groei out" id="g-lijst">${naPartners(prang, (id) => groeiHtml([id], STAPPEN[START], { tag: ptag }), tmGroei())}</ul>
-<p class="hs-bron">Bedragen per maand, zoals de aanbieder ze toont. Niet elke aanbieder vermeldt of btw erbij zit. ${INSTAP_ZIE_HOSTINGER}</p>
+<p class="hs-bron">Bedragen per maand, zoals de aanbieder ze toont. Niet elke aanbieder vermeldt of btw erbij zit. ${INSTAP_ZIE_HOSTINGER} ${TM_MAKER}</p>
 </div></section>
 
 <section class="hs hs-mid" id="kunnen"><div class="wrap">
