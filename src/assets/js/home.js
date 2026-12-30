@@ -5,7 +5,7 @@ import { PLATFORMS } from './lib/platforms.js';
 import { metNoot, uitgaand } from './lib/partnerlinks.js';
 import { logoImg } from './lib/logos.js';
 import { STAPPEN, START, aantal, bedrag, knopHtml, naamKort, werkGroeiBij } from './lib/groei.js';
-import { TM, TM_TAG, isTm, tmKnop } from './lib/toolmatch.js';
+import { TM, TM_TAG, TM_MAKER, isTm, tmKnop } from './lib/toolmatch.js';
 import { track } from './consent.js';
 
 const $ = (id) => document.getElementById(id);
@@ -44,6 +44,7 @@ function uitslag() {
     + (r.waarom.length ? `<ul class="hq-waarom">${r.waarom.map((w) => `<li>${w}</li>`).join('')}</ul>` : '')
     + '<p class="hq-kop">Ook goed voor jou</p>'
     + metNoot(`<ul class="hq-daarna out">${rest.map((x, i) => `<li>${logoImg(x.id, { maat: 'lg', base: BASE })}${isTm(x.id) ? TM_TAG : ''}<b>${klein(x)}</b><span>${x.waarom[0] || PLATFORMS[x.id].kort}</span>${isTm(x.id) ? tmKnop('home_match', 'btn ghost', { site, logo: tmLogo }) : knopHtml(x.id, `home_match_${i + 2}`, { cls: 'btn ghost', base: BASE, wix, logo: true })}</li>`).join('')}</ul>`)
+    + ([r, ...rest].some((x) => isTm(x.id)) ? `<p class="hs-bron">${TM_MAKER}</p>` : '')
     + `<p><a class="meer" href="${BASE}/shop-match/?${new URLSearchParams(a).toString().replace(/&/g, '&amp;')}" rel="nofollow">Bekijk of bewaar je hele uitslag</a></p>`
     + '<div class="hq-onder"><button type="button" class="linkbtn" data-terug>Vorige vraag</button><button type="button" class="linkbtn" data-opnieuw>Opnieuw beginnen</button></div></div>';
   if (gestart && !geteld) { geteld = true; track('quiz_complete', { vendor: aanbieder(r.id).naam }); }

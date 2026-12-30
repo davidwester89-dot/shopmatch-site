@@ -3,7 +3,7 @@ import { score, compleet, VRAGEN } from './lib/match.js';
 import { PLATFORMS, BEST_FOR } from './lib/platforms.js';
 import { knop, metNoot, wixTrafcat } from './lib/partnerlinks.js';
 import { logoImg } from './lib/logos.js';
-import { TM, TM_TAG, TM_PRIJS, TM_NOOT, isTm, tmKnop } from './lib/toolmatch.js';
+import { TM, TM_TAG, TM_PRIJS, TM_NOOT, TM_MAKER, isTm, tmKnop } from './lib/toolmatch.js';
 import { track } from './consent.js';
 
 const BASE = document.body.dataset.base || '';
@@ -53,7 +53,7 @@ function toon(a, scroll) {
     }).join('')}</ol>`
     + `<div class="match-next"><a class="btn ghost" href="${BASE}/vergelijken/?ids=${top.map((r) => r.id).join(',')}">Vergelijk deze 3 naast elkaar</a></div>`
     + `<p class="mlinks"><button type="button" class="linkbtn" id="m-reset">Opnieuw beginnen</button><button type="button" class="linkbtn" id="m-share">Deel of bewaar: kopieer de link</button></p>`
-    + `<p class="sub">Volgorde: wat past, dan je budget, dan de prijs. Partnerlinks tellen niet mee.</p>`);
+    + `<p class="sub">Volgorde: wat past, dan je budget, dan de prijs. Partnerlinks tellen niet mee.${top.some((r) => isTm(r.id)) ? ` ${TM_MAKER}` : ''}</p>`);
   const q = new URLSearchParams(a).toString();
   history.replaceState(null, '', `${location.pathname}?${q}`);
   document.getElementById('m-reset').addEventListener('click', () => { form.reset(); history.replaceState(null, '', location.pathname); update(); out.innerHTML = WACHT; form.querySelector('input').focus(); });

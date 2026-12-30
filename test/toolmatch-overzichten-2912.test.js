@@ -1,4 +1,4 @@
-// ToolMatch in de overzichten (29-12-2026): eerlijk label, geen partnertag, en bij € 49 altijd dat de webshop een eigen prijs krijgt.
+// ToolMatch in de overzichten (29-12-2026): label Official Partner, op elke pagina dat de maker dezelfde is, en bij € 49 altijd dat de webshop een eigen prijs krijgt.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,11 +12,13 @@ test('ToolMatch staat op vijf pagina\'s met utm_source=sm en zonder sponsored', 
   for (const p of ['/', '/vergelijken/', '/platformen/', '/beste-webshop-platform/', '/shop-match/']) {
     const links = readFileSync(`dist${p}index.html`, 'utf8').match(/<a [^>]*toolmatch\.nl\/website-voorbeelden\/[^>]*>/g) || [];
     assert.ok(links.length >= 1, p);
+    assert.match(readFileSync(`dist${p}index.html`, 'utf8'), /van dezelfde maker/, p);
     for (const l of links) { assert.match(l, /utm_source=sm&amp;/); assert.match(l, /rel="noopener"/); /* gewone, volgbare link */ }
   }
 });
 test('label is eerlijk en bij de prijs staat dat de webshop apart is', () => {
-  for (const h of [tmRij(), tmKaart(), tmHome()]) { assert.match(h, /ptag eigen">Van dezelfde maker/); assert.doesNotMatch(h, /Partner/); assert.match(h, /€ 49/); assert.match(h, /webshop krijg je vooraf een eigen prijs/); }
+  for (const h of [tmRij(), tmKaart(), tmHome()]) { assert.match(h, /class="ptag">Partner</); assert.match(h, /€ 49/); assert.match(h, /webshop krijg je vooraf een eigen prijs/); }
+  assert.match(tmRij(), /data-max="inf"[^>]*data-onbeperkt="ja" data-b2b="ja"/); assert.match(tmRij(), /Onbeperkt<\/td>/); assert.match(tmKaart(), /Producten<\/span><span>Onbeperkt/);
   assert.match(tmGids(), /van dezelfde maker/); assert.match(tmGids(), /€ 49[\s\S]*webshop krijg je vooraf een eigen prijs/);
 });
 test('de match: ToolMatch volgt de regels en staat niet vanzelf vooraan', () => {

@@ -1,5 +1,5 @@
 // ToolMatch als aanbieder in de vergelijker en de match (besluit 29-12 en 30-12-2026).
-// Geen platform waarmee je zelf bouwt, dus geen eigen pagina onder /platformen/. Zelfde maker als ShopMatch: altijd het label erbij.
+// Geen platform waarmee je zelf bouwt, dus geen eigen pagina onder /platformen/. Label Official Partner; op elke pagina en bij de uitslag staat één keer TM_MAKER.
 // Feiten: toolmatch.nl/website-voorbeelden/, /website-laten-maken/ en de voorwaarden (29-12-2026).
 // Prijs: een gewone website kost € 49 per maand (excl. btw). Een webshop krijgt vooraf een eigen prijs (besluit 29-12): het bedrag van € 49 staat er daarom altijd bij als 'vanaf', met TM_NOOT ernaast (besluit 30-12).
 export const TM = {
@@ -8,7 +8,9 @@ export const TM = {
   min: ['De € 49 geldt voor de website. Voor de webshop krijg je vooraf een eigen prijs'], minSite: 'Voor boeken, reserveren of bestellen krijg je vooraf een aparte prijs',
   sitePrijs: 49,
 };
-export const TM_TAG = '<span class="ptag eigen">Van dezelfde maker</span>';
+// Zelfde label als de andere partners (besluit 30-12).
+export const TM_TAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+export const TM_MAKER = 'ToolMatch en ShopMatch zijn van dezelfde maker.';
 export const TM_PRIJS = 'Vanaf € 49 p/m';
 export const TM_NOOT = 'Website, excl. btw. Voor de webshop krijg je vooraf een eigen prijs';
 export const isTm = (id) => id === 'toolmatch';
