@@ -142,12 +142,17 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
     // L4 1-12: JouwWeb-actie t/m 31 dec 2026 (plain tekst, geen <time>); rest van de body blijft gelijk aan PRE_B.
     const oudN = oud.replaceAll('30 november 2026', '31 december 2026').replaceAll('Sommige links zijn partnerlinks; dat verandert de volgorde nooit.', 'Sommige links zijn partnerlinks.') // 3-12: partnerzin kort
       .replaceAll('op ShopMatch vergelijken kan dat.', 'op ShopMatch vergelijken, kan dat.').replaceAll('Lees daarover ook <a href="/blog/herroepingsknop-webshop/"', 'Lees daarover meer in <a href="/blog/herroepingsknop-webshop/"')
-      .replaceAll('het ontwerp van je site voorop staat', 'het ontwerp van je site vooropstaat').replaceAll('dan verlengt je abonnement automatisch met een jaar, tenzij', 'dan wordt je abonnement automatisch met een jaar verlengd, tenzij'); // taalronde 23-12 en 27-12
+      .replaceAll('het ontwerp van je site voorop staat', 'het ontwerp van je site vooropstaat').replaceAll('dan verlengt je abonnement automatisch met een jaar, tenzij', 'dan wordt je abonnement automatisch met een jaar verlengd, tenzij') // taalronde 23-12 en 27-12
+      // 31-12: JouwWeb-actie (t/m 31-12-2026) weggehaald; het blog is daardoor een minuut korter
+      .replace('8 min lezen', p === '/blog/shopify-wix-jouwweb-kleine-webshop/' ? '7 min lezen' : '8 min lezen')
+      .replace(/ Tijdelijke acties zijn niet meegerekend, zoals de JouwWeb-actie tot en met [^<]*?standaardtarief\.[^<)]*\)\./, '').replace(/ Tot en met 31 december 2026 heeft JouwWeb een actie:[^<]*?niet meegerekend\./, '')
+      .replace(/<p class="alert">Actie tot en met 31 december 2026, volgens JouwWeb[^<]*<\/p>/, '')
+      .replace(/<th[^>]*>Actie tot en met 31 december 2026 \(eerste[^<]*<\/th>/, '').replace(/(<tr><td[^>]*>Pro<\/td><td[^>]*>€ 10<\/td><td[^>]*>10<\/td>)<td[^>]*>€ 5<\/td>/, '$1').replace(/(<tr><td[^>]*>Business<\/td><td[^>]*>€ 20<\/td><td[^>]*>Onbeperkt<\/td>)<td[^>]*>€ 10<\/td>/, '$1');
     // linktekst zonder label = het woord dat er al stond: na de unwrap is de body gelijk aan de stand vóór B
     assert.equal(bodyFingerprint(h, CFG), bodyFingerprint(oudN, CFG), `${p}: tekst gewijzigd t.o.v. ${PRE_B} (niet alleen een bestaand woord gelinkt)`);
     assert.equal(bodyFingerprint(zonderB(h), CFG), bodyFingerprint(oudN, CFG), `${p}: zonderB ≠ stand vóór B`);
     assert.deepEqual(koppen(h), koppen(oud), `${p}: koppen niet byte-gelijk aan ${PRE_B}`);
-    assert.deepEqual(bron(h), bron(oud), `${p}: bronregels niet byte-gelijk aan ${PRE_B}`);
+    assert.deepEqual(bron(h), bron(p === '/blog/shopify-wix-jouwweb-kleine-webshop/' ? oud.replace('8 min lezen', '7 min lezen') : oud), `${p}: bronregels niet byte-gelijk aan ${PRE_B}`);
   }
   assert.ok(n > 0);
 });

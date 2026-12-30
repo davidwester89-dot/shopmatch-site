@@ -25,20 +25,11 @@ const tekst = (p) => read(`dist${p}index.html`).replace(/<script[\s\S]*?<\/scrip
 const DATUM = '2026-11-02';
 // Pagina's die op 4-11 opnieuw wijzigen (SC-punten 01-11) dragen de latere datum; zie test/sc-punten-0411.test.js.
 const LATER_0411 = new Set([...SP_PADEN, '/blog/', '/blog/shopify-wix-jouwweb-kleine-webshop/']);
-const JW = /Eerste 12 maanden 50%, daarna het standaardtarief\./;
 
-test('JouwWeb-actie t/m 31-12-2026 op de drie pagina\'s, met einddatum en ná de standaardprijs', () => {
+test('JouwWeb-actie t/m 31-12-2026 is afgelopen en staat nergens meer', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
-  const jw = tekst('/platformen/jouwweb/');
-  assert.match(jw, /Actie tot en met 31 december 2026, volgens JouwWeb: "Eerste 12 maanden 50%, daarna het standaardtarief\."/);
-  assert.ok(jw.indexOf('€ 10') < jw.indexOf('Actie tot en met 31 december 2026'));
-  const k = tekst('/webshop-beginnen-kosten/');
-  assert.match(k, /JouwWeb-actie tot en met 31 december 2026/); assert.match(k, JW);
-  const b = tekst('/blog/shopify-wix-jouwweb-kleine-webshop/');
-  assert.match(b, /Tot en met 31 december 2026 heeft JouwWeb een actie/); assert.match(b, JW);
-  assert.match(b, /Prijs per maand Producten Actie tot en met 31 december 2026 \(eerste 12 maanden 50%, onze rekensom\)/);
-  // Nergens een actie zonder einddatum: elke vermelding van de JouwWeb-actie staat naast '31 december 2026'.
-  for (const f of files('dist')) { const t = read(f); if (/12 maanden 50%/.test(t)) assert.match(t, /31 december 2026/, f); }
+  assert.match(tekst('/platformen/jouwweb/'), /Pro € 12 € 10/);
+  for (const f of files('dist')) assert.doesNotMatch(read(f), /12 maanden 50%|JouwWeb-actie|Actie tot en met 31 december 2026/, f);
 });
 
 // Alle zichtbare tekst + title/meta/og/alt + JSON-LD, per pagina, als één string (SC 01-11: ook title, meta, JSON-LD, tabellen en teasers).

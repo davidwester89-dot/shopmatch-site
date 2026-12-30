@@ -106,7 +106,7 @@ test('gebouwde site: F1-merken nergens CTA of sponsored; 25 exacte bronlinks; be
   assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /"datePublished": ?"2026-10-17"/);
   assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /"dateModified": ?"2026-12-26"/); // zoekwoordronde 26-12; eerder AEO 22-12; eerder Golf 2 (2-12) // auteursnamen 6-12
   assert.match(read('dist/blog/shopify-wix-jouwweb-kleine-webshop/index.html'), /"datePublished": ?"2026-10-17"/);
-  assert.match(read('dist/blog/shopify-wix-jouwweb-kleine-webshop/index.html'), /"dateModified": ?"2026-12-27"/); // taalronde 27-12; eerder partnerzin kort (sitecheck 2-12, live 3-12) // auteursnamen 6-12
+  assert.match(read('dist/blog/shopify-wix-jouwweb-kleine-webshop/index.html'), /"dateModified": ?"2026-12-31"/); // taalronde 27-12; eerder partnerzin kort (sitecheck 2-12, live 3-12) // auteursnamen 6-12
 
   // /gidsen/ blijft 5-11 (geen F1-wijziging). /platformen/shopify/ blijft 18-11 (ALT_ZIN in Hostinger-v3; deze hash tilt hem niet).
   assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/gidsen\/<\/loc><lastmod>2026-11-05<\/lastmod>/);
