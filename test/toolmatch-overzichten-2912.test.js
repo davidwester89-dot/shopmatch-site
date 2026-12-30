@@ -1,4 +1,4 @@
-// ToolMatch in de overzichten (29-12-2026): eerlijk label, geen partnertag, geen bedrag bij een webshop.
+// ToolMatch in de overzichten (29-12-2026): eerlijk label, geen partnertag, en bij € 49 altijd dat de webshop een eigen prijs krijgt.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -15,9 +15,9 @@ test('ToolMatch staat op vijf pagina\'s met utm_source=sm en zonder sponsored', 
     for (const l of links) { assert.match(l, /utm_source=sm&amp;/); assert.match(l, /rel="noopener"/); /* gewone, volgbare link */ }
   }
 });
-test('label is eerlijk en er staat geen bedrag', () => {
-  for (const h of [tmRij(), tmKaart(), tmHome()]) { assert.match(h, /ptag eigen">Van dezelfde maker/); assert.doesNotMatch(h, /Partner|€/); }
-  assert.match(tmGids(), /van dezelfde maker/); assert.doesNotMatch(tmGids(), /€/);
+test('label is eerlijk en bij de prijs staat dat de webshop apart is', () => {
+  for (const h of [tmRij(), tmKaart(), tmHome()]) { assert.match(h, /ptag eigen">Van dezelfde maker/); assert.doesNotMatch(h, /Partner/); assert.match(h, /€ 49/); assert.match(h, /webshop krijg je vooraf een eigen prijs/); }
+  assert.match(tmGids(), /van dezelfde maker/); assert.match(tmGids(), /€ 49[\s\S]*webshop krijg je vooraf een eigen prijs/);
 });
 test('de match: ToolMatch volgt de regels en staat niet vanzelf vooraan', () => {
   assert.ok(!IDS.includes('toolmatch')); // geen eigen platformpagina
@@ -27,5 +27,5 @@ test('de match: ToolMatch volgt de regels en staat niet vanzelf vooraan', () => 
   assert.ok(top.filter(([, t]) => t[0].id === 'toolmatch').length <= combis.length / 20, 'zelden nummer 1');
   for (const [a, t] of top) if (t.some((r) => r.id === 'toolmatch')) { assert.equal(a.budget, 'hoog'); assert.notEqual(a.techniek, 'veel'); }
   const r = (doel) => score({ doel, producten: '10', budget: 'hoog', techniek: 'geen', nl: 'ja' }).find((x) => x.id === 'toolmatch');
-  assert.equal(r('shop').prijs, null); assert.equal(r('site').prijs, 49);
+  assert.equal(r('shop').vast, false); assert.equal(r('site').vast, true); assert.equal(r('shop').prijs, 49);
 });

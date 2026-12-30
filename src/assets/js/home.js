@@ -5,7 +5,7 @@ import { PLATFORMS } from './lib/platforms.js';
 import { metNoot, uitgaand } from './lib/partnerlinks.js';
 import { logoImg } from './lib/logos.js';
 import { STAPPEN, START, aantal, bedrag, knopHtml, naamKort, werkGroeiBij } from './lib/groei.js';
-import { TM, TM_TAG, TM_PRIJS, TM_NOOT, isTm, tmKnop } from './lib/toolmatch.js';
+import { TM, TM_TAG, isTm, tmKnop } from './lib/toolmatch.js';
 import { track } from './consent.js';
 
 const $ = (id) => document.getElementById(id);
@@ -30,9 +30,9 @@ function vraag() {
 const BASIS = { shopify: 'bij maandbetaling', wix: 'bij jaarbetaling', jouwweb: 'bij jaarbetaling, excl. btw', lightspeed: 'bij maandbetaling', mijndomein: 'bij maandbetaling, excl. btw' };
 const aanbieder = (id) => (isTm(id) ? TM : PLATFORMS[id]);
 const tmLogo = `<span class="mlogo mlogo-mono" style="--logo:url(${BASE}/img/merken/toolmatch.png)" aria-hidden="true"></span>`;
-const groot = (r) => (isTm(r.id) ? `<p class="hq-groot">${r.prijs === null ? 'Op maat' : bedrag(r.prijs)}</p><p class="intro">${r.prijs === null ? TM_NOOT : 'per maand excl. btw, met hosting en onderhoud'}</p>` : r.id === 'hostinger' ? '<p class="intro">Bekijk de actuele instapprijs en looptijd bij de aanbieder.</p>'
+const groot = (r) => (isTm(r.id) ? `<p class="hq-groot">${bedrag(r.prijs)}</p><p class="intro">${r.vast ? 'per maand excl. btw, met hosting en onderhoud' : 'per maand voor de website, excl. btw. Voor de webshop krijg je vooraf een eigen prijs'}</p>` : r.id === 'hostinger' ? '<p class="intro">Bekijk de actuele instapprijs en looptijd bij de aanbieder.</p>'
   : `<p class="hq-groot">${bedrag(r.prijs)}</p><p class="intro">${r.id === 'woocommerce' ? 'voor de plug-in, hosting betaal je apart' : `per maand, ${BASIS[r.id]}`}</p>`);
-const klein = (r) => (isTm(r.id) ? (r.prijs === null ? TM_PRIJS : `${bedrag(r.prijs)} per maand`) : r.id === 'hostinger' ? 'Actuele prijs bij de aanbieder' : r.id === 'woocommerce' ? `${bedrag(0)} plus hosting` : `${bedrag(r.prijs)} per maand`);
+const klein = (r) => (isTm(r.id) ? (r.vast ? `${bedrag(r.prijs)} per maand` : `Vanaf ${bedrag(r.prijs)} per maand`) : r.id === 'hostinger' ? 'Actuele prijs bij de aanbieder' : r.id === 'woocommerce' ? `${bedrag(0)} plus hosting` : `${bedrag(r.prijs)} per maand`);
 
 function uitslag() {
   const wix = a.doel === 'shop' || a.doel === 'winkel' ? 'ecom' : 'wsb';

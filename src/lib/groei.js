@@ -49,7 +49,7 @@ export function groeiHtml(ids, n, { tag = () => '', base = '' } = {}) {
 /** Zelfde lijst bijwerken zonder de rijen opnieuw te maken, zodat de balken doorlopen. */
 export function werkGroeiBij(lijst, n) {
   for (const li of lijst.children) {
-    const { id } = li.dataset; if (!PLATFORMS[id]) continue; // ToolMatch: prijs op maat
+    const { id } = li.dataset; if (!PLATFORMS[id]) continue; // ToolMatch: vast bedrag, zie src/toolmatch.mjs
     const p = verkoopPrijs(id, n); const [pak, wijze] = pakketVoor(id, n);
     li.querySelector('i').style.width = `${breed(p)}%`;
     li.querySelector('[data-prijs]').textContent = bedrag(p);
