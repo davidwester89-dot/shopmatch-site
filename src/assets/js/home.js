@@ -5,6 +5,7 @@ import { PLATFORMS } from './lib/platforms.js';
 import { metNoot, uitgaand } from './lib/partnerlinks.js';
 import { logoImg } from './lib/logos.js';
 import { STAPPEN, START, aantal, bedrag, knopHtml, naamKort, werkGroeiBij } from './lib/groei.js';
+import { TM, TM_TAG, TM_PRIJS, TM_NOOT, isTm, tmKnop } from './lib/toolmatch.js';
 import { track } from './consent.js';
 
 const $ = (id) => document.getElementById(id);
@@ -27,22 +28,25 @@ function vraag() {
 
 // Bij welke betaalwijze het bedrag hoort (zie src/lib/match.js); Hostinger zonder bedrag, zoals op /shop-match/.
 const BASIS = { shopify: 'bij maandbetaling', wix: 'bij jaarbetaling', jouwweb: 'bij jaarbetaling, excl. btw', lightspeed: 'bij maandbetaling', mijndomein: 'bij maandbetaling, excl. btw' };
-const groot = (r) => (r.id === 'hostinger' ? '<p class="intro">Bekijk de actuele instapprijs en looptijd bij de aanbieder.</p>'
+const aanbieder = (id) => (isTm(id) ? TM : PLATFORMS[id]);
+const tmLogo = `<span class="mlogo mlogo-mono" style="--logo:url(${BASE}/img/merken/toolmatch.png)" aria-hidden="true"></span>`;
+const groot = (r) => (isTm(r.id) ? `<p class="hq-groot">${r.prijs === null ? 'Op maat' : bedrag(r.prijs)}</p><p class="intro">${r.prijs === null ? TM_NOOT : 'per maand excl. btw, met hosting en onderhoud'}</p>` : r.id === 'hostinger' ? '<p class="intro">Bekijk de actuele instapprijs en looptijd bij de aanbieder.</p>'
   : `<p class="hq-groot">${bedrag(r.prijs)}</p><p class="intro">${r.id === 'woocommerce' ? 'voor de plug-in, hosting betaal je apart' : `per maand, ${BASIS[r.id]}`}</p>`);
-const klein = (r) => (r.id === 'hostinger' ? 'Actuele prijs bij de aanbieder' : r.id === 'woocommerce' ? `${bedrag(0)} plus hosting` : `${bedrag(r.prijs)} per maand`);
+const klein = (r) => (isTm(r.id) ? (r.prijs === null ? TM_PRIJS : `${bedrag(r.prijs)} per maand`) : r.id === 'hostinger' ? 'Actuele prijs bij de aanbieder' : r.id === 'woocommerce' ? `${bedrag(0)} plus hosting` : `${bedrag(r.prijs)} per maand`);
 
 function uitslag() {
   const wix = a.doel === 'shop' || a.doel === 'winkel' ? 'ecom' : 'wsb';
   const [r, ...rest] = score(a).slice(0, 3);
+  const site = a.doel === 'site';
   const slug = (id) => `${BASE}/platformen/${PLATFORMS[id].slug}/`;
-  vak.innerHTML = `<div class="hq-in"><p class="hq-stap">Jouw beste match</p><h2 tabindex="-1">${PLATFORMS[r.id].naam}</h2>${groot(r)}`
-    + metNoot(`<p class="actions">${knopHtml(r.id, 'home_match_1', { base: BASE, wix, logo: true })}${uitgaand(r.id).partner ? `<a class="meer" href="${slug(r.id)}">Lees alles over ${naamKort(r.id)}</a>` : ''}</p>`)
+  vak.innerHTML = `<div class="hq-in"><p class="hq-stap">Jouw beste match</p><h2 tabindex="-1">${aanbieder(r.id).naam}</h2>${isTm(r.id) ? TM_TAG : ''}${groot(r)}`
+    + metNoot(`<p class="actions">${isTm(r.id) ? tmKnop('home_match', 'btn', { site, logo: tmLogo }) : knopHtml(r.id, 'home_match_1', { base: BASE, wix, logo: true })}${!isTm(r.id) && uitgaand(r.id).partner ? `<a class="meer" href="${slug(r.id)}">Lees alles over ${naamKort(r.id)}</a>` : ''}</p>`)
     + (r.waarom.length ? `<ul class="hq-waarom">${r.waarom.map((w) => `<li>${w}</li>`).join('')}</ul>` : '')
     + '<p class="hq-kop">Ook goed voor jou</p>'
-    + metNoot(`<ul class="hq-daarna out">${rest.map((x, i) => `<li>${logoImg(x.id, { maat: 'lg', base: BASE })}<b>${klein(x)}</b><span>${x.waarom[0] || PLATFORMS[x.id].kort}</span>${knopHtml(x.id, `home_match_${i + 2}`, { cls: 'btn ghost', base: BASE, wix, logo: true })}</li>`).join('')}</ul>`)
+    + metNoot(`<ul class="hq-daarna out">${rest.map((x, i) => `<li>${logoImg(x.id, { maat: 'lg', base: BASE })}${isTm(x.id) ? TM_TAG : ''}<b>${klein(x)}</b><span>${x.waarom[0] || PLATFORMS[x.id].kort}</span>${isTm(x.id) ? tmKnop('home_match', 'btn ghost', { site, logo: tmLogo }) : knopHtml(x.id, `home_match_${i + 2}`, { cls: 'btn ghost', base: BASE, wix, logo: true })}</li>`).join('')}</ul>`)
     + `<p><a class="meer" href="${BASE}/shop-match/?${new URLSearchParams(a).toString().replace(/&/g, '&amp;')}" rel="nofollow">Bekijk of bewaar je hele uitslag</a></p>`
     + '<div class="hq-onder"><button type="button" class="linkbtn" data-terug>Vorige vraag</button><button type="button" class="linkbtn" data-opnieuw>Opnieuw beginnen</button></div></div>';
-  if (gestart && !geteld) { geteld = true; track('quiz_complete', { vendor: PLATFORMS[r.id].naam }); }
+  if (gestart && !geteld) { geteld = true; track('quiz_complete', { vendor: aanbieder(r.id).naam }); }
 }
 
 vak.addEventListener('click', (e) => {
@@ -104,5 +108,5 @@ $('k-punten').addEventListener('click', (e) => {
     if (!ontbreekt.length) n += 1;
   }
   $('k-aantal').textContent = n;
-  $('k-tekst').textContent = n === 1 ? 'platform past' : 'platforms passen';
+  $('k-tekst').textContent = n === 1 ? 'aanbieder past' : 'aanbieders passen';
 });

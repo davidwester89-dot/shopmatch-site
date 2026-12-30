@@ -21,7 +21,7 @@ test('Squarespace: losse pagina, niet in de vergelijking, 7 platforms', () => {
   assert.match(r, /<h1>Squarespace: prijzen, kosten en voor wie het past<\/h1>/);
   assert.ok(readFileSync('dist/sitemap.xml', 'utf8').includes('<loc>https://shopmatch.nl/platformen/squarespace/</loc>'));
   const home = readFileSync('dist/index.html', 'utf8');
-  assert.match(home, /Zeven platforms naast elkaar/); assert.match(home, /Vergelijk alle 7 platforms/); assert.equal([...home.matchAll(/<li data-id="\w+" data-pos=/g)].length, 7); // logowand: alle 7 platforms
+  assert.match(home, /Acht aanbieders naast elkaar/); assert.match(home, /Vergelijk alle 8 aanbieders/); assert.equal([...home.matchAll(/<li data-id="\w+" data-pos=/g)].length, 8); // logowand: 7 platforms en ToolMatch
   assert.doesNotMatch(readFileSync('dist/vergelijken/index.html', 'utf8'), /squarespace/i);
   for (const f of walk('dist').filter((x) => x.endsWith('.html'))) assert.ok(!/\b(8|acht) (webshop)?platforms\b|Acht (platforms|manieren)/i.test(readFileSync(f, 'utf8')), `${f}: oude telling`);
   assert.match(readFileSync('dist/over/index.html', 'utf8'), /We vergelijken ook aanbieders waar we niet aan verdienen\./);
@@ -34,7 +34,7 @@ test('match: elk antwoordprofiel geeft een volledige top 3', () => {
   for (const a of combis) {
     const top = score(a).slice(0, 3);
     assert.equal(top.length, 3, JSON.stringify(a));
-    for (const t of top) { assert.ok(IDS.includes(t.id)); assert.ok(Number.isFinite(t.score) && Number.isFinite(t.prijs), JSON.stringify(a)); }
+    for (const t of top) { assert.ok(IDS.includes(t.id) || t.id === 'toolmatch'); assert.ok(Number.isFinite(t.score) && (Number.isFinite(t.prijs) || t.id === 'toolmatch'), JSON.stringify(a)); }
     assert.equal(new Set(top.map((t) => t.id)).size, 3);
   }
 });
