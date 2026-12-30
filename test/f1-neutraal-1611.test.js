@@ -112,5 +112,5 @@ test('gebouwde site: F1-merken nergens CTA of sponsored; 25 exacte bronlinks; be
   assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/gidsen\/<\/loc><lastmod>2026-11-05<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/platformen\/shopify\/<\/loc><lastmod>2026-12-23<\/lastmod>/); // Golf 2 (2-12) // auteursnamen 6-12 // zoekvolume 21-12
   // /shop-match/ lastmod 1-12 (js/lib/platforms.js: JouwWeb-actie t/m 31-12). 2-12: partnerzin kort (client-side partnerlinks.js).
-  assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/shop-match\/<\/loc><lastmod>2026-12-22<\/lastmod>/); // bronlinks 22-12
+  assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/shop-match\/<\/loc><lastmod>2026-12-30<\/lastmod>/); // ToolMatch in de match; eerder bronlinks 22-12
 });

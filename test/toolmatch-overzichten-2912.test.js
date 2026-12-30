@@ -1,25 +1,31 @@
-// ToolMatch in de overzichten (29-12-2026): eerlijk label, geen partnertag, geen bedrag en niet in de match.
+// ToolMatch in de overzichten (29-12-2026): eerlijk label, geen partnertag, geen bedrag bij een webshop.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { score } from '../src/lib/match.js';
+import { score, VRAGEN } from '../src/lib/match.js';
 import { tmRij, tmKaart, tmHome, tmGids } from '../src/toolmatch.mjs';
 import { IDS } from '../src/lib/platforms.js';
 
-test('ToolMatch staat op vier pagina\'s met utm_source=sm en zonder sponsored', () => {
+test('ToolMatch staat op vijf pagina\'s met utm_source=sm en zonder sponsored', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1' } });
-  for (const p of ['/', '/vergelijken/', '/platformen/', '/beste-webshop-platform/']) {
+  for (const p of ['/', '/vergelijken/', '/platformen/', '/beste-webshop-platform/', '/shop-match/']) {
     const links = readFileSync(`dist${p}index.html`, 'utf8').match(/<a [^>]*toolmatch\.nl\/website-voorbeelden\/[^>]*>/g) || [];
     assert.ok(links.length >= 1, p);
-    for (const l of links) { assert.match(l, /utm_source=sm&amp;/); assert.doesNotMatch(l, /sponsored/); }
+    for (const l of links) { assert.match(l, /utm_source=sm&amp;/); assert.match(l, /rel="noopener"/); /* gewone, volgbare link */ }
   }
 });
 test('label is eerlijk en er staat geen bedrag', () => {
   for (const h of [tmRij(), tmKaart(), tmHome()]) { assert.match(h, /ptag eigen">Van dezelfde maker/); assert.doesNotMatch(h, /Partner|€/); }
   assert.match(tmGids(), /van dezelfde maker/); assert.doesNotMatch(tmGids(), /€/);
 });
-test('de match kent ToolMatch niet', () => {
-  assert.ok(!IDS.includes('toolmatch'));
-  assert.ok(!score({ doel: 'shop', producten: '10', budget: 'hoog', techniek: 'geen', nl: 'ja' }).some((r) => r.id === 'toolmatch'));
+test('de match: ToolMatch volgt de regels en staat niet vanzelf vooraan', () => {
+  assert.ok(!IDS.includes('toolmatch')); // geen eigen platformpagina
+  const combis = VRAGEN.reduce((acc, v) => acc.flatMap((a) => v.opties.map(([x]) => ({ ...a, [v.id]: x }))), [{}]);
+  const top = combis.map((a) => [a, score(a).slice(0, 3)]);
+  assert.ok(top.some(([, t]) => t.some((r) => r.id === 'toolmatch')), 'komt voor');
+  assert.ok(top.filter(([, t]) => t[0].id === 'toolmatch').length <= combis.length / 20, 'zelden nummer 1');
+  for (const [a, t] of top) if (t.some((r) => r.id === 'toolmatch')) { assert.equal(a.budget, 'hoog'); assert.notEqual(a.techniek, 'veel'); }
+  const r = (doel) => score({ doel, producten: '10', budget: 'hoog', techniek: 'geen', nl: 'ja' }).find((x) => x.id === 'toolmatch');
+  assert.equal(r('shop').prijs, null); assert.equal(r('site').prijs, 49);
 });

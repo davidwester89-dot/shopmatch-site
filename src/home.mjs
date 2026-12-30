@@ -6,7 +6,7 @@ import { VRAGEN } from './lib/match.js';
 import { IDS, BEST_FOR, FEATURES } from './lib/platforms.js';
 import { P, ptag, isPartner, logoImg, verkoopTekst, INSTAP_ZIE_HOSTINGER } from './parts.mjs';
 import { STAPPEN, START, aantal, groeiHtml, knopHtml, naamKort } from './lib/groei.js';
-import { tmHome } from './toolmatch.mjs';
+import { tmHome, tmTegel, tmGroei } from './toolmatch.mjs';
 import { doelIcoon } from './doel-iconen.mjs';
 
 const beeld = (n, [klein, groot], [w, h], extra) => `<img src="/img/home/${n}-${klein}.webp" srcset="/img/home/${n}-${klein}.webp ${klein}w, /img/home/${n}-${groot}.webp ${groot}w" width="${w}" height="${h}" decoding="async" ${extra}>`;
@@ -17,10 +17,11 @@ export const blogLijst = (posts) => lijst([...posts.slice(0, 3).map((x) => [x.pa
 export const KUNNEN = [['pos', 'Kassa'], ['b2b', 'B2B'], ['talen', 'Meerdere talen'], ['nl', 'Nederlandse aanbieder'], ['onbeperkt', 'Onbeperkt producten'], ['geenfee', 'Geen extra kosten per verkoop'], ['ideal', 'iDEAL'], ['hosting', 'Hosting inbegrepen']];
 
 export const homeBody = (d) => opbouw(d).replace(/€ (?=\d)/g, '€\u00a0');
+const naPartners = (ids, maak, extra) => { const i = ids.filter(isPartner).length; return [...ids.slice(0, i).map(maak), extra, ...ids.slice(i).map(maak)].join(''); };
 const opbouw = ({ tagline, situaties, prang, vs, faq, auteur, gecontroleerd, perTijd, bijgewerkt }) => `<section class="hs-top hs-mid"><div class="wrap">
 <h1>${esc(tagline)}</h1>
-<p class="intro">Zeven platforms naast elkaar op prijs, iDEAL, kassa en B2B. Beantwoord vijf vragen en zie je top 3.</p>
-<p class="actions"><a class="btn" href="#match" data-cta="home_hero">Start de match</a><a class="meer" href="/vergelijken/">Vergelijk alle 7 platforms</a></p>
+<p class="intro">Acht aanbieders naast elkaar op prijs, iDEAL, kassa en B2B. Beantwoord vijf vragen en zie je top 3.</p>
+<p class="actions"><a class="btn" href="#match" data-cta="home_hero">Start de match</a><a class="meer" href="/vergelijken/">Vergelijk alle 8 aanbieders</a></p>
 </div>
 <div class="hs-beeld">${beeld('winkel', [900, 1800], [1800, 887], 'sizes="(min-width:1000px) 1000px, 128vw" alt="Laptop met een webshop vol keramiek, ernaast een open verzenddoos met een blauwe vaas" fetchpriority="high"')}</div>
 <div class="wrap"><div class="direct out"><p>Weet je het al? Direct naar onze Official Partners.</p><div>${prang.filter(isPartner).map((id) => knopHtml(id, 'home_direct', { cls: 'btn ghost' }).replace('>Bekijk ', '><span class="breed">Bekijk </span>')).join('')}</div></div></div>
@@ -39,7 +40,7 @@ const opbouw = ({ tagline, situaties, prang, vs, faq, auteur, gecontroleerd, per
 <div class="wrap">
 <div class="schuif"><output class="hq-groot" id="g-aantal" for="g-schuif">${aantal(STAPPEN[START])}</output><p>producten</p>
 <input id="g-schuif" type="range" min="0" max="${STAPPEN.length - 1}" step="1" value="${START}" aria-label="Aantal producten" aria-valuetext="${aantal(STAPPEN[START])} producten"></div>
-<ul class="groei out" id="g-lijst">${groeiHtml(prang, STAPPEN[START], { tag: ptag })}</ul>
+<ul class="groei out" id="g-lijst">${naPartners(prang, (id) => groeiHtml([id], STAPPEN[START], { tag: ptag }), tmGroei())}</ul>
 <p class="hs-bron">Bedragen per maand, zoals de aanbieder ze toont. Niet elke aanbieder vermeldt of btw erbij zit. ${INSTAP_ZIE_HOSTINGER}</p>
 </div></section>
 
@@ -47,13 +48,13 @@ const opbouw = ({ tagline, situaties, prang, vs, faq, auteur, gecontroleerd, per
 <h2>Wat moet je webshop kunnen?</h2>
 <p class="intro">Tik aan wat je nodig hebt. Wat niet past, verdwijnt naar de achtergrond.</p>
 <div class="pillen" id="k-punten" role="group" aria-label="Kies wat je webshop moet kunnen">${KUNNEN.map(([k, t]) => `<button type="button" aria-pressed="false" data-k="${k}">${t}</button>`).join('')}</div>
-<ul class="wand" id="k-wand">${prang.map((id) => `<li data-id="${id}" ${KUNNEN.map(([k]) => `data-${k}="${FEATURES[id][k].v || 'nv'}"`).join(' ')}><a href="/platformen/${P[id].slug}/">${logoImg(id, { maat: 'lg' })}<span data-uitleg>${esc(BEST_FOR[id])}</span></a>${ptag(id)}</li>`).join('')}<li class="telling"><a href="/vergelijken/"><b id="k-aantal">${IDS.length}</b><span id="k-tekst" role="status">platforms passen</span></a></li></ul>
+<ul class="wand" id="k-wand">${naPartners(prang, (id) => `<li data-id="${id}" ${KUNNEN.map(([k]) => `data-${k}="${FEATURES[id][k].v || 'nv'}"`).join(' ')}><a href="/platformen/${P[id].slug}/">${logoImg(id, { maat: 'lg' })}<span data-uitleg>${esc(BEST_FOR[id])}</span></a>${ptag(id)}</li>`, tmTegel(KUNNEN))}<li class="telling"><a href="/vergelijken/"><b id="k-aantal">${IDS.length + 1}</b><span id="k-tekst" role="status">aanbieders passen</span></a></li></ul>
 <p><a class="meer" href="/vergelijken/">Alle 10 checklistpunten, met filters</a></p>
 </div></section>
 
 <section class="hs hs-vlak" id="beste"><div class="wrap">
 <div class="hs-mid"><h2>De beste keuze per situatie.</h2><p class="intro">Een vaste regel op functies en prijs bepaalt wie er wint.</p></div>
-<div class="keuzes out">${situaties.map((x) => `<article class="keuze"><h3>${esc(x.titel.split(',')[0])}</h3><div class="kz-wie">${logoImg(x.top, { maat: 'lg' })}${ptag(x.top)}</div><p class="kz-prijs">${verkoopTekst(x.top).replace(' p/m', '<small> per maand</small>').replace(' + hosting', '<small> plus hosting</small>')}</p><p class="kz-regel">${esc(x.regel)}</p><p class="kz-act">${knopHtml(x.top, 'home_pick')}${isPartner(x.top) ? `<a class="meer" href="/platformen/${P[x.top].slug}/">Waarom deze?<span class="sr-only"> ${esc(naamKort(x.top))}</span></a>` : ''}</p></article>`).join('')}${tmHome()}</div>
+<div class="keuzes out">${situaties.map((x, i) => `${i === 2 ? tmHome() : ''}<article class="keuze"><h3>${esc(x.titel.split(',')[0])}</h3><div class="kz-wie">${logoImg(x.top, { maat: 'lg' })}${ptag(x.top)}</div><p class="kz-prijs">${verkoopTekst(x.top).replace(' p/m', '<small> per maand</small>').replace(' + hosting', '<small> plus hosting</small>')}</p><p class="kz-regel">${esc(x.regel)}</p><p class="kz-act">${knopHtml(x.top, 'home_pick')}${isPartner(x.top) ? `<a class="meer" href="/platformen/${P[x.top].slug}/">Waarom deze?<span class="sr-only"> ${esc(naamKort(x.top))}</span></a>` : ''}</p></article>`).join('')}</div>
 </div></section>
 
 <section class="hs" id="duels"><div class="wrap">

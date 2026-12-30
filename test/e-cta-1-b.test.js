@@ -135,7 +135,7 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
   let n = 0;
   for (const p of alle(SITE.root)) {
     const h = readFileSync(join(SITE.root, p, 'index.html'), 'utf8').replace(/Door (Esther de Graaf|Wouter Jansen|Kim Verhoeven)/g, 'Door Redactie ShopMatch')
-      .replace(/<h2[^>]*>Liever een webshop laten maken: ToolMatch<\/h2>[\s\S]*?(?=<h2\b)/, '').replace(/<tr><td>Webshop laten maken<\/td>[\s\S]*?<\/tr>/, ''); // 29-12: ToolMatch erbij (src/toolmatch.mjs); de rest blijft gelijk
+      .replace(/<h2[^>]*>Beste als je niet zelf wilt bouwen: ToolMatch<\/h2>[\s\S]*?(?=<h2\b)/, '').replace(/<tr><td>Webshop laten maken<\/td>[\s\S]*?<\/tr>/, ''); // 29-12: ToolMatch erbij (src/toolmatch.mjs); de rest blijft gelijk
     if (!bLinks(h).length) continue; // auteursnamen 6-12: byline telt hier niet
     if (G2_PADEN.has(p)) continue; // Golf 2 (2-12): eigen body- en kopwijziging (direct antwoord + FAQ), getest in golf2-0212
     const oud = oudePagina(p); assert.ok(oud, `${p}: B op een pagina die vóór B niet bestond`); n++;

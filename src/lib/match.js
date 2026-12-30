@@ -2,6 +2,7 @@
 // Antwoorden: doel (site|diensten|shop|winkel), producten (0|10|100|1000|meer),
 // budget (laag|mid|hoog), techniek (geen|wat|veel), nl (ja|nee).
 import { PLATFORMS, VERKOOP_VANAF, MAX_PRODUCTEN } from './platforms.js';
+import { TM } from './toolmatch.js';
 
 export const VRAGEN = [
   { id: 'doel', vraag: 'Wat wil je online zetten?', opties: [['site', 'Een website zonder verkoop'], ['diensten', 'Diensten of afspraken verkopen'], ['shop', 'Een webshop'], ['winkel', 'Webshop naast mijn fysieke winkel']] },
@@ -66,7 +67,24 @@ export function score(a) {
     if (a.nl === 'ja' && NL.includes(id)) { s += 14; waarom.push(id === 'lightspeed' ? 'Vestiging in Amsterdam' : 'Nederlandse aanbieder'); }
     out.push({ id, score: s, prijs, waarom: waarom.slice(0, 3) });
   }
-  return out.sort((x, y) => y.score - x.score || x.prijs - y.prijs);
+  out.push(toolmatch(a, n));
+  return out.sort((x, y) => y.score - x.score || (x.prijs ?? Infinity) - (y.prijs ?? Infinity));
+}
+
+/** ToolMatch: zelfde startscore en dezelfde soort punten als de platforms. Zonder vaste prijs telt het als duurder dan € 40, en zonder genoemd
+ * productaantal of kassa telt dat tegen. prijs = null: "Prijs op maat" (bij gelijke stand komt het na aanbieders met een prijs). */
+function toolmatch(a, n) {
+  let s = 50; const waarom = [];
+  if (a.budget === 'laag') s -= 40;
+  if (a.budget === 'mid') s -= 25;
+  if (a.budget === 'hoog') s += 8;
+  if (a.doel === 'winkel') s -= 10;
+  if (a.doel !== 'site' && n >= 1000) s -= 14;
+  if (a.techniek === 'geen') { s += 10; waarom.push('Je hoeft niets zelf te bouwen'); }
+  if (a.techniek === 'veel') s -= 15;
+  if (a.nl === 'ja') { s += 14; waarom.push('Nederlandse aanbieder'); }
+  waarom.push('Eerst een gratis voorbeeld van je site');
+  return { id: 'toolmatch', score: s, prijs: a.doel === 'site' ? TM.sitePrijs : null, waarom: waarom.slice(0, 3) };
 }
 
 export const compleet = (a) => VRAGEN.every((v) => a[v.id]);
