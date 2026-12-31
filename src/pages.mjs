@@ -164,10 +164,10 @@ export const VERDIEPING = Object.fromEntries(IDS.filter((id) => existsSync(`cont
 // CTR-fix 23-10 (GSC 28 d: veel vertoningen, 0 klikken): title/meta/H1 op de zoekwoorden ('lightspeed kosten/abonnement/alternatief', 'wix prijzen/website kosten').
 const SEO_PLATFORM = {
   // 21-12 zoekvolume (GSC 90d /platformen/shopify/: 3.284 vert., pos 75; 'shopify kosten' en 'shopify kosten per maand' Ahrefs NL >100 Easy): zoekwoord vooraan.
-  shopify: { title: 'Shopify kosten per maand 2026: abonnementen en tarieven', h1: 'Shopify kosten: abonnementen, tarieven, voor- en nadelen' },
-  lightspeed: { title: 'Lightspeed kosten 2026: vanaf € 78 p/m (€ 68 jaarbetaling)', h1: 'Lightspeed eCom: kosten, abonnementen en alternatieven',
+  shopify: { title: 'Shopify kosten per maand 2027: abonnementen en tarieven', h1: 'Shopify kosten: abonnementen, tarieven, voor- en nadelen' },
+  lightspeed: { title: 'Lightspeed kosten 2027: vanaf € 78 p/m (€ 68 jaarbetaling)', h1: 'Lightspeed eCom: kosten, abonnementen en alternatieven',
     description: 'Wat kost Lightspeed eCom? Essential € 78, Advanced € 138, Professional € 298 per maand; bij jaarbetaling € 68, € 120 en € 259. Plus alternatieven.' },
-  wix: { title: 'Wix prijzen 2026: wat kost een Wix-website per maand?', h1: 'Wix: prijzen per pakket, voor- en nadelen',
+  wix: { title: 'Wix prijzen 2027: wat kost een Wix-website per maand?', h1: 'Wix: prijzen per pakket, voor- en nadelen',
     description: 'Wix kost vanaf € 14 per maand (Light, jaarbetaling); online verkopen kan vanaf Core (€ 25). Alle Wix-pakketten, wat erin zit en voor wie Wix past.' },
 };
 export const platformPages = IDS.map((id) => {
@@ -179,7 +179,7 @@ export const platformPages = IDS.map((id) => {
   const pos = RANG.indexOf(id) + 1;
   const alt = RANG.filter((x) => x !== id).slice(0, 3);
   // Zoekwoord eerst: '<platform> kosten' (Google-suggesties: shopify/wix/jouwweb/woocommerce kosten). Kortste variant die ≤ 60 past.
-  const t = [`${p.naam} kosten 2026: prijzen per pakket | ShopMatch`, `${p.naam} kosten 2026: alle prijzen | ShopMatch`, `${p.naam} kosten 2026 | ShopMatch`, `${p.naam} kosten 2026`].find((x) => x.length <= 60);
+  const t = [`${p.naam} kosten 2027: prijzen per pakket | ShopMatch`, `${p.naam} kosten 2027: alle prijzen | ShopMatch`, `${p.naam} kosten 2027 | ShopMatch`, `${p.naam} kosten 2027`].find((x) => x.length <= 60);
   const prijs = /^€/.test(p.vanafTekst) ? `Vanaf ${p.vanafTekst}` : p.vanafTekst;
   const d = [`Wat kost ${p.naam}? ${prijs}. Alle pakketten, de checklist van 10 punten, voor- en nadelen en voor wie het past.`, `Wat kost ${p.naam}? ${prijs}. Alle pakketten, checklist, voor- en nadelen.`, `Wat kost ${p.naam}? ${prijs}.`].find((x) => x.length <= 155);
   let art = article({ path, title: s.title || v?.seo_title || t, h1, description: s.description || v?.description || d, og: `platform-${id}`, parents: [['/platformen/', 'Platforms']] });
@@ -230,12 +230,12 @@ const FILTERS = ['ideal', 'pos', 'b2b', 'talen', 'nl', 'geenfee', 'hosting', 'ma
 const sel = (id, label, opts) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${id}">${opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></div>`;
 
 export const vsHub = {
-  path: '/vergelijken/', title: 'Webshopplatforms vergelijken 2026 | ShopMatch', h1: 'Webshopplatforms vergelijken', crumb: 'Vergelijken', og: 'vergelijken', stamp: { checked: CHECKED, checkedPer: PER_ALLE, updated: MAAND_UPD }, lastmod: MAAND_UPD,
+  path: '/vergelijken/', title: 'Webshopplatforms vergelijken 2027 | ShopMatch', h1: 'Webshopplatforms vergelijken', crumb: 'Vergelijken', og: 'vergelijken', stamp: { checked: CHECKED, checkedPer: PER_ALLE, updated: MAAND_UPD }, lastmod: MAAND_UPD,
   scripts: ['/js/vergelijk.js'],
   description: 'Alle 7 webshopplatforms in één tabel: prijs, aantal producten, iDEAL, kassa, B2B, talen en contract. Filter op wat jij nodig hebt.',
   // CollectionPage met dateModified: elke lastmod-lift vereist dateModified (les 19-11 / SEO 23-11). Geen tweede WebPage.
   schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Webshopplatforms vergelijken', url: SITE.domain + '/vergelijken/', description: 'Alle 7 webshopplatforms in één tabel: prijs, aantal producten, iDEAL, kassa, B2B, talen en contract. Filter op wat jij nodig hebt.', inLanguage: 'nl-NL', dateModified: MAAND_UPD }],
-  body: `<h1>Webshopplatforms vergelijken (2026)</h1><p class="lead">Acht aanbieders op prijs en 10 vaste punten. Filter op wat jouw bedrijf nodig heeft.</p>
+  body: `<h1>Webshopplatforms vergelijken (2027)</h1><p class="lead">Acht aanbieders op prijs en 10 vaste punten. Filter op wat jouw bedrijf nodig heeft.</p>
 <div class="actions"><a class="btn" href="/shop-match/">Liever advies op maat? Start de match</a></div>
 <form class="filters card" id="filters" aria-labelledby="h-f"><h2 id="h-f">Filter de platforms</h2>
 <div class="fgrid">${sel('f-budget', 'Budget per maand', BUDGET)}${sel('f-prod', 'Aantal producten', PROD)}</div>
@@ -269,7 +269,7 @@ ${faqHtml(faq)}${matchCta()}<p>Meer weten? <a href="/platformen/${P[a].slug}/">$
 export const vsPages = [
   cmp({
     slug: 'shopify-vs-lightspeed', a: 'shopify', b: 'lightspeed', h1: 'Shopify of Lightspeed eCom: welke past bij je winkel?',
-    title: 'Shopify vs Lightspeed eCom 2026 | ShopMatch',
+    title: 'Shopify vs Lightspeed eCom 2027 | ShopMatch',
     description: 'Shopify vanaf € 28, Lightspeed eCom vanaf € 78 per maand (bij jaarbetaling € 21 en € 68). Verschillen in prijs, support en kassa, en zo kies je.',
     intro: 'Allebei bouwen ze webshops én kassasystemen. Shopify is goedkoper om te starten. Lightspeed heeft een vestiging in Amsterdam en telefonische support vanaf Advanced.',
     rows: [['Instapprijs', '€ 28 per maand (Basic, maandbetaling), € 21 bij jaarbetaling', '€ 78 per maand (Essential, maandbetaling), € 68 bij jaarbetaling'], ['Producten', 'Onbeperkt', '250 varianten (Essential), 5.000 (Advanced)'], ['Gebruikers', '1 (Basic), tot 5 (Grow)', '1 (Essential), 3 (Advanced)'], ['Support', 'Online', 'E-mail (Essential), telefonisch vanaf Advanced'], ['Winkelkassa', 'Shopify POS', 'Lightspeed kassa'], ['B2B', 'Vanaf Basic, tot 3 catalogi', 'In Professional (€ 298 per maand, € 259 bij jaarbetaling)'], ['Extra transactiekosten', '2% op Basic bij externe betaalprovider', 'Geen bij externe betaalproviders']],
@@ -279,7 +279,7 @@ export const vsPages = [
   }),
   cmp({
     slug: 'wix-vs-jouwweb', a: 'wix', b: 'jouwweb', aTrafcat: 'wsb', h1: 'Wix of JouwWeb: welke websitebouwer kies je?',
-    title: 'Wix vs JouwWeb 2026: prijzen en verschillen',
+    title: 'Wix vs JouwWeb 2027: prijzen en verschillen',
     description: 'JouwWeb vanaf € 5,50, Wix vanaf € 14 per maand. Webshop, betaalmethoden, boekhoudkoppelingen en ontwerp naast elkaar.',
     intro: 'Twee websitebouwers met een gratis versie. JouwWeb komt uit Eindhoven en is goedkoper; Wix geeft meer ontwerpvrijheid.',
     rows: [['Instapprijs', '€ 14 per maand (Light)', '€ 5,50 per maand (Lite)'], ['Webshop vanaf', '€ 25 per maand (Core)', '€ 10 per maand (Pro, 10 producten)'], ['Onbeperkt producten', 'Vanaf Core', 'Business, € 20 per maand'], ['Verkoopcommissie', 'Niet vermeld op de prijspagina', '0%'], ['Boekhoudkoppelingen', 'Niet vermeld op de prijspagina', 'o.a. e-Boekhouden, Moneybird, Jortt, SnelStart'], ['Gratis versie', 'Ja, met Wix-advertenties', 'Ja, zonder eigen domeinnaam'], ['Geld terug', '14 dagen', 'Niet vermeld']],
@@ -290,7 +290,7 @@ export const vsPages = [
   }),
   cmp({
     slug: 'shopify-vs-woocommerce', a: 'shopify', b: 'woocommerce', h1: 'Shopify of WooCommerce: alles geregeld of alles zelf?',
-    title: 'Shopify vs WooCommerce 2026: kosten | ShopMatch',
+    title: 'Shopify vs WooCommerce 2027: kosten | ShopMatch',
     description: 'Shopify kost vanaf € 28 per maand all-in (€ 21 bij jaarbetaling). WooCommerce is gratis, maar hosting en extensies betaal je zelf. De kosten naast elkaar.',
     intro: 'Shopify regelt hosting, beveiliging en updates voor je. WooCommerce is een gratis plug-in voor WordPress: je hebt alles in de hand, maar regelt het ook zelf.',
     rows: [['Platformkosten', '€ 28 per maand (Basic, maandbetaling), € 21 bij jaarbetaling', '€ 0'], ['Hosting', 'Inbegrepen', 'Zelf regelen; WooCommerce noemt US$ 25 tot US$ 350 per maand (ca. € 22 tot € 314, ECB-koers 27-10-2026; btw niet vermeld)'], ['Extensies', 'Apps, vaak betaald', 'US$ 29 tot US$ 299 per jaar per extensie (ca. € 26 tot € 268, ECB-koers 27-10-2026; btw niet vermeld)'], ['Betaalprovider', 'Shopify Payments, anders 2% extra (Basic)', 'Vrij te kiezen, geen extra kosten'], ['Onderhoud', 'Door Shopify', 'Zelf: updates en beveiliging'], ['Technische kennis', 'Weinig nodig', 'Meer nodig']],
@@ -312,13 +312,13 @@ const kostRows = [
   ['woocommerce', 'Plug-in', '€ 0', 'Plus hosting: WooCommerce noemt US$ 25 tot US$ 350 per maand (ca. € 22 tot € 314, ECB-koers 27-10-2026; btw niet vermeld)'],
 ];
 const besteFaq = [
-  ['Wat is het beste webshopplatform in 2026?', 'Er is geen platform dat voor iedereen het beste is. Voor een kleine start is JouwWeb het goedkoopst met een volwaardige webshop, voor groei en verkoop over de grens is Shopify het sterkst en voor een winkel met webshop past Lightspeed eCom.'],
+  ['Wat is het beste webshopplatform in 2027?', 'Er is geen platform dat voor iedereen het beste is. Voor een kleine start is JouwWeb het goedkoopst met een volwaardige webshop, voor groei en verkoop over de grens is Shopify het sterkst en voor een winkel met webshop past Lightspeed eCom.'],
   ['Wat is het goedkoopste webshopplatform?', 'Hostinger: bekijk de actuele instapprijs en looptijd bij de aanbieder. Bij maandelijks opzegbare pakketten is JouwWeb Pro met € 10 per maand het goedkoopst.'],
 ];
 export const beste = bijgewerkt({
-  ...article({ path: '/beste-webshop-platform/', title: 'Beste webshopplatform 2026: keuze per situatie', h1: 'Het beste webshopplatform van 2026', description: 'Welk webshopplatform is het beste in 2026? Per situatie de beste keuze: starters, klein budget, groei, winkel met webshop en volledige controle.', og: 'beste-webshop-platform', parents: G, faq: besteFaq }),
+  ...article({ path: '/beste-webshop-platform/', title: 'Beste webshopplatform 2027: keuze per situatie', h1: 'Het beste webshopplatform van 2027', description: 'Welk webshopplatform is het beste in 2027? Per situatie de beste keuze: starters, klein budget, groei, winkel met webshop en volledige controle.', og: 'beste-webshop-platform', parents: G, faq: besteFaq }),
   navPath: '/gidsen/',
-  body: `<article class="prose"><h1>Het beste webshopplatform van 2026</h1>${by()}<p class="lead">Het beste platform hangt af van wat je verkoopt, hoeveel producten je hebt en hoeveel tijd je in techniek wilt steken. Dit is onze keuze per situatie.</p>
+  body: `<article class="prose"><h1>Het beste webshopplatform van 2027</h1>${by()}<p class="lead">Het beste platform hangt af van wat je verkoopt, hoeveel producten je hebt en hoeveel tijd je in techniek wilt steken. Dit is onze keuze per situatie.</p>
 <h2>Beste voor starters met een paar producten: JouwWeb</h2><p>JouwWeb Pro kost € 10 per maand voor een webshop tot 10 producten, zonder verkoopcommissie. Met Business (€ 20) verkoop je onbeperkt. iDEAL en koppelingen met boekhoudprogramma's zitten erin.</p><div class="out">${knop('jouwweb', 'gids_beste')}</div>
 <h2>Beste met het kleinste budget: Hostinger Website Bouwer</h2><p>${bTekstlink('hostinger', '/beste-webshop-platform/')}: bekijk de actuele instapprijs en looptijd bij de aanbieder. Na de eerste looptijd verleng je Onbeperkt voor € 16,99 per maand.</p><p>Tijdelijke actieprijzen zonder zichtbare einddatum tonen we niet.</p><div class="out">${knop('hostinger', 'gids_beste')}</div>
 <h2>Beste om te groeien en internationaal te verkopen: Shopify</h2><p>Onbeperkt producten vanaf Basic (€ 28 per maand bij maandbetaling, € 21 bij jaarbetaling) en een grote appwinkel. Let op de 2% extra transactiekosten als je niet met Shopify Payments werkt.</p><div class="out">${knop('shopify', 'gids_beste')}</div>
@@ -338,7 +338,7 @@ const kostenFaq = [
   ['Welke kosten komen er nog bij?', 'Een domeinnaam, transactiekosten per betaling, eventueel betaalde apps of een thema, en je boekhouding.'],
 ];
 export const kosten = {
-  ...bijgewerkt(article({ path: '/webshop-beginnen-kosten/', title: 'Webshop beginnen: wat kost het in 2026?', h1: 'Webshop beginnen: wat kost het?', description: 'Wat kost een webshop beginnen in 2026? De jaarkosten per platform, van € 0 tot € 816 bij jaarbetaling, plus domein, transactiekosten en apps.', og: 'webshop-beginnen-kosten', parents: G, faq: kostenFaq }), KOSTEN_UPD),
+  ...bijgewerkt(article({ path: '/webshop-beginnen-kosten/', title: 'Webshop beginnen: wat kost het in 2027?', h1: 'Webshop beginnen: wat kost het?', description: 'Wat kost een webshop beginnen in 2027? De jaarkosten per platform, van € 0 tot € 816 bij jaarbetaling, plus domein, transactiekosten en apps.', og: 'webshop-beginnen-kosten', parents: G, faq: kostenFaq }), KOSTEN_UPD),
   navPath: '/gidsen/', stamp: { checked: CHECKED, checkedPer: perAanbieder(['jouwweb', 'hostinger', 'mijndomein', 'shopify', 'wix', 'lightspeed', 'woocommerce']), updated: KOSTEN_UPD },
   body: `<article class="prose"><h1>Webshop beginnen: wat kost het?</h1>${by()}<p class="lead">De grootste vaste post is het abonnement van je platform. Dit betaal je in het eerste jaar voor het goedkoopste pakket waarmee je kunt verkopen, zoals de aanbieder het toont. Niet elke aanbieder vermeldt of btw inbegrepen is.</p>
 <h2>Platformkosten in het eerste jaar</h2><div class="table-wrap"><table class="data stack"><thead><tr><th>Platform</th><th>Pakket</th><th>Eerste jaar</th><th>Let op</th></tr></thead><tbody>${kostRows.map(([id, pk, j, l]) => `<tr><th scope="row"><span class="rowlogo">${logo(id, 'sm')}</span><a href="/platformen/${P[id].slug}/">${esc(P[id].naam)}</a></th><td data-l="Pakket">${esc(pk)}</td><td data-l="Eerste jaar">${esc(j)}</td><td data-l="Let op">${esc(l)}</td></tr>`).join('')}</tbody></table></div>
@@ -354,7 +354,7 @@ const gratisFaq = [
   ['Kan ik gratis een webshop maken?', 'Niet blijvend bij een websitebouwer: verkopen kan bij JouwWeb vanaf Pro (€ 10) en bij Wix vanaf Core (€ 25 per maand). WooCommerce is gratis, maar hosting niet.'],
 ];
 export const gratis = bijgewerkt({
-  ...article({ path: '/gratis-website-maken/', title: 'Gratis website maken 2026: wat kan wel en niet?', h1: 'Gratis website maken: wat kan wel en niet?', description: 'Gratis een website maken kan bij JouwWeb en Wix, zonder eigen domein. Wat je gratis krijgt, waar de grenzen liggen en wat de goedkoopste betaalde stap is.', og: 'gratis-website-maken', parents: G, faq: gratisFaq }),
+  ...article({ path: '/gratis-website-maken/', title: 'Gratis website maken 2027: wat kan wel en niet?', h1: 'Gratis website maken: wat kan wel en niet?', description: 'Gratis een website maken kan bij JouwWeb en Wix, zonder eigen domein. Wat je gratis krijgt, waar de grenzen liggen en wat de goedkoopste betaalde stap is.', og: 'gratis-website-maken', parents: G, faq: gratisFaq }),
   navPath: '/gidsen/',
   body: `<article class="prose"><h1>Gratis website maken: wat kan wel en niet?</h1>${by()}<p class="lead">Een gratis website is prima om te proberen. Voor een zakelijke site wil je een eigen domeinnaam, en die zit niet in de gratis pakketten.</p>
 <h2>Gratis pakketten</h2><div class="table-wrap"><table class="data"><thead><tr><th>Aanbieder</th><th>Gratis</th><th>Grens</th></tr></thead><tbody><tr><th scope="row"><a href="/platformen/jouwweb/">JouwWeb</a></th><td>Gratis pakket, altijd</td><td>Geen eigen domeinnaam</td></tr><tr><th scope="row"><a href="/platformen/wix/">Wix</a></th><td>Gratis website</td><td>Wix-advertenties en een Wix-adres</td></tr><tr><th scope="row"><a href="/platformen/woocommerce/">WooCommerce</a></th><td>Gratis plug-in</td><td>Hosting en domein betaal je zelf</td></tr></tbody></table></div>
@@ -369,7 +369,7 @@ const zzpFaq = [
   ['Kan ik afspraken laten boeken op mijn site?', 'Ja. Bij Mijndomein zitten boekingen en afspraken in elk MijnWebshop-pakket.'],
 ];
 export const zzp = bijgewerkt({
-  ...article({ path: '/website-maken-zzp/', title: 'Website maken als zzp\'er: beste opties 2026', h1: 'Website maken als zzp\'er', description: 'Als zzp\'er een website maken: wat je nodig hebt en welke websitebouwer past. JouwWeb, Wix, Hostinger en Mijndomein met prijzen.', og: 'website-maken-zzp', parents: G, faq: zzpFaq }),
+  ...article({ path: '/website-maken-zzp/', title: 'Website maken als zzp\'er: beste opties 2027', h1: 'Website maken als zzp\'er', description: 'Als zzp\'er een website maken: wat je nodig hebt en welke websitebouwer past. JouwWeb, Wix, Hostinger en Mijndomein met prijzen.', og: 'website-maken-zzp', parents: G, faq: zzpFaq }),
   navPath: '/gidsen/', lastmod: '2026-10-19',
   body: `<article class="prose"><h1>Website maken als zzp'er</h1>${by()}<p class="lead">Een goede zzp-site heeft een eigen domeinnaam, laat zien wat je doet en maakt contact makkelijk. Dat kan zonder webbouwer.</p>
 <h2>Wat je nodig hebt</h2><ul><li>Een eigen domeinnaam en een e-mailadres op dat domein.</li><li>Een pagina per dienst, met prijzen of een vanaf-prijs.</li><li>Een contactformulier of afsprakenplanner.</li><li>Je bedrijfsgegevens onderaan je site (in de voettekst).</li></ul>
@@ -383,6 +383,7 @@ export const guides = [beste, kosten, gratis, zzp];
 
 export const gidsHub = {
   path: '/gidsen/', title: 'Gidsen: webshop en website beginnen | ShopMatch', h1: 'Webshop of website beginnen: alle gidsen', crumb: 'Gidsen', og: 'home', stamp: { updated: MATCH_UPD }, lastmod: MATCH_UPD, // hub = nieuwste kind (/shop-match/ 5-11, L7)
+  schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Webshop of website beginnen: alle gidsen', url: SITE.domain + '/gidsen/', dateModified: MATCH_UPD }], // elke lastmod-lift vereist dateModified
   description: 'Gidsen over het beste webshopplatform, de kosten van een webshop, gratis een website maken en een website als zzp\'er.',
   body: `<h1>Webshop of website beginnen: alle gidsen</h1><div class="grid cards two">${guides.map((g) => `<a class="card" href="${g.path}"><h2 class="h3">${esc(g.h1)}</h2><p>${esc(g.description)}</p><span class="more">Lees de gids →</span></a>`).join('')}</div>${matchCta()}`,
 };

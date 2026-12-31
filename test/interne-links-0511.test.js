@@ -29,6 +29,6 @@ test('interne-links-exp SM L7: /webshop-beginnen-kosten/ niet ouder dan 2026-11-
 
 test('interne-links-exp SM: geen title/H1-wijziging op target', () => {
   const h = readFileSync('dist/vergelijken/wix-vs-jouwweb/index.html', 'utf8');
-  assert.match(h, /<title>Wix vs JouwWeb 2026: prijzen en verschillen/);
+  assert.match(h, /<title>Wix vs JouwWeb 2027: prijzen en verschillen/);
   assert.match(h, /<h1>Wix of JouwWeb: welke websitebouwer kies je\?<\/h1>/);
 });

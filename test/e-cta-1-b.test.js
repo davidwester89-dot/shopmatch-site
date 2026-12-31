@@ -140,7 +140,8 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
     if (G2_PADEN.has(p)) continue; // Golf 2 (2-12): eigen body- en kopwijziging (direct antwoord + FAQ), getest in golf2-0212
     const oud = oudePagina(p); assert.ok(oud, `${p}: B op een pagina die vóór B niet bestond`); n++;
     // L4 1-12: JouwWeb-actie t/m 31 dec 2026 (plain tekst, geen <time>); rest van de body blijft gelijk aan PRE_B.
-    const oudN = oud.replaceAll('30 november 2026', '31 december 2026').replaceAll('Sommige links zijn partnerlinks; dat verandert de volgorde nooit.', 'Sommige links zijn partnerlinks.') // 3-12: partnerzin kort
+    const oudN = oud.replaceAll('beste webshopplatform van 2026', 'beste webshopplatform van 2027').replaceAll('webshopplatform in 2026?', 'webshopplatform in 2027?') // jaarwissel 1-1-2027
+      .replaceAll('30 november 2026', '31 december 2026').replaceAll('Sommige links zijn partnerlinks; dat verandert de volgorde nooit.', 'Sommige links zijn partnerlinks.') // 3-12: partnerzin kort
       .replaceAll('op ShopMatch vergelijken kan dat.', 'op ShopMatch vergelijken, kan dat.').replaceAll('Lees daarover ook <a href="/blog/herroepingsknop-webshop/"', 'Lees daarover meer in <a href="/blog/herroepingsknop-webshop/"')
       .replaceAll('het ontwerp van je site voorop staat', 'het ontwerp van je site vooropstaat').replaceAll('dan verlengt je abonnement automatisch met een jaar, tenzij', 'dan wordt je abonnement automatisch met een jaar verlengd, tenzij') // taalronde 23-12 en 27-12
       // 31-12: JouwWeb-actie (t/m 31-12-2026) weggehaald; het blog is daardoor een minuut korter
@@ -151,7 +152,7 @@ test('E-CTA-1 B: alleen bestaande woorden gelinkt; koppen en bronregels byte-gel
     // linktekst zonder label = het woord dat er al stond: na de unwrap is de body gelijk aan de stand vóór B
     assert.equal(bodyFingerprint(h, CFG), bodyFingerprint(oudN, CFG), `${p}: tekst gewijzigd t.o.v. ${PRE_B} (niet alleen een bestaand woord gelinkt)`);
     assert.equal(bodyFingerprint(zonderB(h), CFG), bodyFingerprint(oudN, CFG), `${p}: zonderB ≠ stand vóór B`);
-    assert.deepEqual(koppen(h), koppen(oud), `${p}: koppen niet byte-gelijk aan ${PRE_B}`);
+    assert.deepEqual(koppen(h), koppen(oud).map((k) => k.replace("van 2026", "van 2027")), `${p}: koppen niet byte-gelijk aan ${PRE_B}`);
     assert.deepEqual(bron(h), bron(p === '/blog/shopify-wix-jouwweb-kleine-webshop/' ? oud.replace('8 min lezen', '7 min lezen') : oud), `${p}: bronregels niet byte-gelijk aan ${PRE_B}`);
   }
   assert.ok(n > 0);

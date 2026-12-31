@@ -83,6 +83,7 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
     assert.ok(tSm.get('/') >= HL_UPD);
     assert.equal(tSm.get('/blog/'), revisieDatum('/blog/', HB_UPD)); // 24-11: nieuwste post
     assert.equal(tSm.get('/platformen/shopify/'), revisieDatum('/platformen/shopify/', HB_UPD));
+    const jaar = (x) => x.replace(/\b2026\b/g, '2027'); // jaarwissel 1-1-2027: alleen het jaartal in title, meta en H1 mag verschillen
     const htmlOf = (out) => new Map(walk(out).filter((f) => f.endsWith('.html') && !ign.test(f)).map((f) => [f, readFileSync(join(out, f), 'utf8')]));
     const bPages = htmlOf(bOut);
     const tPages = htmlOf(tOut);
@@ -100,9 +101,9 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
       if (!old) continue;
       const path = fileToPath(f);
       if (path !== '/platformen/hostinger/' && path !== '/platformen/squarespace/') { // squarespace: doorverwijzing → pagina (audit 6-12)
-        if (veld(html, /<title>(.*?)<\/title>/) && path !== '/blog/b2b-webshop-beginnen/' && path !== '/platformen/shopify/' /* 21-12 zoekvolume: 'shopify kosten' */) assert.equal(veld(html, /<title>(.*?)<\/title>/), veld(old, /<title>(.*?)<\/title>/), `${path} title`);
-        if (veld(html, /<meta name="description" content="([^"]*)"/) && path !== '/blog/hostinger-website-webshop-kosten/' /* 14-12 taalronde: productnaam Website Bouwer */) assert.equal(veld(html, /<meta name="description" content="([^"]*)"/), veld(old, /<meta name="description" content="([^"]*)"/), `${path} meta`);
-        if (veld(html, /<h1[^>]*>(.*?)<\/h1>/) && path !== '/platformen/shopify/' /* 21-12 zoekvolume */) assert.equal(veld(html, /<h1[^>]*>(.*?)<\/h1>/), veld(old, /<h1[^>]*>(.*?)<\/h1>/), `${path} h1`);
+        if (veld(html, /<title>(.*?)<\/title>/) && path !== '/blog/b2b-webshop-beginnen/' && path !== '/platformen/shopify/' /* 21-12 zoekvolume: 'shopify kosten' */) assert.equal(jaar(veld(html, /<title>(.*?)<\/title>/)), jaar(veld(old, /<title>(.*?)<\/title>/)), `${path} title`);
+        if (veld(html, /<meta name="description" content="([^"]*)"/) && path !== '/blog/hostinger-website-webshop-kosten/' /* 14-12 taalronde: productnaam Website Bouwer */) assert.equal(jaar(veld(html, /<meta name="description" content="([^"]*)"/)), jaar(veld(old, /<meta name="description" content="([^"]*)"/)), `${path} meta`);
+        if (veld(html, /<h1[^>]*>(.*?)<\/h1>/) && path !== '/platformen/shopify/' /* 21-12 zoekvolume */) assert.equal(jaar(veld(html, /<h1[^>]*>(.*?)<\/h1>/)), jaar(veld(old, /<h1[^>]*>(.*?)<\/h1>/)), `${path} h1`);
       }
       if (noindex(html) || redirect(html)) continue;
       if (bodyFingerprint(old, CFG) !== bodyFingerprint(html, CFG)) bodyGewijzigd.add(path);

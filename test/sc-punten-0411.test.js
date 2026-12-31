@@ -18,7 +18,7 @@ test('SC-punten 01-11: kolomkop, stempels, Lightspeed-titel, filterregel', () =>
   assert.match(tekst('/platformen/jouwweb/'), /Prijzen gecontroleerd op 17 oktober 2026 ?, Lightspeed op 1 november 2026 ?, JouwWeb op 16 november 2026/); // wk47: JouwWeb-tarieven opnieuw gecontroleerd op 16-11
   assert.match(tekst('/platformen/shopify/'), /Prijzen gecontroleerd op 17 oktober 2026[^.]*?, Shopify op 1 november 2026/);
   const t = read('dist/platformen/lightspeed/index.html').match(/<title>(.*?)<\/title>/)[1];
-  assert.equal(t, 'Lightspeed kosten 2026: vanaf € 78 p/m (€ 68 jaarbetaling)'); assert.ok(t.length <= 60);
+  assert.equal(t, 'Lightspeed kosten 2027: vanaf € 78 p/m (€ 68 jaarbetaling)'); assert.ok(t.length <= 60);
   // Dave 14-12: geen uitleg- of tellerregel meer onder het filter; bij 0 platforms staat #f-empty.
   assert.doesNotMatch(tekst('/vergelijken/'), /telt mee|van 7 platforms/);
   assert.match(read('dist/vergelijken/index.html'), /id="f-empty"/);
