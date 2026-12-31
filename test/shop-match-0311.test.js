@@ -1,3 +1,4 @@
+import { revisieDatum } from './nuchter-datums-helper.mjs';
 // /shop-match/ indexering (SEO 02-11-2026): GSC gaf 'Gecrawld - momenteel niet geïndexeerd' (2-11, wisselend). De pagina was zonder JavaScript
 // vooral een formulier. Nu: statische voorbeelden uit dezelfde matchlogica, vragen over de match en een title met 'webshopplatform kiezen'.
 // L7: /shop-match/ heeft een bodywijziging, hub /gidsen/ schuift mee; lastmod en zichtbare bijgewerkt-regel op de pushdatum 5-11-2026.
@@ -37,8 +38,8 @@ test('shop-match: voorbeelden volgen de matchlogica (top 1 per situatie)', () =>
 
 test('L7 5-11: hub /gidsen/ op 2026-11-05; /shop-match/ schuift mee op 18-11 (Hostinger-prijs, eigen bodywijziging)', () => {
   for (const p of ['/gidsen/']) {
-    assert.match(read('dist/sitemap.xml'), new RegExp(`<loc>https://shopmatch\\.nl${p}</loc><lastmod>${DATUM}</lastmod>`), p);
-    assert.match(read(`dist${p}index.html`), new RegExp(`bijgewerkt (op )?<time datetime="${DATUM}">`, 'i'), p);
+    assert.match(read('dist/sitemap.xml'), new RegExp(`<loc>https://shopmatch\\.nl${p}</loc><lastmod>${revisieDatum(p, DATUM)}</lastmod>`), p);
+    assert.match(read(`dist${p}index.html`), new RegExp(`bijgewerkt (op )?<time datetime="${revisieDatum(p, DATUM)}">`, 'i'), p);
   }
 });
 

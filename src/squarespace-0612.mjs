@@ -12,11 +12,11 @@ const faq = [
   ['Squarespace of een Nederlandse websitebouwer?', 'Squarespace is sterk in design voor portfolio- en dienstensites. Verkoop je vooral aan Nederlanders en wil je Nederlandse support, iDEAL-gemak en lage instapprijzen, kijk dan ook naar JouwWeb, Mijndomein en Wix.'],
 ];
 export const squarespace = {
-  ...article({ path: '/platformen/squarespace/', title: 'Squarespace prijzen 2026: abonnementen en kosten | ShopMatch', h1: 'Squarespace: prijzen, kosten en voor wie het past', description: 'Squarespace kost € 12 tot € 69 per maand bij jaarbetaling. Wat je per abonnement krijgt, transactiekosten, kaarttarieven en voor wie Squarespace past.', og: 'platformen', parents: [['/platformen/', 'Platforms']], faq, date: SQ_DATUM }),
+  ...article({ path: '/platformen/squarespace/', title: 'Squarespace prijzen 2027: abonnementen en kosten | ShopMatch', h1: 'Squarespace: prijzen, kosten en voor wie het past', description: 'Squarespace kost € 12 tot € 69 per maand bij jaarbetaling. Wat je per abonnement krijgt, transactiekosten, kaarttarieven en voor wie Squarespace past.', og: 'platformen', parents: [['/platformen/', 'Platforms']], faq, date: SQ_DATUM }),
   navPath: '/platformen/', stamp: { checked: SQ_DATUM },
   body: `<article class="prose"><h1>Squarespace: prijzen, kosten en voor wie het past</h1>${by(SQ_DATUM)}<p class="lead">Squarespace kost bij jaarbetaling € 12 per maand (Basic), € 18 (Core), € 32 (Plus) of € 69 (Advanced). Alleen op Basic betaal je 2% transactiekosten over winkelverkopen. Squarespace is sterk in design, maar minder gericht op de Nederlandse markt dan JouwWeb of Mijndomein.</p>
 <p><a class="btn" href="/shop-match/" data-cta="match">Twijfel je? Doe de keuzehulp →</a></p>
-<h2>Squarespace prijzen 2026 per abonnement</h2>
+<h2>Squarespace prijzen 2027 per abonnement</h2>
 <div class="table-wrap"><table class="data stack"><thead><tr><th scope="col">Abonnement</th><th scope="col">Per maand (jaarbetaling)</th><th scope="col">Transactiekosten winkel</th><th scope="col">Kaarttarief vanaf</th></tr></thead><tbody>
 <tr><th scope="row">Basic</th><td data-l="Per maand">€ 12</td><td data-l="Transactiekosten">2%</td><td data-l="Kaarttarief">2,0% + € 0,25</td></tr>
 <tr><th scope="row">Core</th><td data-l="Per maand">€ 18</td><td data-l="Transactiekosten">0%</td><td data-l="Kaarttarief">2,0% + € 0,25</td></tr>

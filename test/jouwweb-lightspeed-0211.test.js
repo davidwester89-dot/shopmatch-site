@@ -60,7 +60,7 @@ test('Lightspeed: geen jaarprijs (€ 68/120/259/816) zonder "jaarbetaling", ook
   // € 120 is ook JouwWeb Pro per jaar (12 × € 10).
   assert.deepEqual(kaleJaarprijzen(/€ (68|120|259|816)\b/g, (c) => /JouwWeb Pro (\(tot 10 producten\) )?(kost )?€ 120/.test(c)), []);
   const lt = volledig('dist/platformen/lightspeed/index.html');
-  assert.match(lt, /Lightspeed kosten 2026: vanaf € 78 p\/m \(€ 68 jaarbetaling\)/);
+  assert.match(lt, /Lightspeed kosten 2027: vanaf € 78 p\/m \(€ 68 jaarbetaling\)/);
   assert.match(lt, /Wat kost Lightspeed eCom\? Essential € 78, Advanced € 138, Professional € 298 per maand; bij jaarbetaling € 68, € 120 en € 259\. Plus alternatieven\./);
 });
 

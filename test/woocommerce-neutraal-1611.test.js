@@ -77,6 +77,6 @@ test('gebouwde site: WooCommerce nergens CTA of sponsored; wél exacte bronlink;
   assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /"datePublished": ?"2026-10-17"/);
   assert.match(read('dist/blog/b2b-webshop-beginnen/index.html'), /"dateModified": ?"2026-12-26"/); // zoekwoordronde 26-12; eerder AEO 22-12; eerder Golf 2 (2-12) // auteursnamen 6-12
   // /gidsen/ blijft 5-11 (geen Woo-wijziging). /platformen/shopify/ blijft 18-11 (ALT_ZIN in Hostinger-v3; deze hash tilt hem niet).
-  assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/gidsen\/<\/loc><lastmod>2026-11-05<\/lastmod>/);
+  assert.ok(sm.includes(`<loc>https://shopmatch.nl/gidsen/</loc><lastmod>${revisieDatum("/gidsen/", "2026-11-05")}</lastmod>`)); // jaarwissel 1-1-2027
   assert.match(sm, /<loc>https:\/\/shopmatch\.nl\/platformen\/shopify\/<\/loc><lastmod>2026-12-23<\/lastmod>/); // Golf 2 (2-12) // auteursnamen 6-12 // zoekvolume 21-12
 });
