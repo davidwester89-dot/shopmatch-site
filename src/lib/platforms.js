@@ -53,8 +53,7 @@ export const PLATFORMS = {
     plus: ['0% verkoopcommissie', 'iDEAL, Bancontact, PayPal, Klarna en meer', 'Koppelingen met o.a. e-Boekhouden, Moneybird, Jortt en SnelStart', 'Verzendlabels voor PostNL, DHL, DPD, GLS en UPS'],
     min: ['Pro is beperkt tot 10 producten', 'Domeinnaam na het eerste jaar € 20 per jaar'],
     voor: 'Zzp\'ers en kleine webshops die snel en in het Nederlands willen starten.',
-    // Actie verlengd (L4, check 1-12-2026): jouwweb.nl/prijzen (→ /tarieven), gerenderd 1-12-2026: "* ACTIE t/m 31 dec 2026 — Eerste 12 maanden 50%, daarna het standaardtarief." Vervolgcheck 1-1-2027.
-    actie: 'Actie tot en met 31 december 2026, volgens JouwWeb: "Eerste 12 maanden 50%, daarna het standaardtarief." De standaardprijzen hierboven gelden daarna.',
+    // Actie 'eerste 12 maanden 50%' liep t/m 31-12-2026 en is weggehaald. Nieuwe actie alleen met einddatum (test l4-promocheck).
     bronnen: [['JouwWeb prijzen', 'https://www.jouwweb.nl/prijzen'], ['JouwWeb webshop', 'https://www.jouwweb.nl/webshop'], ['Over JouwWeb', 'https://www.jouwweb.nl/over-ons']],
   },
   lightspeed: {

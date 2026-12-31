@@ -124,7 +124,7 @@ test('lastmod >= parent-build (L7_BASE): nooit achteruit, 18-11 alleen bij bodyw
     const home = readFileSync(join(tOut, 'index.html'), 'utf8');
     assert.equal(dateFields(home).visible, revisieDatum('/', HB_UPD));
     const hub = readFileSync(join(tOut, 'platformen/index.html'), 'utf8');
-    assert.match(hub, /Laatst bijgewerkt <time datetime="2026-12-30">30 december 2026<\/time>/); // bronlinks 22-12 // 2-12: partners eerst // auteursnamen 6-12
+    assert.match(hub, /Laatst bijgewerkt <time datetime="2026-12-31">31 december 2026<\/time>/); // bronlinks 22-12 // 2-12: partners eerst // auteursnamen 6-12
     assert.doesNotMatch(hub, /"dateModified": ?"2026-11-17"/);
     const shop = readFileSync(join(tOut, 'platformen/shopify/index.html'), 'utf8');
     assert.match(shop, /Laatst bijgewerkt <time datetime="2026-12-23">23 december 2026<\/time>/); // zoekvolume 21-12 (eerder auteursnamen 6-12)
