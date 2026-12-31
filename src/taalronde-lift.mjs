@@ -12,7 +12,7 @@ export const TAAL27_UPD = '2026-12-27';
 export const TAAL27_PADEN = new Set(['/', // homepage opnieuw opgezet (src/home.mjs); andere pagina's hielden dezelfde inhoud
   '/blog/shopify-wix-jouwweb-kleine-webshop/', '/blog/dropshipping-webshop-maken/']); // taalronde 27-12
 export const TAAL31_UPD = '2026-12-31';
-export const TAAL31_PADEN = new Set(['/', '/vergelijken/', '/platformen/', '/beste-webshop-platform/', '/shop-match/', // 31-12: de ToolMatch-link gaat naar toolmatch.nl/webshop-laten-maken/
+export const TAAL31_PADEN = new Set(['/blog/hostinger-website-webshop-kosten/', '/', '/vergelijken/', '/platformen/', '/beste-webshop-platform/', '/shop-match/', // 31-12: de ToolMatch-link gaat naar toolmatch.nl/webshop-laten-maken/
   '/platformen/jouwweb/', '/webshop-beginnen-kosten/', '/blog/shopify-wix-jouwweb-kleine-webshop/']); // 31-12: JouwWeb-actie afgelopen en weggehaald
 export const TAAL30_UPD = '2026-12-30';
 export const TAAL30_PADEN = new Set(['/', '/vergelijken/', '/platformen/', '/beste-webshop-platform/', '/shop-match/']); // 30-12: ToolMatch doet volledig mee, ook in de match
