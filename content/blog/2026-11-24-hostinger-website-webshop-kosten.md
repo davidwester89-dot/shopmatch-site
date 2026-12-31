@@ -28,7 +28,7 @@ Na de eerste looptijd verleng je tegen het standaardtarief. Dat tarief zet je he
 | Onbeperkt | € 16,99 per maand | [Zie Hostinger](https://www.hostinger.com/nl/website-maken) |
 | Cloud Startup | € 23,99 per maand | [Zie Hostinger](https://www.hostinger.com/nl/website-maken) |
 
-Voor de actuele instapprijs, de looptijd en het bedrag dat je vooraf betaalt, kijk op [de prijspagina van Hostinger](https://www.hostinger.com/nl/website-maken). De verlengprijzen staan hierboven; tijdelijke actieprijzen nemen we hier niet over zonder een zichtbare einddatum bij Hostinger. De voor- en nadelen en dezelfde verlengprijzen staan ook op [Hostinger Website Bouwer: prijzen](/platformen/hostinger/).
+Voor de actuele instapprijs, de looptijd en het bedrag dat je vooraf betaalt, kijk je op [de prijspagina van Hostinger](https://www.hostinger.com/nl/website-maken). De verlengprijzen staan hierboven; tijdelijke actieprijzen nemen we hier niet over zonder een zichtbare einddatum bij Hostinger. De voor- en nadelen en dezelfde verlengprijzen staan ook op [Hostinger Website Bouwer: prijzen](/platformen/hostinger/).
 
 {{knop:hostinger}}
 
