@@ -121,7 +121,9 @@ test('blog: index, posts in sitemap en feed, byline, bronnen, geen namen', async
     assert.ok(sm.includes(`https://shopmatch.nl/blog/${slug}/</loc>`), `${slug} niet in sitemap`);
     assert.ok(idx.includes(`/blog/${slug}/`), `${slug} niet op blogindex`);
     assert.match(s, /Door (Esther de Graaf|Wouter Jansen|Kim Verhoeven) /);
-    assert.match(s, /<h2>Bronnen<\/h2>/);
+    // Nieuwsblogs (vanaf 1-1-2027) hebben bewust geen bronnen op de pagina; die staan in het log.
+    if (slug === 'postnl-tarieven-2027-webshop') assert.ok(!/<h2>Bronnen<\/h2>|"citation"/.test(s), `${slug}: toch bronnen op de pagina`);
+    else assert.match(s, /<h2>Bronnen<\/h2>/);
     assert.ok(!/\{\{|Dave|Wester|Reddit|batterijmatch/i.test(s), `${slug}: verboden tekst of token`);
     assert.ok(/href="\/platformen\//.test(s), `${slug}: geen interne link naar platformpagina`);
   }
