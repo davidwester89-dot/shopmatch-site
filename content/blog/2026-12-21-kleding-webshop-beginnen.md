@@ -3,7 +3,7 @@ title: Kledingwebshop beginnen: platform, kosten en wat je regelt
 seo_title: Kleding webshop beginnen: platform, kosten en regels
 description: Een eigen kledingwebshop beginnen? Welk platform past bij kleding, wat het per maand kost en wat je regelt voor KvK, retouren, maten en foto's.
 date: 2026-12-21
-updated: 2026-12-21
+updated: 2027-01-01
 checked: 2026-11-16
 tools: /shop-match/, /vergelijken/, /webshop-beginnen-kosten/
 sources:
@@ -40,7 +40,7 @@ Daar komen bij:
 
 - **Kosten per betaling.** Elke iDEAL- of kaartbetaling kost een klein bedrag. Wat dat per platform is, staat in [webshop maken met iDEAL](/blog/webshop-maken-met-ideal/).
 - **Een domeinnaam**, zoals jouwmerk.nl.
-- **Verzending en verpakking.** Bij kleding betaal je ook vaak de retourzending.
+- **Verzending en verpakking.** Bij kleding betaal je ook vaak de retourzending. Wat een pakket nu kost, staat bij de [PostNL-tarieven voor 2027](/blog/postnl-tarieven-2027-webshop/).
 - **Apps of een betaald thema**, als je meer wilt dan het standaardthema.
 
 Een totaaloverzicht per platform voor het eerste jaar staat in [wat kost een webshop beginnen](/webshop-beginnen-kosten/).

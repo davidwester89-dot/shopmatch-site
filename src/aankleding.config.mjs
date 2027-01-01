@@ -6,14 +6,14 @@ export const REGELS = [
   [/^\/$/, null],
   [/^\/blog\/$/, 'blog'], [/^\/(gidsen|bronnen)\/$/, 'gidsen'], [/^\/contact\//, 'contact'], [/^\/(privacy|disclaimer|voorwaarden)\//, 'privacy'],
   [/^\/over\//, 'platform'], [/shop-match/, 'platform'], [/^\/vergelijken\/$/, 'vergelijken'], [/-vs-/, paar], [/-vs-/, 'versus'],
-  [/herroeping|retour/, 'retour'], [/klantenservice|trengo/, 'klant'], [/dropship|b2b/, 'dozen'], [/kleding/, 'kleding'], [/ideal|betaal/, 'ideal'],
+  [/herroeping|retour/, 'retour'], [/postnl/, 'dozen'], [/klantenservice|trengo/, 'klant'], [/dropship|b2b/, 'dozen'], [/kleding/, 'kleding'], [/ideal|betaal/, 'ideal'],
   [/kosten|prijs/, 'kosten'], [/2027/, 'jaar2027'], [/^\/platformen\/$/, 'platform'], [/lightspeed|woocommerce|groot/, 'groot'],
   [/website|squarespace|wix|jouwweb|mijndomein|hostinger/, 'website'], [/beste|kleine/, 'vergelijken'], [/^\//, 'platform'],
 ];
 // Groot beeld halverwege een lang artikel (vóór het derde kopje).
 export const MIDDEN = [
   [/^\/(platformen\/$|gidsen|bronnen|contact|privacy|disclaimer|over|shop-match|vergelijken)/, null],
-  [/dropship|b2b/, 'ideal'], [/kleding|ideal|platformen\/shopify/, 'dozen'], [/herroeping/, 'dozen'], [/klantenservice/, 'platform'], [/website|squarespace|wix|jouwweb|mijndomein|hostinger/, 'platform'],
+  [/dropship|b2b|postnl/, 'ideal'], [/kleding|ideal|platformen\/shopify/, 'dozen'], [/herroeping/, 'dozen'], [/klantenservice/, 'platform'], [/website|squarespace|wix|jouwweb|mijndomein|hostinger/, 'platform'],
   [/kosten/, 'ideal'], [/^\//, 'dozen'],
 ];
 export const SLOT = {

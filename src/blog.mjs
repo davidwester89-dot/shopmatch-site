@@ -62,7 +62,7 @@ const faqBlock = (post) => (post.faq.length ? faqHtml(post.faq.map(([q, a]) => [
 export function postPage(post, all) {
   // 4-12: de Trengo-post staat niet in 'Meer op de blog' van andere posts (E-CTA-1 B: koppen en interne links blijven gelijk aan PRE_B).
   // Nieuwe posts staan bewust niet in 'Meer op de blog' van oudere posts (E-CTA-1 B-test: koppen/links byte-gelijk). 21-12: kledingwebshop.
-  const LOS = ['klantenservice-webshop-trengo', 'kleding-webshop-beginnen'];
+  const LOS = ['klantenservice-webshop-trengo', 'kleding-webshop-beginnen', 'postnl-tarieven-2027-webshop'];
   const others = all.filter((x) => x.slug !== post.slug && !LOS.includes(x.slug)).slice(0, 2);
   const og = `blog-${post.slug}`;
   const body = `
@@ -71,8 +71,8 @@ export function postPage(post, all) {
 ${post.html}
 ${faqBlock(post)}
 ${post.tools.length ? `<aside class="cta"><h2>Vergelijk het zelf</h2><ul>${post.tools.map((t) => `<li><a href="${t}">${esc(TOOLNAMES[t] || t)} →</a></li>`).join('')}</ul></aside>` : ''}
-<h2>Bronnen</h2>
-<ul class="sources">${post.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>
+${post.sources.length ? `<h2>Bronnen</h2>
+<ul class="sources">${post.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>` : '' /* nieuwsblogs: geen bronnen op de pagina (30-12) */}
 </article>
 ${others.length ? `<h2>Meer op de blog</h2><div class="grid cards two">${others.map((x) => `<a class="card" href="${x.path}"><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></a>`).join('')}</div>` : ''}`;
   return {
@@ -85,7 +85,7 @@ ${others.length ? `<h2>Meer op de blog</h2><div class="grid cards two">${others.
       datePublished: post.date, dateModified: post.updated, inLanguage: 'nl-NL', wordCount: post.words,
       author: AUTHOR, publisher: ORG, image: `${SITE.domain}/og/${og}.png`,
       mainEntityOfPage: { '@type': 'WebPage', '@id': SITE.domain + post.path },
-      citation: post.sources.map((s) => s.url),
+      ...(post.sources.length ? { citation: post.sources.map((s) => s.url) } : {}),
     }].concat(post.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: post.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: tokens(a, post.slug).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '') } })) }] : []),
   };
 }
