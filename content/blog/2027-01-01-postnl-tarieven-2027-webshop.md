@@ -3,7 +3,7 @@ title: PostNL-tarieven 2027: wat kost een pakket versturen voor je webshop?
 seo_title: PostNL-tarieven 2027: pakket versturen voor je webshop
 description: De PostNL-tarieven voor 2027: wat een pakket en brievenbuspakje nu kosten, wat er voor webshops verandert en wanneer online frankeren goedkoper is.
 date: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 checked: 2027-01-01
 tools: /shop-match/, /webshop-beginnen-kosten/, /vergelijken/
 ---
@@ -58,7 +58,7 @@ In 2026 stond België op deze prijslijst voor hetzelfde bedrag als Nederland. Da
 
 ## Online frankeren of een zakelijk contract: wat is goedkoper?
 
-Vergelijk de bedragen niet zomaar met elkaar. Het tarief voor online frankeren tot 10 kg is vrijgesteld van btw. Op de zakelijke prijslijst komt 21% btw erbij.
+Vergelijk de bedragen niet zomaar met elkaar. Het tarief voor online frankeren tot 10 kg is vrijgesteld van btw. Bij de bedragen op de zakelijke prijslijst komt nog 21% btw.
 
 - **Je doet btw-aangifte.** Dan trek je de btw op het zakelijke tarief af. Een pakket van 8 liter en 2,5 kg kost zakelijk € 6,80 en als online gefrankeerd klein pakket € 6,45, mits het binnen de afmetingen past.
 - **Je gebruikt de kleineondernemersregeling (KOR).** Dan krijg je de btw niet terug. Dezelfde zakelijke S kost je dan € 8,23. Online frankeren is in dat geval goedkoper.
